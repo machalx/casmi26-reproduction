@@ -1,0 +1,262 @@
+{
+  "train.parquet": {
+    "group": "competition",
+    "bytes": 3033286496,
+    "sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98"
+  },
+  "test.parquet": {
+    "group": "competition",
+    "bytes": 4848729,
+    "sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0"
+  },
+  "sample_submission.csv": {
+    "group": "competition",
+    "bytes": 43619,
+    "sha256": "34c45718efeb03b9d130c7f1ed5a1a72f92c8818479a49d5feef08b5a9f18e04"
+  },
+  "external/coconut/coconut-10-2024.csv": {
+    "group": "coconut",
+    "bytes": 539717818,
+    "sha256": "4397739d205f029cce03590ca98df2b5aeff247673b3ff2ce8b68a3a6be6f640"
+  },
+  "catalog-releases/2026-11-19/downloads/coconut_csv-11-2026.csv": {
+    "group": "coconut",
+    "bytes": 699881753,
+    "sha256": "9c78f9e44d95bb5248a65b92b96b43f148a9051dec6fc45c71914e287aba5abd"
+  },
+  "external/pubchem/CID-Mass.gz": {
+    "group": "pubchem",
+    "bytes": 1393551429,
+    "sha256": "ad14bc89a3c9e48d0161f63923f701c7b4fa2f23508348b4946006481bddf802"
+  },
+  "external/pubchem/CID-SMILES.gz": {
+    "group": "pubchem",
+    "bytes": 1488797858,
+    "sha256": "8f912502c4cef5b6a0c6f196680d3718f238a1af2f331f9a50c008a1414b536d"
+  },
+  "external/pubchem_documentation/CID-InChI-Key.gz": {
+    "group": "pubchem",
+    "bytes": 7380360283,
+    "sha256": "47dd5a343c04dcbf9ab3f9df70f8839505caa066dada07ac9eb8a4fd2f342968"
+  },
+  "external/pubchem_documentation/CID-SID.gz": {
+    "group": "pubchem",
+    "bytes": 2037776615,
+    "sha256": "bd71f8a82d9c28c607584ea0914a71ac24f416ffceb72c6f5a84c620d00ecf8a"
+  },
+  "external/pubchem_documentation/CID-PMID.gz": {
+    "group": "pubchem",
+    "bytes": 326400588,
+    "sha256": "33609732d13169c1b2a4d6eb6189035a0def31ccf3ca8d6f5f86bded46f82a89"
+  },
+  "external/pubchemlite/PubChemLite_exposomics_20250926.csv": {
+    "group": "pubchem",
+    "bytes": 263515888,
+    "sha256": "7f8e7f14d5a690aeebb32fd187e836215c503c8c63dfc153a9b21e47b2ef7103"
+  },
+  "external/reference-audit/MassBank-2026.11.tar.gz": {
+    "group": "massbank",
+    "bytes": 62004251,
+    "sha256": "eb04128e8e2d3212fc5335e372a5c09c2aa338573e1c5d0710bc3f4842eafc4e"
+  },
+  "external/reference-audit/MassBank_NISTformat.msp": {
+    "group": "massbank",
+    "bytes": 142757785,
+    "sha256": "436efa9197ba7e255f6da0822fe2172f47422c3529d63df5afc607cdb012d236"
+  },
+  "external/lotus/14887271/isdb_lotus_neg_energySum.mgf": {
+    "group": "lotus",
+    "bytes": 724305972,
+    "sha256": "e84183e4e8240917292701ef1ef3319f8c5a89c9e2c0577d421d903b9e88cc63"
+  },
+  "external/lotus/14887271/isdb_lotus_pos_energySum.mgf": {
+    "group": "lotus",
+    "bytes": 939416359,
+    "sha256": "9ee96a1c2e337dc8c6a742e89b8065299260005c9520d85b2b71127d4f958933"
+  },
+  "external/massspecgym/MassSpecGym1.5.tsv": {
+    "group": "massspecgym",
+    "bytes": 261197365,
+    "sha256": "50cfdd1d22f79543c59555f9ce43c6893bd788a19a42b21fb4e2e3a54673c06a"
+  },
+  "external/enveda180-zenodo/enveda-180-filtered.parquet": {
+    "group": "enveda",
+    "bytes": 448475617,
+    "sha256": "e578c6f401605cc29250c9c7c93d0016b044f6b8d4dc9c7e05f4adbb9efde256"
+  },
+  "external/msnlib/20241003_enamdisc_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 86101398,
+    "sha256": "8615fe104f5fe762da8656b6b163b0fad42e4eeb70ab4a746406d27eee5a7235"
+  },
+  "external/msnlib/20241003_enamdisc_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 173166537,
+    "sha256": "35c425e421e0e0cbc48874166907d772dd386debee3f5838081fa1d51574b4ac"
+  },
+  "external/msnlib/20241003_enammol_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 21669287,
+    "sha256": "baaa202f01e6071be1a3d95a8f4df937a38130c9ae17fbfb775cdf70f6903787"
+  },
+  "external/msnlib/20241003_enammol_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 59326043,
+    "sha256": "d655f331a4e6f2cf95bdbfe01cd0502310cfa81d95519e8bd70d81cb4e833e71"
+  },
+  "external/msnlib/20241003_mcebio_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 63144779,
+    "sha256": "b0ec83348cf07ed5e3d5b9545be4d7d98811214918077cea1b1dc63a8e2e774a"
+  },
+  "external/msnlib/20241003_mcebio_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 115821305,
+    "sha256": "150b9578a078973f4170b417b9c24b9dbe39a48d1850b5830a63a8193036a972"
+  },
+  "external/msnlib/20241003_mcedrug_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 21275005,
+    "sha256": "e3b3247b974cd3cf4faf01560c00cd990706ba7ae751f6868444020da2baa10b"
+  },
+  "external/msnlib/20241003_mcedrug_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 39523164,
+    "sha256": "9adf12e2328be4529b7ab96cc70a350392eed5e1b9096159332b5c994414688d"
+  },
+  "external/msnlib/20241003_mcescaf_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 30979466,
+    "sha256": "2427ed444c07eefb4fdbd13ec3cd00210546e92e9615360cc368acb44419e834"
+  },
+  "external/msnlib/20241003_mcescaf_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 73916484,
+    "sha256": "392724f1c9170625a8d900c0c5cd210c5f16fa109cbb43b7be59ef113a94a0e7"
+  },
+  "external/msnlib/20241003_nihnp_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 35326037,
+    "sha256": "a694fe80c9e4b2f7c89265f3b3befee14c3659adb35b13e7cdf08683760e8cdf"
+  },
+  "external/msnlib/20241003_nihnp_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 45098484,
+    "sha256": "fa76ae0705861fb53bc3711c717d5d3eb10d6ffe83bf9775c9dae562d6032831"
+  },
+  "external/msnlib/20241003_otavapep_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 12569818,
+    "sha256": "b144e1993783a6f265e810516c04eefd78dea3925f743198cacdaaee3450ea51"
+  },
+  "external/msnlib/20241003_otavapep_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 18659234,
+    "sha256": "4d776cd6d25f38b37a9a024ee4973a9519d42ea30e8a221bab87fb06856b0627"
+  },
+  "external/msnlib/20250828_mcediv_50k_sub_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 109745944,
+    "sha256": "e4b180d5a62f8aefc803af735318650a9f1de4d2d66d9f1b8fb104f6a63d7150"
+  },
+  "external/msnlib/20250828_mcediv_50k_sub_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 245268954,
+    "sha256": "8d280b7bf61e5c0f5efad664e4380d0a176476fe0b12965cc5c480b7b7fcd112"
+  },
+  "external/msnlib/20250828_targetmol_hts_np_neg_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 16552003,
+    "sha256": "bef14f42c51db9f85ffeb520af1deb35d71a79ffc476b4529ba8c5e0e47e9e2b"
+  },
+  "external/msnlib/20250828_targetmol_hts_np_pos_ms2.mgf": {
+    "group": "msnlib",
+    "bytes": 17756464,
+    "sha256": "8218980e9b215887cf3a8396e39ef83468455bde70be929e58b004c4c9669d1f"
+  },
+  "external/gnps-libraries/ALL_GNPS_NO_PROPOGATED.json": {
+    "group": "gnps",
+    "bytes": 5067966154,
+    "sha256": "747a55ef2e652f2c71f573230563f8be8102ef135adfd71967504307b60d5eb3"
+  },
+  "external/mona/MoNA-export-LC-MS-MS_Spectra-json.zip": {
+    "group": "mona",
+    "bytes": 3239642400,
+    "sha256": "93f9b0e8545a10caa4c339adcbee9d9beb832451563b4711da9012e3b38bacbd"
+  },
+  "external/msdial/MSMS-Public_experimentspectra-neg-VS19.msp": {
+    "group": "msdial",
+    "bytes": 50333140,
+    "sha256": "63c52555594d3c1c106b7a3d2aee7bd49a7d1e64cc14c086a7431e82a53c3b96"
+  },
+  "external/msdial/MSMS-Public_experimentspectra-pos-VS19.msp": {
+    "group": "msdial",
+    "bytes": 271421820,
+    "sha256": "82c49f02a908ce7413d7c5fb93bfe2964a61f8dfc34642d3395ebbd918c3ca88"
+  },
+  "external/notebooks/ishankarnick__casmi26-vt0/files/vt_mass.npy": {
+    "group": "vt0",
+    "bytes": 381619264,
+    "sha256": "f0ab996ef48e857b67e76653bb661eb70d6e68d337fc2158a38e1367af5fced0"
+  },
+  "external/notebooks/ishankarnick__casmi26-vt0/files/vt_off.npy": {
+    "group": "vt0",
+    "bytes": 381619272,
+    "sha256": "3cc5ce99218f54ab0e56fce2d53df86af632db594bead0f480f0d5b63a07a395"
+  },
+  "external/notebooks/ishankarnick__casmi26-vt0/files/vt_pc.npy": {
+    "group": "vt0",
+    "bytes": 47702520,
+    "sha256": "a80ffdcdc8272567c16488351c821b9096a9ab6098f3fe5f8c183a1b8c3e6397"
+  },
+  "external/notebooks/ishankarnick__casmi26-vt0/files/vt_smiles.npy": {
+    "group": "vt0",
+    "bytes": 3248720130,
+    "sha256": "987e60aeb4f49c25c4cdba303765a1cf591922b375aec72fae2712381d29ab1a"
+  },
+  "external/notebooks/ishankarnick__casmi26-vt0/files/vt_tfmask.npy": {
+    "group": "vt0",
+    "bytes": 381619264,
+    "sha256": "ac993eab7b4d53121837327d3570142fbcbfbe90cdace27ad6b6238f81fb54f0"
+  },
+  "external/reference-audit/GNPS-PYRROLIZIDINE-full.json": {
+    "group": "audit",
+    "bytes": 2874536,
+    "sha256": "370e6b27889e2da60d2d2332d00ee2fabd247eabdd988d5d03740c17d842239c"
+  },
+  "external/reference-audit/GNPS-TUEBINGEN-full.json": {
+    "group": "audit",
+    "bytes": 17794724,
+    "sha256": "9d6a7c717b7a762870364da4aa8f1b3027f857fdae83061ae84162b951cf92f1"
+  },
+  "external/reference-audit/GNPS-UM-NPDC-full.json": {
+    "group": "audit",
+    "bytes": 3889951,
+    "sha256": "6e1110259d55f9865259386ddc5602c6173af936fb1dd77aa83af7cc50718f8a"
+  },
+  "external/reference-audit/GNPS-XANTHONES-full.json": {
+    "group": "audit",
+    "bytes": 229354,
+    "sha256": "7a15131a9c49ac540bbb4d46eaa3dd5c0286c1bc6b67af2636fdeba7a008f579"
+  },
+  "external/reference-audit/PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY.json": {
+    "group": "audit",
+    "bytes": 90462,
+    "sha256": "d349dc4a80539ee3da86ad0714c652be98831d29261b1a5a4ac79b6eb990b298"
+  },
+  "external/reference-audit/TUEBINGEN-NATURAL-PRODUCT-COLLECTION.json": {
+    "group": "audit",
+    "bytes": 515529,
+    "sha256": "81ae3f25976bcafe9862a351ab8936869b2ebd42c2dfe136aadd435d2afce59c"
+  },
+  "external/reference-audit/UM-NPDC.json": {
+    "group": "audit",
+    "bytes": 39238,
+    "sha256": "d876b96bff5bb8ae5641fdb888edc422798cae5af6db36b91bf5e597d9a295e1"
+  },
+  "external/reference-audit/XANTHONES-DB.json": {
+    "group": "audit",
+    "bytes": 55644,
+    "sha256": "ecd369683a9f667e1fa8ab906beecb5ca2e85892ffe81897259067ccc0157d48"
+  }
+}

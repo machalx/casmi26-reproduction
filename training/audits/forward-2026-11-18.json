@@ -1,0 +1,309 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "file": "MassBank_NISTformat.msp",
+      "format": "massbank-msp",
+      "sha256": "436efa9197ba7e255f6da0822fe2172f47422c3529d63df5afc607cdb012d236",
+      "url": "https://github.com/MassBank/MassBank-data/releases/download/2026.11/MassBank_NISTformat.msp"
+    },
+    {
+      "file": "PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY.json",
+      "format": "gnps-slim",
+      "sha256": "d349dc4a80539ee3da86ad0714c652be98831d29261b1a5a4ac79b6eb990b298",
+      "url": "https://library.gnps2.org/api/libraries/PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY/spectra"
+    },
+    {
+      "file": "TUEBINGEN-NATURAL-PRODUCT-COLLECTION.json",
+      "format": "gnps-slim",
+      "sha256": "81ae3f25976bcafe9862a351ab8936869b2ebd42c2dfe136aadd435d2afce59c",
+      "url": "https://library.gnps2.org/api/libraries/TUEBINGEN-NATURAL-PRODUCT-COLLECTION/spectra"
+    },
+    {
+      "file": "UM-NPDC.json",
+      "format": "gnps-slim",
+      "sha256": "d876b96bff5bb8ae5641fdb888edc422798cae5af6db36b91bf5e597d9a295e1",
+      "url": "https://library.gnps2.org/api/libraries/UM-NPDC/spectra"
+    },
+    {
+      "file": "XANTHONES-DB.json",
+      "format": "gnps-slim",
+      "sha256": "ecd369683a9f667e1fa8ab906beecb5ca2e85892ffe81897259067ccc0157d48",
+      "url": "https://library.gnps2.org/api/libraries/XANTHONES-DB/spectra"
+    }
+  ],
+  "baseline_inputs": {
+    "training_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "structure_table_sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e"
+  },
+  "expected_views": {
+    "coverage": {
+      "MassBank_NISTformat.msp": {
+        "eligible_rows": 102838,
+        "keys": 8196,
+        "new_adduct_pairs_on_known_keys": 56,
+        "new_to_train": 351,
+        "new_to_train_and_structure_table": 210,
+        "records": 144692
+      },
+      "PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY.json": {
+        "eligible_rows": 123,
+        "keys": 78,
+        "new_adduct_pairs_on_known_keys": 0,
+        "new_to_train": 0,
+        "new_to_train_and_structure_table": 0,
+        "records": 164
+      },
+      "TUEBINGEN-NATURAL-PRODUCT-COLLECTION.json": {
+        "eligible_rows": 820,
+        "keys": 331,
+        "new_adduct_pairs_on_known_keys": 107,
+        "new_to_train": 39,
+        "new_to_train_and_structure_table": 4,
+        "records": 941
+      },
+      "UM-NPDC.json": {
+        "eligible_rows": 57,
+        "keys": 19,
+        "new_adduct_pairs_on_known_keys": 0,
+        "new_to_train": 0,
+        "new_to_train_and_structure_table": 0,
+        "records": 63
+      },
+      "XANTHONES-DB.json": {
+        "eligible_rows": 104,
+        "keys": 18,
+        "new_adduct_pairs_on_known_keys": 11,
+        "new_to_train": 1,
+        "new_to_train_and_structure_table": 0,
+        "records": 104
+      },
+      "all": {
+        "eligible_rows": 103942,
+        "keys": 8552,
+        "new_adduct_pairs_on_known_keys": 174,
+        "new_to_train": 391,
+        "new_to_train_and_structure_table": 214,
+        "records": 145964
+      },
+      "gnps-slim": {
+        "eligible_rows": 1104,
+        "keys": 445,
+        "new_adduct_pairs_on_known_keys": 118,
+        "new_to_train": 40,
+        "new_to_train_and_structure_table": 4,
+        "records": 1272
+      },
+      "massbank-msp": {
+        "eligible_rows": 102838,
+        "keys": 8196,
+        "new_adduct_pairs_on_known_keys": 56,
+        "new_to_train": 351,
+        "new_to_train_and_structure_table": 210,
+        "records": 144692
+      }
+    },
+    "panel_inventory": {
+      "cohorts": {
+        "historical_with_test_adduct": {
+          "in_external_structure_table": 249,
+          "in_multiple_ingest_sources": 250,
+          "in_structure_table_and_multiple_sources": 249,
+          "keys": 250
+        },
+        "organizer_timstof_and_public_excluding_historical": {
+          "in_external_structure_table": 8,
+          "in_multiple_ingest_sources": 2257,
+          "in_structure_table_and_multiple_sources": 8,
+          "keys": 2257
+        },
+        "organizer_timstof_excluding_historical": {
+          "in_external_structure_table": 51,
+          "in_multiple_ingest_sources": 2257,
+          "in_structure_table_and_multiple_sources": 8,
+          "keys": 179693
+        },
+        "public_excluding_historical": {
+          "in_external_structure_table": 25002,
+          "in_multiple_ingest_sources": 26967,
+          "in_structure_table_and_multiple_sources": 13119,
+          "keys": 92160
+        }
+      }
+    },
+    "census": {
+      "scans": 2539608,
+      "unique_keys": 275810,
+      "sources": {
+        "drug_plus": {
+          "scans": 2545,
+          "keys": 2539,
+          "keys_exclusive_to_source": 159,
+          "test_adduct_scans": 2472,
+          "no_energy": 2472,
+          "single_energy": 0,
+          "multiple_energies": 0,
+          "keys_with_paired_single_ev": 0,
+          "protonated_keys_with_paired_single_ev": 0,
+          "original_energy_units": {
+            "unknown": 2545
+          }
+        },
+        "enveda-180": {
+          "scans": 1153785,
+          "keys": 182941,
+          "keys_exclusive_to_source": 180653,
+          "test_adduct_scans": 821960,
+          "no_energy": 0,
+          "single_energy": 607665,
+          "multiple_energies": 214295,
+          "keys_with_paired_single_ev": 176062,
+          "protonated_keys_with_paired_single_ev": 164720,
+          "original_energy_units": {
+            "eV": 1153785
+          }
+        },
+        "enveda-np-examples": {
+          "scans": 1184,
+          "keys": 250,
+          "keys_exclusive_to_source": 0,
+          "test_adduct_scans": 1184,
+          "no_energy": 0,
+          "single_energy": 773,
+          "multiple_energies": 411,
+          "keys_with_paired_single_ev": 134,
+          "protonated_keys_with_paired_single_ev": 103,
+          "original_energy_units": {
+            "eV": 1184
+          }
+        },
+        "gnps": {
+          "scans": 220849,
+          "keys": 45750,
+          "keys_exclusive_to_source": 24823,
+          "test_adduct_scans": 212820,
+          "no_energy": 212820,
+          "single_energy": 0,
+          "multiple_energies": 0,
+          "keys_with_paired_single_ev": 0,
+          "protonated_keys_with_paired_single_ev": 0,
+          "original_energy_units": {
+            "unknown": 220849
+          }
+        },
+        "masaryk": {
+          "scans": 652,
+          "keys": 416,
+          "keys_exclusive_to_source": 12,
+          "test_adduct_scans": 652,
+          "no_energy": 652,
+          "single_energy": 0,
+          "multiple_energies": 0,
+          "keys_with_paired_single_ev": 0,
+          "protonated_keys_with_paired_single_ev": 0,
+          "original_energy_units": {
+            "unknown": 652
+          }
+        },
+        "massbank": {
+          "scans": 101727,
+          "keys": 9180,
+          "keys_exclusive_to_source": 1705,
+          "test_adduct_scans": 97360,
+          "no_energy": 1861,
+          "single_energy": 91322,
+          "multiple_energies": 4177,
+          "keys_with_paired_single_ev": 3499,
+          "protonated_keys_with_paired_single_ev": 2727,
+          "original_energy_units": {
+            "NCE": 39660,
+            "V": 18672,
+            "eV": 41726,
+            "unknown": 1669
+          }
+        },
+        "mona": {
+          "scans": 92416,
+          "keys": 11681,
+          "keys_exclusive_to_source": 185,
+          "test_adduct_scans": 90871,
+          "no_energy": 14769,
+          "single_energy": 71949,
+          "multiple_energies": 4153,
+          "keys_with_paired_single_ev": 1900,
+          "protonated_keys_with_paired_single_ev": 1597,
+          "original_energy_units": {
+            "NCE": 51234,
+            "V": 9821,
+            "eV": 16501,
+            "unknown": 14860
+          }
+        },
+        "msdial": {
+          "scans": 40765,
+          "keys": 9127,
+          "keys_exclusive_to_source": 566,
+          "test_adduct_scans": 37189,
+          "no_energy": 15032,
+          "single_energy": 20888,
+          "multiple_energies": 1269,
+          "keys_with_paired_single_ev": 865,
+          "protonated_keys_with_paired_single_ev": 607,
+          "original_energy_units": {
+            "NCE": 9165,
+            "V": 11025,
+            "eV": 7354,
+            "unknown": 13221
+          }
+        },
+        "pluskal_ms2": {
+          "scans": 527581,
+          "keys": 46821,
+          "keys_exclusive_to_source": 28738,
+          "test_adduct_scans": 523138,
+          "no_energy": 0,
+          "single_energy": 349987,
+          "multiple_energies": 173151,
+          "keys_with_paired_single_ev": 0,
+          "protonated_keys_with_paired_single_ev": 0,
+          "original_energy_units": {
+            "NCE": 527581
+          }
+        },
+        "riken": {
+          "scans": 347171,
+          "keys": 15892,
+          "keys_exclusive_to_source": 1319,
+          "test_adduct_scans": 342374,
+          "no_energy": 29298,
+          "single_energy": 309696,
+          "multiple_energies": 3380,
+          "keys_with_paired_single_ev": 4309,
+          "protonated_keys_with_paired_single_ev": 4028,
+          "original_energy_units": {
+            "NCE": 158807,
+            "V": 17038,
+            "eV": 147110,
+            "unknown": 24216
+          }
+        },
+        "spectraverse": {
+          "scans": 50933,
+          "keys": 9631,
+          "keys_exclusive_to_source": 9537,
+          "test_adduct_scans": 46857,
+          "no_energy": 43010,
+          "single_energy": 3847,
+          "multiple_energies": 0,
+          "keys_with_paired_single_ev": 161,
+          "protonated_keys_with_paired_single_ev": 128,
+          "original_energy_units": {
+            "NCE": 2619,
+            "eV": 1248,
+            "unknown": 47066
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,660 @@
+{
+  "release": "S109",
+  "profile": "s109-b-wide-v5-fp4j-gbdtpcv2-fg10-psr-pcedit",
+  "settings": "2d1b267ea5",
+  "run": "2c6ea7eb42",
+  "parts": 2,
+  "max_hours": null,
+  "flags": [
+    "--massbank",
+    "--lotus",
+    "--massspecgym"
+  ],
+  "inputs": {
+    "external/derivative_fragments/pubchem-b1/manifest.json": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__manifest.json",
+      "sha256": "2e43cdcdbb40b568987bb7d5ea6792bfd4d371f98be1805dc04b5b89626fb1ea",
+      "size": 16164
+    },
+    "external/derivative_fragments/pubchem-b1/part-00000.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00000.npz",
+      "sha256": "b6c8dba4a649b77b8aa83b5309d395c633cb9c05033696e78d4da022f209a42a",
+      "size": 7362117
+    },
+    "external/derivative_fragments/pubchem-b1/part-00001.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00001.npz",
+      "sha256": "105fe2a942570ad256b6f231b5473fc792162d82785b5eb1406315286bbf9a1f",
+      "size": 7788644
+    },
+    "external/derivative_fragments/pubchem-b1/part-00002.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00002.npz",
+      "sha256": "e0c42f33b7805e8d21f175288774b78625d7791651cfa3d45ea3418a2feed51b",
+      "size": 7919102
+    },
+    "external/derivative_fragments/pubchem-b1/part-00003.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00003.npz",
+      "sha256": "86f63bb592195229dd4387931e9df2d675e68efbcb04db97ba82fb95f51964bc",
+      "size": 7959724
+    },
+    "external/derivative_fragments/pubchem-b1/part-00004.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00004.npz",
+      "sha256": "91b15859e179239dfe7673d8dd28fd041c327eb3ab0c49097e3dd621c7719f52",
+      "size": 8298975
+    },
+    "external/derivative_fragments/pubchem-b1/part-00005.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00005.npz",
+      "sha256": "c2198b1515ba3a8d04ce43bf915556bb0c777de63de5ffc5ce56ce891816fe04",
+      "size": 8176714
+    },
+    "external/derivative_fragments/pubchem-b1/part-00006.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00006.npz",
+      "sha256": "756ead156776e7372e84e2152bb2c00bde6051c0d10bff5395949bc6c9d797ba",
+      "size": 8492985
+    },
+    "external/derivative_fragments/pubchem-b1/part-00007.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00007.npz",
+      "sha256": "e990e6c278fecf835f91ce74cf90b559baad9785766781c732a4c67d0b7a13c7",
+      "size": 8407001
+    },
+    "external/derivative_fragments/pubchem-b1/part-00008.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00008.npz",
+      "sha256": "a48928b108915ff63771ac6dd1d0e551edc1be6d815927dfcfaeca0fe2bbbb43",
+      "size": 8533225
+    },
+    "external/derivative_fragments/pubchem-b1/part-00009.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00009.npz",
+      "sha256": "175ef2c92142c2691216ad733105328ccb693055531e349db66a060b0a6fee26",
+      "size": 8760113
+    },
+    "external/derivative_fragments/pubchem-b1/part-00010.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00010.npz",
+      "sha256": "97928bcbe3fa8033d8a06a13061d2474c22b27a250aa3aff4f4d104547213511",
+      "size": 8742108
+    },
+    "external/derivative_fragments/pubchem-b1/part-00011.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00011.npz",
+      "sha256": "53aab4542d03b5c7bb2b568f4faaf71bcdc0967bf779ee9bea1cc99016b1a2e6",
+      "size": 8762672
+    },
+    "external/derivative_fragments/pubchem-b1/part-00012.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00012.npz",
+      "sha256": "7f87a5e5af2285434b31c399545c95b1b0b6b3c45115a287ccdac43dc1da4c91",
+      "size": 8964017
+    },
+    "external/derivative_fragments/pubchem-b1/part-00013.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00013.npz",
+      "sha256": "496fff7b7d1a0ec50b80fb08e64be1c9e6124732ec2f76d0d8e65212e5386fa0",
+      "size": 9064833
+    },
+    "external/derivative_fragments/pubchem-b1/part-00014.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00014.npz",
+      "sha256": "06b7d3f2dcdabb34faece3c77da011002b98ba0ff1c85d85781e2f4ef74a4599",
+      "size": 9113898
+    },
+    "external/derivative_fragments/pubchem-b1/part-00015.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00015.npz",
+      "sha256": "79c4fafb47357c10a397f3d01f872b4d1447e477d05e230c7d5d0a86180e7e7d",
+      "size": 9175126
+    },
+    "external/derivative_fragments/pubchem-b1/part-00016.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00016.npz",
+      "sha256": "6d6e3ecbf80ef5cb75fc3c8988da893ed2e6c3ce99e7378cb786d56eba050079",
+      "size": 9223092
+    },
+    "external/derivative_fragments/pubchem-b1/part-00017.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00017.npz",
+      "sha256": "5c769d4d7b47e25896b635dabd5632e10c04b9aa331277a9415b895d8c198dc5",
+      "size": 9337700
+    },
+    "external/derivative_fragments/pubchem-b1/part-00018.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00018.npz",
+      "sha256": "887476b45928741425bde9d92daa9635931de54433de37f152f356299cc4c609",
+      "size": 9318559
+    },
+    "external/derivative_fragments/pubchem-b1/part-00019.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00019.npz",
+      "sha256": "bdbacf44ac2c8c49a0056ba5526f7494e29a4e4d741348df5fb31dcfa8df9233",
+      "size": 9453347
+    },
+    "external/derivative_fragments/pubchem-b1/part-00020.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00020.npz",
+      "sha256": "b5204ce4d13994c13b1c9e8c026af62f5dfc16ea6cd2585a00da7c0bbcc391ce",
+      "size": 9481738
+    },
+    "external/derivative_fragments/pubchem-b1/part-00021.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00021.npz",
+      "sha256": "796981a42bb2c024bff71c20330d86eecb816ab03207f0d36a1709e19810dec4",
+      "size": 9554687
+    },
+    "external/derivative_fragments/pubchem-b1/part-00022.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00022.npz",
+      "sha256": "8f010e6fbb2cd904cd53215d66162962e4578eaa40bf8ef3ee1bc7dc8b5085cf",
+      "size": 9731228
+    },
+    "external/derivative_fragments/pubchem-b1/part-00023.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00023.npz",
+      "sha256": "c1785fe4b5256b85f2759fe6000e9bc36d40292c7e80cf6de14498e719f77689",
+      "size": 9882104
+    },
+    "external/derivative_fragments/pubchem-b1/part-00024.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00024.npz",
+      "sha256": "548535554f97197f83c0b0e29f20a1f19e7359d04ab6ea6126e9a14af65f6e8a",
+      "size": 9986689
+    },
+    "external/derivative_fragments/pubchem-b1/part-00025.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00025.npz",
+      "sha256": "ab411620c4e3dbbfacee3eae393bb5fdf8303f81e68b1e8417dc53b00e7da47d",
+      "size": 9939205
+    },
+    "external/derivative_fragments/pubchem-b1/part-00026.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00026.npz",
+      "sha256": "b8c15c07ed35e1432dc9abd0aeb2cf3c2cccdf95e068548c0441f3402388a297",
+      "size": 9979209
+    },
+    "external/derivative_fragments/pubchem-b1/part-00027.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00027.npz",
+      "sha256": "10eceb76ede5d31ba48466ca08e39a46f89210b14c574c76bae2a9d3c306ece9",
+      "size": 10137753
+    },
+    "external/derivative_fragments/pubchem-b1/part-00028.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00028.npz",
+      "sha256": "76533ce48296d3787d5857b0a64183481f0a236a3bc617ce84447d183818c128",
+      "size": 10344608
+    },
+    "external/derivative_fragments/pubchem-b1/part-00029.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00029.npz",
+      "sha256": "a7b5dea75b009f32610ddac5fc32873d255799cac571c9d99df15fab6585b455",
+      "size": 10715236
+    },
+    "external/derivative_fragments/pubchem-b1/part-00030.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00030.npz",
+      "sha256": "f06be4cccebfbe6842b75b665336a76d833fc643699a0c59a9a3e5315fd78d35",
+      "size": 10670168
+    },
+    "external/derivative_fragments/pubchem-b1/part-00031.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00031.npz",
+      "sha256": "32579354d93f77d430ac83afc04cedc0e10139ca6d8a985a947f01cfd9e8573b",
+      "size": 10783275
+    },
+    "external/derivative_fragments/pubchem-b1/part-00032.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00032.npz",
+      "sha256": "beb14d70708c9fd11fb307830fb6cf7232dce12b8b44c7fa4a5fc3b5e0c2b700",
+      "size": 11137711
+    },
+    "external/derivative_fragments/pubchem-b1/part-00033.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00033.npz",
+      "sha256": "cf2896ece0e4f78c58a45c72025585e281c0d11ec70751b5c878c162fe332d7c",
+      "size": 11591484
+    },
+    "external/derivative_fragments/pubchem-b1/part-00034.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00034.npz",
+      "sha256": "bc18c9973361bf7328ef9910b3f4eb7de1844cabad7b5bf7a9f02e1b271c3685",
+      "size": 11926184
+    },
+    "external/derivative_fragments/pubchem-b1/part-00035.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00035.npz",
+      "sha256": "a925a033180b9cbcc39b7a75240dd9449586ba0ffe01c809576d8e41baaa0208",
+      "size": 11875441
+    },
+    "external/derivative_fragments/pubchem-b1/part-00036.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00036.npz",
+      "sha256": "a8716dd9f3106d481ca218a29438310e195cd94b512a3d372d664a7855783d80",
+      "size": 11898245
+    },
+    "external/derivative_fragments/pubchem-b1/part-00037.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00037.npz",
+      "sha256": "13aedf6fabce8db04467b2ff311bb8d833d6f20739301abde2af23477287f2df",
+      "size": 12511621
+    },
+    "external/derivative_fragments/pubchem-b1/part-00038.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00038.npz",
+      "sha256": "9d5349acf37e2ddc11d8a3cc034fecec00e36690e9165b297c5165a249ee2034",
+      "size": 13118602
+    },
+    "external/derivative_fragments/pubchem-b1/part-00039.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00039.npz",
+      "sha256": "183f4027b20df06bcdf118bf9fed7585adec940f14119a3898a585b4c1828bc8",
+      "size": 13227940
+    },
+    "external/derivative_fragments/pubchem-b1/part-00040.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00040.npz",
+      "sha256": "1bd27634e5d2396b24ed64503af57a1b8e0b011450a94f2817d6a7b95c96766a",
+      "size": 13050284
+    },
+    "external/derivative_fragments/pubchem-b1/part-00041.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00041.npz",
+      "sha256": "bb7b670c80800ac11f28b95cab50f094b0440ff1f919c59c15142bc9b3462548",
+      "size": 13574095
+    },
+    "external/derivative_fragments/pubchem-b1/part-00042.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00042.npz",
+      "sha256": "0fe51e205084acff45f5be4377643395ab968c0a975011c1c6b45f5b7ef20399",
+      "size": 14031462
+    },
+    "external/derivative_fragments/pubchem-b1/part-00043.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00043.npz",
+      "sha256": "e93d864efaf5f5d5e948444d6bf4d576e76d7c92443c8e367dc8a0ceda25e1b9",
+      "size": 14208588
+    },
+    "external/derivative_fragments/pubchem-b1/part-00044.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00044.npz",
+      "sha256": "4e2ab48d85e7ee6d33ad95ce1794330a9ec3a12938e1d52300573e7c9b9b0638",
+      "size": 14192501
+    },
+    "external/derivative_fragments/pubchem-b1/part-00045.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00045.npz",
+      "sha256": "ee35235c65049dc7771a789771a4efaa906680608b865f1060976fd230fa0a56",
+      "size": 14635251
+    },
+    "external/derivative_fragments/pubchem-b1/part-00046.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00046.npz",
+      "sha256": "09e6756805ccf73b61afb925deecda86e4abc4d5cfc3e94a19d468c2c2744947",
+      "size": 15093524
+    },
+    "external/derivative_fragments/pubchem-b1/part-00047.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00047.npz",
+      "sha256": "3eb4775287ae664d833185482c30763683349523371487885242172bd6d92f57",
+      "size": 14902346
+    },
+    "external/derivative_fragments/pubchem-b1/part-00048.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00048.npz",
+      "sha256": "a688a20cef6f3447b8a8142f76f06a16178c632f69b7e6beaaf47d26561ae32d",
+      "size": 15202533
+    },
+    "external/derivative_fragments/pubchem-b1/part-00049.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00049.npz",
+      "sha256": "853e7b7a0946baced70e082c146267f887de1aa9ec30eb790e1a42afd5b5e2d7",
+      "size": 15832843
+    },
+    "external/derivative_fragments/pubchem-b1/part-00050.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00050.npz",
+      "sha256": "9fff2bd953b1e285ce8cac666653cdfced69d60084f080129d60b4c98457ddaf",
+      "size": 16125515
+    },
+    "external/derivative_fragments/pubchem-b1/part-00051.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00051.npz",
+      "sha256": "d198507edf3a5d179205209e12f4bbdf548208d905d7a08eb6165a91ac8d5795",
+      "size": 16443828
+    },
+    "external/derivative_fragments/pubchem-b1/part-00052.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00052.npz",
+      "sha256": "c3be0ae613b11743fbaadb81a2182b0b32baf568981197ee8100c5794a74b79f",
+      "size": 16695557
+    },
+    "external/derivative_fragments/pubchem-b1/part-00053.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00053.npz",
+      "sha256": "6aaff598f3898d175c7d13c9845d24d402f16ce0629dbd3ab62f195273761390",
+      "size": 17032157
+    },
+    "external/derivative_fragments/pubchem-b1/part-00054.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00054.npz",
+      "sha256": "dce51838a3be5b64035bea186182ac7382e13c8f8abae2b94e0c5d7c94131862",
+      "size": 17347236
+    },
+    "external/derivative_fragments/pubchem-b1/part-00055.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00055.npz",
+      "sha256": "92ae216ea233cc8276c7f9c656cf22a13b3f81be82188846e07d0669e070df74",
+      "size": 17819320
+    },
+    "external/derivative_fragments/pubchem-b1/part-00056.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00056.npz",
+      "sha256": "9c2537c7412de90070063cbd798cce9d2bbad1f722ced92baea29d65789b2987",
+      "size": 18215961
+    },
+    "external/derivative_fragments/pubchem-b1/part-00057.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00057.npz",
+      "sha256": "c926646cd8e9c065bb9acc080d469922cdc72dc02b5d6164e3a95ef17fdfaaa0",
+      "size": 18244529
+    },
+    "external/derivative_fragments/pubchem-b1/part-00058.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00058.npz",
+      "sha256": "930bd926bcaaeb1c08f8156e9793d06826ba03941f6bd126f0107eaa64bd70a0",
+      "size": 18689289
+    },
+    "external/derivative_fragments/pubchem-b1/part-00059.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00059.npz",
+      "sha256": "f1244753ae8e2935a7ba3880f909866892c275d16689600344c2fa014c063160",
+      "size": 19139254
+    },
+    "external/derivative_fragments/pubchem-b1/part-00060.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00060.npz",
+      "sha256": "402aa01c3df0be180937a4537b3a12703189259fd8cb7e75a80b0bda3a94ecd4",
+      "size": 19857227
+    },
+    "external/derivative_fragments/pubchem-b1/part-00061.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00061.npz",
+      "sha256": "e023a5afddf7f12d1c809aa6650d74e3389819bcd58c5cdf9d56eb222c91af20",
+      "size": 20430959
+    },
+    "external/derivative_fragments/pubchem-b1/part-00062.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00062.npz",
+      "sha256": "75e94418304e2be063b3614b410c7b9e754d05760d902be0d07a7f552d0b39d4",
+      "size": 20832599
+    },
+    "external/derivative_fragments/pubchem-b1/part-00063.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00063.npz",
+      "sha256": "8c605d76e8174d56ba91d8c1a4de1234921405b615331f043264afe3cc7362ab",
+      "size": 21325066
+    },
+    "external/derivative_fragments/pubchem-b1/part-00064.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00064.npz",
+      "sha256": "40401333af4245dd4d0f845abbf78448effd57cc3f34259cc63109dccc5c48b4",
+      "size": 21604310
+    },
+    "external/derivative_fragments/pubchem-b1/part-00065.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00065.npz",
+      "sha256": "ccfc94d665f8d6691ca1ee3beb7fd4a1d94f88d82531933bc3b0a4f65a8cbd7a",
+      "size": 22396636
+    },
+    "external/derivative_fragments/pubchem-b1/part-00066.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00066.npz",
+      "sha256": "b591778f0b98f3a920d572c568aa4be5e14e736268aeebc41e0462e836202f1e",
+      "size": 22804270
+    },
+    "external/derivative_fragments/pubchem-b1/part-00067.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00067.npz",
+      "sha256": "49c67c36e080c52ba6e617a34d78e62148daed191363d0c0d1fa2c9e894e8533",
+      "size": 23271267
+    },
+    "external/derivative_fragments/pubchem-b1/part-00068.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00068.npz",
+      "sha256": "890d8ccd2d2f25ff25531207f1fde8acc84ea5efa28c2b3c9e66eeaa8e9657c4",
+      "size": 23928777
+    },
+    "external/derivative_fragments/pubchem-b1/part-00069.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00069.npz",
+      "sha256": "f9fd954249a4ab3c11e484e34da3096e94e8f45f8da5f19969d0099a69450f94",
+      "size": 24441160
+    },
+    "external/derivative_fragments/pubchem-b1/part-00070.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00070.npz",
+      "sha256": "540671fd99551ad0c7a55552228085f15d4c369a517746e95bdaeabd61ee8e5e",
+      "size": 24913445
+    },
+    "external/derivative_fragments/pubchem-b1/part-00071.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00071.npz",
+      "sha256": "296e4f0fe8651566a503927c969b4106ce8ef0abc6f60b5269b7ab3851a38b49",
+      "size": 25900674
+    },
+    "external/derivative_fragments/pubchem-b1/part-00072.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00072.npz",
+      "sha256": "cb5731649d532c582f69e8b1abec125b7d3adcb30939049b4e269b26ddbfe9e7",
+      "size": 26234339
+    },
+    "external/derivative_fragments/pubchem-b1/part-00073.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00073.npz",
+      "sha256": "fdfa7a1391d446679aa90856af53e39d0d4d1292ae97bbabbe319625fd84b5ab",
+      "size": 27263647
+    },
+    "external/derivative_fragments/pubchem-b1/part-00074.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00074.npz",
+      "sha256": "305184639f58e4ed8f1b13be298e34fb50f0947bfe9dadf1346d5613282b1072",
+      "size": 27732794
+    },
+    "external/derivative_fragments/pubchem-b1/part-00075.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00075.npz",
+      "sha256": "1b0dc249b6bd5875d42bfa42dbe76862b1cba80f9e30ff8cf9330c39d0a60dd5",
+      "size": 28930819
+    },
+    "external/derivative_fragments/pubchem-b1/part-00076.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00076.npz",
+      "sha256": "93f310f9c3fc8c1b70d76ae153c7067d44f2ddd8689176dc8cb35600517b7499",
+      "size": 29607621
+    },
+    "external/derivative_fragments/pubchem-b1/part-00077.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00077.npz",
+      "sha256": "419140502fb34ecb60447073a96f586e5eeef544b3f5bd3429896c4eaac82c87",
+      "size": 31172318
+    },
+    "external/derivative_fragments/pubchem-b1/part-00078.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00078.npz",
+      "sha256": "fdd1b1dd19df74b2264999d059f90fac5f7e51be3397b3f1c42a7e2e820c6630",
+      "size": 32783216
+    },
+    "external/derivative_fragments/pubchem-b1/part-00079.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00079.npz",
+      "sha256": "c8457ed2732d65fcab673cf8f8409b96916161f16675965023691cdf4a9dd5b8",
+      "size": 34217917
+    },
+    "external/derivative_fragments/pubchem-b1/part-00080.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00080.npz",
+      "sha256": "841a5d35ac89bd532c7a93692fde03f8c50d2db68a9dd78b683023a7bdfb0263",
+      "size": 35720096
+    },
+    "external/derivative_fragments/pubchem-b1/part-00081.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00081.npz",
+      "sha256": "59fde630b761a0ee35e3e0fa6edbcc58d5f6a758b181ab1de8cdb2641955a717",
+      "size": 37780929
+    },
+    "external/derivative_fragments/pubchem-b1/part-00082.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00082.npz",
+      "sha256": "db405de9a2ac5a8716a8816dd0ec68d583981275b11d7cf6fef065eab7a60a63",
+      "size": 39879247
+    },
+    "external/derivative_fragments/pubchem-b1/part-00083.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00083.npz",
+      "sha256": "d599dadaee9b8c3bca96f9bd632100b196d09056afa1b604809980d29cbb4907",
+      "size": 41629344
+    },
+    "external/derivative_fragments/pubchem-b1/part-00084.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00084.npz",
+      "sha256": "b9704c7359c9511b6c58f39536d3e227a04a335df9b0d2c36353373911cc9864",
+      "size": 44112724
+    },
+    "external/derivative_fragments/pubchem-b1/part-00085.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00085.npz",
+      "sha256": "c5c00f64f5f9781e14fe2d99db2b984719853efac7a14ac40b4ac75c1f08c263",
+      "size": 45255206
+    },
+    "external/derivative_fragments/pubchem-b1/part-00086.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00086.npz",
+      "sha256": "5d82c1e79ce87377e50037ab6ad8ef3cc4093e47eae3db0d56cb08f08304502b",
+      "size": 47551338
+    },
+    "external/derivative_fragments/pubchem-b1/part-00087.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00087.npz",
+      "sha256": "29985d8b04eed6ef270182ae5d5f759996c53bcb0528551255c05b22c922b48d",
+      "size": 48985331
+    },
+    "external/derivative_fragments/pubchem-b1/part-00088.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00088.npz",
+      "sha256": "a1c95b6fc08768442e0008799d35848cfa331f36064913447267b9aa23723273",
+      "size": 55529274
+    },
+    "external/derivative_fragments/pubchem-b1/part-00089.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00089.npz",
+      "sha256": "d120f69134b75c969ccf8921c9ff9cb592c0311234d9084511a15086ef6b49d4",
+      "size": 71422372
+    },
+    "external/derivative_fragments/pubchem-b1/part-00090.npz": {
+      "source": "casmi26-s109/files/derivative_fragments__pubchem-b1__part-00090.npz",
+      "sha256": "bffcd70fb1d0ee5721c9bbafdcc4868d9b356906645a1a22c70161966203c178",
+      "size": 72193825
+    },
+    "external/documented_structures_pubchem.parquet": {
+      "source": "casmi26-s109/files/documented_structures_pubchem.parquet",
+      "sha256": "cbf8e862b267ce85a64ef6c70f8f6d6c02b2b62efb1d8cc1f2cce97bdbaed6f3",
+      "size": 223178253
+    },
+    "external/enveda_zenodo_references.parquet": {
+      "source": "casmi26-s109/files/enveda_zenodo_references.parquet",
+      "sha256": "749159d5bd3dcfec0849ba82770498bb69f11afcc6b55bfd4b39e9764745088f",
+      "size": 11236016
+    },
+    "external/formula_counts__all-2026-11-everything.parquet": {
+      "source": "casmi26-s109/files/formula_counts__all-2026-11-everything.parquet",
+      "sha256": "e102c50d466d500898f1c894196c28986b9964d84fe9ac12ef8292cf28ee3d43",
+      "size": 1685836
+    },
+    "external/gnps_references.parquet": {
+      "source": "casmi26-s109/files/gnps_references.parquet",
+      "sha256": "5d42cb0072e2da11c421829ee1dbfccd774dc0dd58451925533d340255d52752",
+      "size": 5834364
+    },
+    "external/label_conflicts/training-v1.parquet": {
+      "source": "casmi26-s109/files/label_conflicts__training-v1.parquet",
+      "sha256": "46edc52e4a678da5fc5f0cc8aa556f404c9732bdf7fdf167feb6f14cc060622f",
+      "size": 12052
+    },
+    "external/lotus/14887271/references.parquet": {
+      "source": "casmi26-s109/files/lotus_isdb_14887271.parquet",
+      "sha256": "880427a95b9fa095d5351ec19ad7bbe21ac1704a3c42a641917de29f92f669e8",
+      "size": 272087457
+    },
+    "external/massbank_references.parquet": {
+      "source": "casmi26-s109/files/massbank_references.parquet",
+      "sha256": "8b44bdab0753309aef2248b4d0a47a9db97f7bfe9db76e324fb62eabd3519f3d",
+      "size": 1268617
+    },
+    "external/massspecgym_references.parquet": {
+      "source": "casmi26-s109/files/massspecgym_references.parquet",
+      "sha256": "93792d69f9e3e20efed6c416f9861add44be433f98eb430a1b8dc36554ba6ab9",
+      "size": 19116517
+    },
+    "external/mona_references.parquet": {
+      "source": "casmi26-s109/files/mona_references.parquet",
+      "sha256": "fdbd8fc5451e861dcb2ea841c85941decab74a746b1937d747fcd57887392789",
+      "size": 1511782
+    },
+    "external/msnlib_references.parquet": {
+      "source": "casmi26-s109/files/msnlib_references.parquet",
+      "sha256": "4736d19eca87266c279a5304db86a3f3e27d1165b3e5da34f99130d6f3010d7b",
+      "size": 423373
+    },
+    "external/pubchem_structures.parquet": {
+      "source": "casmi26-s109/files/pubchem_structures.parquet",
+      "sha256": "ef38eb031fd35d6ac91e1416de9860c18ccf7c9b95b3311a35bfd462604c501a",
+      "size": 2216263070
+    },
+    "external/structure_database.parquet": {
+      "source": "casmi26-s109/files/structure_database.parquet",
+      "sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e",
+      "size": 24079807
+    },
+    "models/decoder/r4-50-everything/connections.json": {
+      "source": "casmi26-s109/files/decoder__r4-50-everything__connections.json",
+      "sha256": "bc4dea8033fb70e6a1d9cee0e4d855c2f7a38aa829fdd5985dfcf1aa499cf98e",
+      "size": 22104
+    },
+    "models/decoder/r4-50-everything/model.json": {
+      "source": "casmi26-s109/files/decoder__r4-50-everything__model.json",
+      "sha256": "1f7339ae97d483b80bbb94fb2200086c0ee7e607777b9e4455a7160c87f384a3",
+      "size": 7237
+    },
+    "models/decoder/r4-50-everything/weights.pt": {
+      "source": "casmi26-s109/files/decoder__r4-50-everything__weights.pt",
+      "sha256": "2f1bb2d4b280b3fc24c2697249f4e1bfa91e81c948706f0feac792ce7e7eb666",
+      "size": 86786977
+    },
+    "models/decoder/ws-fp4-rte4-cd30-everything/connections.json": {
+      "source": "casmi26-s109/files/decoder__ws-fp4-rte4-cd30-everything__connections.json",
+      "sha256": "bc4dea8033fb70e6a1d9cee0e4d855c2f7a38aa829fdd5985dfcf1aa499cf98e",
+      "size": 22104
+    },
+    "models/decoder/ws-fp4-rte4-cd30-everything/model.json": {
+      "source": "casmi26-s109/files/decoder__ws-fp4-rte4-cd30-everything__model.json",
+      "sha256": "69c94575184be38120f7aa6db6a5707e14845bf6bd857fb233ef063057ab3cf4",
+      "size": 14153
+    },
+    "models/decoder/ws-fp4-rte4-cd30-everything/weights.pt": {
+      "source": "casmi26-s109/files/decoder__ws-fp4-rte4-cd30-everything__weights.pt",
+      "sha256": "5afb7f52be7bea99db2c0ba90f286100daa4da3cc9918f7d1f1b851f5dfe5e37",
+      "size": 113543233
+    },
+    "models/edit_parent_ranker/ep-v2-everything.adapter_v2.pt": {
+      "source": "casmi26-s109/files/edit_parent_ranker__ep-v2-everything.adapter_v2.pt",
+      "sha256": "4b84e3058a6d4388596e74f74924bfbe9c3665d6379f844e630ec5cf84115f64",
+      "size": 8195873
+    },
+    "models/edit_parent_ranker/ep-v2-everything.json": {
+      "source": "casmi26-s109/files/edit_parent_ranker__ep-v2-everything.json",
+      "sha256": "e9a4c295ef3794cc2ed856170e7d54004078dbaa842a574f2eb44697d72938ab",
+      "size": 2694731
+    },
+    "models/edit_parent_ranker/ep-v2-everything.transitions.npz": {
+      "source": "casmi26-s109/files/edit_parent_ranker__ep-v2-everything.transitions.npz",
+      "sha256": "4b96eece0f0bde5eeaeed3ae679e61e12b2fa040fa5d61f98ce89aa384e297b5",
+      "size": 217951
+    },
+    "models/fingerprint/pt-fp-sep-all/model.json": {
+      "source": "casmi26-s109/files/fingerprint__pt-fp-sep-all__model.json",
+      "sha256": "b42c7a5b549896f189eb7e93d99ed9083b2b52e42717d887f711ad7294d28abc",
+      "size": 5209
+    },
+    "models/fingerprint/pt-fp-sep-all/weights.pt": {
+      "source": "casmi26-s109/files/fingerprint__pt-fp-sep-all__weights.pt",
+      "sha256": "9b89dd3e187eb65e9709a04aa2bc5364c5d5df74e28235c3606df4dd44624187",
+      "size": 50173146
+    },
+    "models/formula_ranker/fr-f12x-v2-everything.json": {
+      "source": "casmi26-s109/files/formula_ranker__fr-f12x-v2-everything.json",
+      "sha256": "1f8d42e343dac1d00a7e09cd557384649a42c56618ea3416212df225a529ea04",
+      "size": 24665544
+    },
+    "models/forward/fg-all-adducts-everything/model.json": {
+      "source": "casmi26-s109/files/forward__fg-all-adducts-everything__model.json",
+      "sha256": "581580eeaa85d6efff4a2429c8ded92957d335e060af45f75ec1b25a07ea4e26",
+      "size": 12555
+    },
+    "models/forward/fg-all-adducts-everything/weights.pt": {
+      "source": "casmi26-s109/files/forward__fg-all-adducts-everything__weights.pt",
+      "sha256": "8a34942601b08d2c89e5b8be9df968c1e2772bc3e1bb6311d6fe130109916f5f",
+      "size": 55212521
+    },
+    "models/forward/fg-r1-general-everything/model.json": {
+      "source": "casmi26-s109/files/forward__fg-r1-general-everything__model.json",
+      "sha256": "9d297d8e3131907d6517eb37d895c6990e464be1734b3f9f820beeca23c930a0",
+      "size": 12084
+    },
+    "models/forward/fg-r1-general-everything/weights.pt": {
+      "source": "casmi26-s109/files/forward__fg-r1-general-everything__weights.pt",
+      "sha256": "e390bbd5aaf9b8fdf602bbc7cd9e0be23cb3f4a8715256b351a26123fabc55e3",
+      "size": 55212521
+    },
+    "models/forward/fg-r1-np-everything/model.json": {
+      "source": "casmi26-s109/files/forward__fg-r1-np-everything__model.json",
+      "sha256": "938a46d46145e778801280396639465291dd6bb41c1c97db57701ead13022c90",
+      "size": 12183
+    },
+    "models/forward/fg-r1-np-everything/weights.pt": {
+      "source": "casmi26-s109/files/forward__fg-r1-np-everything__weights.pt",
+      "sha256": "5c426601ee958713f69ebce5a63e88424263405783fc9c3229dc7057e9769e62",
+      "size": 55212521
+    },
+    "models/pubchem_chooser/gbdt-pubchem-chooser-v2-everything.json": {
+      "source": "casmi26-s109/files/pubchem_chooser__gbdt-pubchem-chooser-v2-everything.json",
+      "sha256": "5f5a5ac7fea41a2fb0273f93c6b817a785f1db65e76111f85c64b191cd2058fc",
+      "size": 1654091
+    },
+    "models/rank_correction/b-wide-v5-fg2-rtrd2z-fp4j-rr-d50.json": {
+      "source": "casmi26-s109/files/rank_correction__b-wide-v5-fg2-rtrd2z-fp4j-rr-d50.json",
+      "sha256": "f918450c20e6196c62bdf1f48364eed060fa7735357ed8eb48294dc4b751debd",
+      "size": 20539400
+    },
+    "models/round_trip_encoder/rte-1b-all-everything/model.json": {
+      "source": "casmi26-s109/files/round_trip_encoder__rte-1b-all-everything__model.json",
+      "sha256": "2dcfa4d99cc8819662648bff430c5043eb602fda61f27dec98a068bc925427c4",
+      "size": 6345
+    },
+    "models/round_trip_encoder/rte-1b-all-everything/weights.pt": {
+      "source": "casmi26-s109/files/round_trip_encoder__rte-1b-all-everything__weights.pt",
+      "sha256": "0f40c3b0e79fa1efa7802ad836b8f4fed37fbeb7314996d65cd7f042d1060440",
+      "size": 48968058
+    },
+    "models/round_trip_encoder/rtr-d2z-everything/model.json": {
+      "source": "casmi26-s109/files/round_trip_encoder__rtr-d2z-everything__model.json",
+      "sha256": "70f23e53131dbc96401e6cec437998d7c3d309aeb64d94dd0f4354fcb295278b",
+      "size": 6713
+    },
+    "models/round_trip_encoder/rtr-d2z-everything/weights.pt": {
+      "source": "casmi26-s109/files/round_trip_encoder__rtr-d2z-everything__weights.pt",
+      "sha256": "63f582ea04df9a6ef2146d0104d15fd5db44112ee3693d8593cb361f7657c45a",
+      "size": 48968058
+    },
+    "models/selector/pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np.json": {
+      "source": "casmi26-s109/files/selector__pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np.json",
+      "sha256": "dcb6dfeaaba9972435cfe189e7212d2d3053cc9b7109600613e2957cb5c7edc7",
+      "size": 5872
+    }
+  }
+}

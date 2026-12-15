@@ -1,0 +1,882 @@
+{
+  "schema_version": 1,
+  "rdkit_version": "2026.03.3",
+  "baseline_inputs": {
+    "structure_table_sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e",
+    "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+    "training_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "visible_solution_sha256": "77a4cb7092a351b25c3c38f2c3f9b3fea4fe618091958039517b8013a8f06c01",
+    "pubchem_sha256": "ef38eb031fd35d6ac91e1416de9860c18ccf7c9b95b3311a35bfd462604c501a",
+    "panel_labels_sha256": "e0ed249ad1a857ad8c9e35cc1589bdc9b9fdadac5abb99515d4d575da9058a83"
+  },
+  "competition": {
+    "release": "Local competition release snapshot",
+    "competition_rules": "https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/rules",
+    "terms": "Competition and noncommercial research scope applies. Section 2.4 restricts availability to participants.",
+    "train_path": "train.parquet",
+    "test_path": "test.parquet",
+    "visible_solution_path": "visible_test_solution.csv",
+    "original_source_record_ids": "Absent from the competition training file. Index is the file row position.",
+    "source_type": "Organizer acquisitions and harmonized ingest libraries, including aggregations.",
+    "licence_by_ingest": "The package is governed by competition terms. Original accession rights and individual ingest releases cannot be reconstructed from parquet alone.",
+    "permissions": {
+      "inventory": "local_only",
+      "local_fit": "competition_and_nc_scope",
+      "local_evaluation": "competition_and_nc_scope",
+      "kaggle_attachment": "supplemental_redistribution_unverified",
+      "redistribution": "outside_participant_scope_disallowed"
+    }
+  },
+  "sources": [
+    {
+      "id": "massbank-2026.11",
+      "release": "2026.11",
+      "published": "2026-11-09",
+      "retrieved": "2026-11-18",
+      "format": "massbank-msp",
+      "parser_version": 1,
+      "origin": "MassBank consortium, original contributor depositions",
+      "measurement_evidence": "Measured spectra collection. Annotation confidence and file/scan completeness audited per accession.",
+      "licence_scope": "Per accession from the matching original MassBank record in the pinned archive.",
+      "evidence": [
+        "https://github.com/MassBank/MassBank-data/releases/tag/2026.11",
+        "https://github.com/MassBank/MassBank-data/issues/394",
+        "https://github.com/MassBank/MassBank-documentation/blob/dev/MassBankRecordFormat.md"
+      ],
+      "assets": [
+        {
+          "file": "MassBank_NISTformat.msp",
+          "format": "massbank-msp",
+          "sha256": "436efa9197ba7e255f6da0822fe2172f47422c3529d63df5afc607cdb012d236",
+          "url": "https://github.com/MassBank/MassBank-data/releases/download/2026.11/MassBank_NISTformat.msp"
+        },
+        {
+          "file": "MassBank-2026.11.tar.gz",
+          "sha256": "eb04128e8e2d3212fc5335e372a5c09c2aa338573e1c5d0710bc3f4842eafc4e",
+          "url": "https://codeload.github.com/MassBank/MassBank-data/tar.gz/refs/tags/2026.11"
+        }
+      ]
+    },
+    {
+      "id": "pyrrolizidine-alkaloid-spectral-library",
+      "release": "2026-11-18 downloaded GNPS2 snapshot",
+      "retrieved": "2026-11-18",
+      "format": "gnps-json",
+      "parser_version": 1,
+      "origin": "GNPS1 community deposit mirrored to GNPS2",
+      "parent_accession": "https://doi.org/10.25345/C59Z90Q94",
+      "measurement_evidence": "GNPS2 Standard collection category. Individual annotation confidence audited separately.",
+      "np_evidence": "source_natural_product_collection",
+      "licence": "CC0 1.0 (GNPS default)",
+      "licence_scope": "Direct GNPS deposition policy. Full export retains accession, contributor and annotation confidence.",
+      "evidence": [
+        "https://library.gnps2.org/libraries",
+        "https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license",
+        "https://doi.org/10.25345/C59Z90Q94"
+      ],
+      "assets": [
+        {
+          "file": "PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY.json",
+          "format": "gnps-slim",
+          "sha256": "d349dc4a80539ee3da86ad0714c652be98831d29261b1a5a4ac79b6eb990b298",
+          "url": "https://library.gnps2.org/api/libraries/PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY/spectra"
+        },
+        {
+          "file": "GNPS-PYRROLIZIDINE-full.json",
+          "sha256": "370e6b27889e2da60d2d2332d00ee2fabd247eabdd988d5d03740c17d842239c",
+          "url": "https://library.gnps2.org/api/libraries/PYRROLIZIDINE-ALKALOID-SPECTRAL-LIBRARY/json"
+        }
+      ]
+    },
+    {
+      "id": "tuebingen-natural-product-collection",
+      "release": "2026-11-18 downloaded GNPS2 snapshot",
+      "retrieved": "2026-11-18",
+      "format": "gnps-json",
+      "parser_version": 1,
+      "origin": "GNPS1 community deposit mirrored to GNPS2",
+      "parent_accession": "https://gnps.ucsd.edu/ProteoSAFe/gnpslibrary.jsp?library=TUEBINGEN-NATURAL-PRODUCT-COLLECTION",
+      "measurement_evidence": "GNPS2 Standard collection category. Individual annotation confidence audited separately.",
+      "np_evidence": "source_natural_product_collection",
+      "licence": "CC0 1.0 (GNPS default)",
+      "licence_scope": "Direct GNPS deposition policy. Full export retains accession, contributor and annotation confidence.",
+      "evidence": [
+        "https://library.gnps2.org/libraries",
+        "https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license"
+      ],
+      "assets": [
+        {
+          "file": "TUEBINGEN-NATURAL-PRODUCT-COLLECTION.json",
+          "format": "gnps-slim",
+          "sha256": "81ae3f25976bcafe9862a351ab8936869b2ebd42c2dfe136aadd435d2afce59c",
+          "url": "https://library.gnps2.org/api/libraries/TUEBINGEN-NATURAL-PRODUCT-COLLECTION/spectra"
+        },
+        {
+          "file": "GNPS-TUEBINGEN-full.json",
+          "sha256": "9d6a7c717b7a762870364da4aa8f1b3027f857fdae83061ae84162b951cf92f1",
+          "url": "https://library.gnps2.org/api/libraries/TUEBINGEN-NATURAL-PRODUCT-COLLECTION/json"
+        }
+      ]
+    },
+    {
+      "id": "um-npdc",
+      "release": "2026-11-18 downloaded GNPS2 snapshot",
+      "retrieved": "2026-11-18",
+      "format": "gnps-json",
+      "parser_version": 1,
+      "origin": "GNPS1 community deposit mirrored to GNPS2",
+      "parent_accession": "https://gnps.ucsd.edu/ProteoSAFe/gnpslibrary.jsp?library=UM-NPDC",
+      "measurement_evidence": "GNPS2 Standard collection category. Individual annotation confidence audited separately.",
+      "np_evidence": "source_natural_product_collection",
+      "licence": "CC0 1.0 (GNPS default)",
+      "licence_scope": "Direct GNPS deposition policy. Full export retains accession, contributor and annotation confidence.",
+      "evidence": [
+        "https://library.gnps2.org/libraries",
+        "https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license"
+      ],
+      "assets": [
+        {
+          "file": "UM-NPDC.json",
+          "format": "gnps-slim",
+          "sha256": "d876b96bff5bb8ae5641fdb888edc422798cae5af6db36b91bf5e597d9a295e1",
+          "url": "https://library.gnps2.org/api/libraries/UM-NPDC/spectra"
+        },
+        {
+          "file": "GNPS-UM-NPDC-full.json",
+          "sha256": "6e1110259d55f9865259386ddc5602c6173af936fb1dd77aa83af7cc50718f8a",
+          "url": "https://library.gnps2.org/api/libraries/UM-NPDC/json"
+        }
+      ]
+    },
+    {
+      "id": "xanthones-db",
+      "release": "2026-11-18 downloaded GNPS2 snapshot",
+      "retrieved": "2026-11-18",
+      "format": "gnps-json",
+      "parser_version": 1,
+      "origin": "GNPS1 community deposit mirrored to GNPS2",
+      "parent_accession": "https://gnps.ucsd.edu/ProteoSAFe/gnpslibrary.jsp?library=XANTHONES-DB",
+      "measurement_evidence": "GNPS2 Standard collection category. Individual annotation confidence audited separately.",
+      "np_evidence": "source_natural_product_collection",
+      "licence": "CC0 1.0 (GNPS default)",
+      "licence_scope": "Direct GNPS deposition policy. Full export retains accession, contributor and annotation confidence.",
+      "evidence": [
+        "https://library.gnps2.org/libraries",
+        "https://ccms-ucsd.github.io/GNPSDocumentation/browselibraries/#license"
+      ],
+      "assets": [
+        {
+          "file": "XANTHONES-DB.json",
+          "format": "gnps-slim",
+          "sha256": "ecd369683a9f667e1fa8ab906beecb5ca2e85892ffe81897259067ccc0157d48",
+          "url": "https://library.gnps2.org/api/libraries/XANTHONES-DB/spectra"
+        },
+        {
+          "file": "GNPS-XANTHONES-full.json",
+          "sha256": "7a15131a9c49ac540bbb4d46eaa3dd5c0286c1bc6b67af2636fdeba7a008f579",
+          "url": "https://library.gnps2.org/api/libraries/XANTHONES-DB/json"
+        }
+      ]
+    }
+  ],
+  "expected_views": {
+    "quality": {
+      "training_distinct_scorer_keys": 274195,
+      "test_molecules": 400,
+      "sources": {
+        "drug_plus": {
+          "scans": 2545,
+          "first_reason": {
+            "eligible": 2472,
+            "unsupported_adduct": 73
+          },
+          "identity": {
+            "full_key_compared": 2545,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 196,
+            "scorer_key_compared": 2545,
+            "scorer_key_differs_from_deposited": 196
+          },
+          "distinct_identity_pairs": 2539,
+          "scorer_keys_with_multiple_deposited_keys": 5
+        },
+        "enveda-180": {
+          "scans": 1153785,
+          "first_reason": {
+            "eligible": 821960,
+            "unsupported_adduct": 331825
+          },
+          "identity": {
+            "full_key_compared": 1153785,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 6336,
+            "scorer_key_compared": 1153785,
+            "scorer_key_differs_from_deposited": 6336
+          },
+          "distinct_identity_pairs": 182941,
+          "scorer_keys_with_multiple_deposited_keys": 0
+        },
+        "enveda-np-examples": {
+          "scans": 1184,
+          "first_reason": {
+            "eligible": 1184
+          },
+          "identity": {
+            "full_key_compared": 1184,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 87,
+            "scorer_key_compared": 1184,
+            "scorer_key_differs_from_deposited": 87
+          },
+          "distinct_identity_pairs": 250,
+          "scorer_keys_with_multiple_deposited_keys": 0
+        },
+        "gnps": {
+          "scans": 220849,
+          "first_reason": {
+            "eligible": 212291,
+            "polarity_adduct_mismatch": 529,
+            "unsupported_adduct": 8029
+          },
+          "identity": {
+            "full_key_compared": 220849,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 10036,
+            "scorer_key_compared": 220849,
+            "scorer_key_differs_from_deposited": 10036
+          },
+          "distinct_identity_pairs": 45756,
+          "scorer_keys_with_multiple_deposited_keys": 93
+        },
+        "masaryk": {
+          "scans": 652,
+          "first_reason": {
+            "eligible": 652
+          },
+          "identity": {
+            "full_key_compared": 652,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 27,
+            "scorer_key_compared": 652,
+            "scorer_key_differs_from_deposited": 27
+          },
+          "distinct_identity_pairs": 416,
+          "scorer_keys_with_multiple_deposited_keys": 1
+        },
+        "massbank": {
+          "scans": 101727,
+          "first_reason": {
+            "eligible": 97153,
+            "polarity_adduct_mismatch": 207,
+            "unsupported_adduct": 4367
+          },
+          "identity": {
+            "full_key_compared": 101727,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 4989,
+            "scorer_key_compared": 101727,
+            "scorer_key_differs_from_deposited": 4989
+          },
+          "distinct_identity_pairs": 9181,
+          "scorer_keys_with_multiple_deposited_keys": 28
+        },
+        "mona": {
+          "scans": 92416,
+          "first_reason": {
+            "eligible": 90501,
+            "polarity_adduct_mismatch": 370,
+            "unsupported_adduct": 1545
+          },
+          "identity": {
+            "full_key_compared": 92416,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 4485,
+            "scorer_key_compared": 92416,
+            "scorer_key_differs_from_deposited": 4485
+          },
+          "distinct_identity_pairs": 11682,
+          "scorer_keys_with_multiple_deposited_keys": 52
+        },
+        "msdial": {
+          "scans": 40765,
+          "first_reason": {
+            "eligible": 37189,
+            "unsupported_adduct": 3576
+          },
+          "identity": {
+            "full_key_compared": 40765,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 2332,
+            "scorer_key_compared": 40765,
+            "scorer_key_differs_from_deposited": 2332
+          },
+          "distinct_identity_pairs": 9129,
+          "scorer_keys_with_multiple_deposited_keys": 26
+        },
+        "pluskal_ms2": {
+          "scans": 527581,
+          "first_reason": {
+            "eligible": 523138,
+            "unsupported_adduct": 4443
+          },
+          "identity": {
+            "full_key_compared": 527581,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 16208,
+            "scorer_key_compared": 527581,
+            "scorer_key_differs_from_deposited": 16208
+          },
+          "distinct_identity_pairs": 46821,
+          "scorer_keys_with_multiple_deposited_keys": 11
+        },
+        "riken": {
+          "scans": 347171,
+          "first_reason": {
+            "eligible": 337426,
+            "polarity_adduct_mismatch": 4948,
+            "unsupported_adduct": 4797
+          },
+          "identity": {
+            "full_key_compared": 347171,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 26633,
+            "scorer_key_compared": 347171,
+            "scorer_key_differs_from_deposited": 26633
+          },
+          "distinct_identity_pairs": 15897,
+          "scorer_keys_with_multiple_deposited_keys": 44
+        },
+        "spectraverse": {
+          "scans": 50933,
+          "first_reason": {
+            "eligible": 46857,
+            "unsupported_adduct": 4076
+          },
+          "identity": {
+            "full_key_compared": 50933,
+            "full_key_disagrees": 0,
+            "scorer_changes_computed_raw_connectivity": 12,
+            "scorer_key_compared": 50933,
+            "scorer_key_differs_from_deposited": 12
+          },
+          "distinct_identity_pairs": 9631,
+          "scorer_keys_with_multiple_deposited_keys": 0
+        },
+        "visible_test": {
+          "scans": 1213,
+          "first_reason": {
+            "eligible": 1213
+          },
+          "missing_energy_fraction": 0.0
+        }
+      },
+      "peak_duplicates": {
+        "cross_dataset_groups": {
+          "train × visible_test": 1213
+        },
+        "cross_source_groups": {
+          "enveda-180 × visible_test": 1213,
+          "gnps × massbank": 325,
+          "gnps × mona": 11673,
+          "gnps × msdial": 4,
+          "gnps × pluskal_ms2": 8318,
+          "gnps × riken": 41,
+          "gnps × spectraverse": 211,
+          "massbank × msdial": 78,
+          "massbank × riken": 4,
+          "massbank × spectraverse": 5,
+          "mona × msdial": 4,
+          "mona × riken": 4,
+          "mona × spectraverse": 165,
+          "msdial × riken": 27042,
+          "pluskal_ms2 × spectraverse": 30
+        },
+        "groups": 53017,
+        "groups_with_conflicting_scorer_keys": 2230,
+        "rows_in_groups": 106629,
+        "rows_fingerprinted": 2441782
+      }
+    },
+    "visible_labels": {
+      "matched_molecules": 400,
+      "matched_with_scorer_identity": 400,
+      "provided_molecules": 400,
+      "scorer_keys_in_training": 400
+    },
+    "reference_quality": {
+      "sources": {
+        "massbank-2026.11": {
+          "scans": 144692,
+          "first_reason": {
+            "eligible": 99477,
+            "invalid_precursor": 3352,
+            "invalid_structure": 1,
+            "malformed_deposited_key": 2083,
+            "outside_lc_esi_scope": 6241,
+            "outside_ms2_scope": 21187,
+            "polarity_adduct_mismatch": 9,
+            "unsupported_adduct": 12342
+          },
+          "with_original_file_and_scan": 5546,
+          "distinct_reported_file_scan_references": 3764,
+          "licences": {
+            "CC BY | eligible": 58552,
+            "CC BY | rejected": 13521,
+            "CC BY-NC | eligible": 265,
+            "CC BY-NC | rejected": 8167,
+            "CC BY-NC-ND | eligible": 128,
+            "CC BY-NC-ND | rejected": 21,
+            "CC BY-NC-SA | eligible": 15536,
+            "CC BY-NC-SA | rejected": 17940,
+            "CC BY-SA | eligible": 18266,
+            "CC BY-SA | rejected": 5277,
+            "CC0 | eligible": 6730,
+            "CC0 | rejected": 289
+          }
+        },
+        "pyrrolizidine-alkaloid-spectral-library": {
+          "scans": 164,
+          "first_reason": {
+            "eligible": 123,
+            "unsupported_adduct": 41
+          },
+          "with_original_file_and_scan": 164,
+          "distinct_reported_file_scan_references": 164,
+          "licences": {
+            "CC0 1.0 (GNPS default) | eligible": 123,
+            "CC0 1.0 (GNPS default) | rejected": 41
+          }
+        },
+        "tuebingen-natural-product-collection": {
+          "scans": 941,
+          "first_reason": {
+            "eligible": 820,
+            "malformed_deposited_key": 54,
+            "unsupported_adduct": 67
+          },
+          "with_original_file_and_scan": 941,
+          "distinct_reported_file_scan_references": 941,
+          "licences": {
+            "CC0 1.0 (GNPS default) | eligible": 820,
+            "CC0 1.0 (GNPS default) | rejected": 121
+          }
+        },
+        "um-npdc": {
+          "scans": 63,
+          "first_reason": {
+            "eligible": 57,
+            "unsupported_adduct": 6
+          },
+          "with_original_file_and_scan": 63,
+          "distinct_reported_file_scan_references": 63,
+          "licences": {
+            "CC0 1.0 (GNPS default) | eligible": 57,
+            "CC0 1.0 (GNPS default) | rejected": 6
+          }
+        },
+        "xanthones-db": {
+          "scans": 104,
+          "first_reason": {
+            "eligible": 104
+          },
+          "with_original_file_and_scan": 104,
+          "distinct_reported_file_scan_references": 104,
+          "licences": {
+            "CC0 1.0 (GNPS default) | eligible": 104
+          }
+        }
+      },
+      "incremental": {
+        "source_and_union": {
+          "massbank-2026.11": {
+            "deposited_keys": 7902,
+            "deposited_keys_absent_from_train": 343,
+            "deposited_keys_in_core": 5157,
+            "pairs": 10847,
+            "pairs_absent_from_eligible_public_train": 582,
+            "pairs_absent_from_train": 582,
+            "pairs_for_known_train_keys_new_adduct": 56,
+            "scorer_keys": 7884,
+            "scorer_keys_absent_from_eligible_public_train": 366,
+            "scorer_keys_absent_from_train": 359,
+            "scorer_keys_exclusive_to_release": 7797,
+            "unmeasured_deposited_keys_in_core": 140
+          },
+          "pyrrolizidine-alkaloid-spectral-library": {
+            "deposited_keys": 78,
+            "deposited_keys_absent_from_train": 0,
+            "deposited_keys_in_core": 69,
+            "pairs": 96,
+            "pairs_absent_from_eligible_public_train": 0,
+            "pairs_absent_from_train": 0,
+            "pairs_for_known_train_keys_new_adduct": 0,
+            "scorer_keys": 78,
+            "scorer_keys_absent_from_eligible_public_train": 0,
+            "scorer_keys_absent_from_train": 0,
+            "scorer_keys_exclusive_to_release": 51,
+            "unmeasured_deposited_keys_in_core": 0
+          },
+          "tuebingen-natural-product-collection": {
+            "deposited_keys": 331,
+            "deposited_keys_absent_from_train": 39,
+            "deposited_keys_in_core": 313,
+            "pairs": 789,
+            "pairs_absent_from_eligible_public_train": 82,
+            "pairs_absent_from_train": 82,
+            "pairs_for_known_train_keys_new_adduct": 67,
+            "scorer_keys": 329,
+            "scorer_keys_absent_from_eligible_public_train": 6,
+            "scorer_keys_absent_from_train": 6,
+            "scorer_keys_exclusive_to_release": 283,
+            "unmeasured_deposited_keys_in_core": 35
+          },
+          "um-npdc": {
+            "deposited_keys": 19,
+            "deposited_keys_absent_from_train": 0,
+            "deposited_keys_in_core": 19,
+            "pairs": 19,
+            "pairs_absent_from_eligible_public_train": 0,
+            "pairs_absent_from_train": 0,
+            "pairs_for_known_train_keys_new_adduct": 0,
+            "scorer_keys": 19,
+            "scorer_keys_absent_from_eligible_public_train": 0,
+            "scorer_keys_absent_from_train": 0,
+            "scorer_keys_exclusive_to_release": 5,
+            "unmeasured_deposited_keys_in_core": 0
+          },
+          "union": {
+            "deposited_keys": 8261,
+            "deposited_keys_absent_from_train": 383,
+            "deposited_keys_in_core": 5490,
+            "pairs": 11679,
+            "pairs_absent_from_eligible_public_train": 672,
+            "pairs_absent_from_train": 672,
+            "pairs_for_known_train_keys_new_adduct": 131,
+            "scorer_keys": 8240,
+            "scorer_keys_absent_from_eligible_public_train": 373,
+            "scorer_keys_absent_from_train": 365,
+            "scorer_keys_exclusive_to_release": null,
+            "unmeasured_deposited_keys_in_core": 176
+          },
+          "xanthones-db": {
+            "deposited_keys": 18,
+            "deposited_keys_absent_from_train": 1,
+            "deposited_keys_in_core": 18,
+            "pairs": 32,
+            "pairs_absent_from_eligible_public_train": 8,
+            "pairs_absent_from_train": 8,
+            "pairs_for_known_train_keys_new_adduct": 8,
+            "scorer_keys": 18,
+            "scorer_keys_absent_from_eligible_public_train": 1,
+            "scorer_keys_absent_from_train": 0,
+            "scorer_keys_exclusive_to_release": 17,
+            "unmeasured_deposited_keys_in_core": 1
+          }
+        },
+        "marginal_gains_above_train": {
+          "massbank-2026.11": {
+            "added_keys": 359,
+            "added_pairs": 582
+          },
+          "pyrrolizidine-alkaloid-spectral-library": {
+            "added_keys": 0,
+            "added_pairs": 0
+          },
+          "tuebingen-natural-product-collection": {
+            "added_keys": 6,
+            "added_pairs": 82
+          },
+          "um-npdc": {
+            "added_keys": 0,
+            "added_pairs": 0
+          },
+          "xanthones-db": {
+            "added_keys": 0,
+            "added_pairs": 8
+          }
+        }
+      },
+      "peak_duplicates": {
+        "cross_dataset_groups": {
+          "massbank-2026.11 × train": 83898,
+          "pyrrolizidine-alkaloid-spectral-library × train": 103,
+          "train × tuebingen-natural-product-collection": 535,
+          "train × um-npdc": 21,
+          "train × xanthones-db": 102
+        },
+        "groups_with_conflicting_scorer_keys": 2698,
+        "rows_fingerprinted": 2571096
+      },
+      "new_scorer_key_inventory": {
+        "massbank-2026.11": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 30,
+            "scorer_keys": 4
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 1110,
+            "scorer_keys": 101
+          },
+          "technical": {
+            "eligible_rows": 5458,
+            "scorer_keys": 359
+          }
+        },
+        "pyrrolizidine-alkaloid-spectral-library": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "technical": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          }
+        },
+        "tuebingen-natural-product-collection": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 16,
+            "scorer_keys": 6
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 5,
+            "scorer_keys": 4
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 16,
+            "scorer_keys": 6
+          },
+          "technical": {
+            "eligible_rows": 16,
+            "scorer_keys": 6
+          }
+        },
+        "um-npdc": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "technical": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          }
+        },
+        "union": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 46,
+            "scorer_keys": 10
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 5,
+            "scorer_keys": 4
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 1126,
+            "scorer_keys": 107
+          },
+          "technical": {
+            "eligible_rows": 5474,
+            "scorer_keys": 365
+          }
+        },
+        "xanthones-db": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_evaluation_trace_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "local_fit_terms_screen": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          },
+          "technical": {
+            "eligible_rows": 0,
+            "scorer_keys": 0
+          }
+        }
+      }
+    },
+    "pubchem_coverage": {
+      "new_scorer_key_inventory": {
+        "massbank-2026.11": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "core_and_pubchem": 4,
+            "core_only": 0,
+            "eligible_rows": 30,
+            "neither": 0,
+            "pubchem_only": 0,
+            "scorer_keys": 4,
+            "unknown": 0
+          },
+          "local_evaluation_trace_screen": {
+            "core_and_pubchem": 0,
+            "core_only": 0,
+            "eligible_rows": 0,
+            "neither": 0,
+            "pubchem_only": 0,
+            "scorer_keys": 0,
+            "unknown": 0
+          },
+          "local_fit_terms_screen": {
+            "core_and_pubchem": 30,
+            "core_only": 0,
+            "eligible_rows": 1110,
+            "neither": 13,
+            "pubchem_only": 58,
+            "scorer_keys": 101,
+            "unknown": 0
+          },
+          "technical": {
+            "core_and_pubchem": 151,
+            "core_only": 6,
+            "eligible_rows": 5458,
+            "neither": 21,
+            "pubchem_only": 181,
+            "scorer_keys": 359,
+            "unknown": 0
+          }
+        },
+        "tuebingen-natural-product-collection": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "core_and_pubchem": 4,
+            "core_only": 0,
+            "eligible_rows": 16,
+            "neither": 2,
+            "pubchem_only": 0,
+            "scorer_keys": 6,
+            "unknown": 0
+          },
+          "local_evaluation_trace_screen": {
+            "core_and_pubchem": 3,
+            "core_only": 0,
+            "eligible_rows": 5,
+            "neither": 1,
+            "pubchem_only": 0,
+            "scorer_keys": 4,
+            "unknown": 0
+          },
+          "local_fit_terms_screen": {
+            "core_and_pubchem": 4,
+            "core_only": 0,
+            "eligible_rows": 16,
+            "neither": 2,
+            "pubchem_only": 0,
+            "scorer_keys": 6,
+            "unknown": 0
+          },
+          "technical": {
+            "core_and_pubchem": 4,
+            "core_only": 0,
+            "eligible_rows": 16,
+            "neither": 2,
+            "pubchem_only": 0,
+            "scorer_keys": 6,
+            "unknown": 0
+          }
+        },
+        "union": {
+          "kaggle_attachment_cc0_terms_screen": {
+            "core_and_pubchem": 8,
+            "core_only": 0,
+            "eligible_rows": 46,
+            "neither": 2,
+            "pubchem_only": 0,
+            "scorer_keys": 10,
+            "unknown": 0
+          },
+          "local_evaluation_trace_screen": {
+            "core_and_pubchem": 3,
+            "core_only": 0,
+            "eligible_rows": 5,
+            "neither": 1,
+            "pubchem_only": 0,
+            "scorer_keys": 4,
+            "unknown": 0
+          },
+          "local_fit_terms_screen": {
+            "core_and_pubchem": 34,
+            "core_only": 0,
+            "eligible_rows": 1126,
+            "neither": 15,
+            "pubchem_only": 58,
+            "scorer_keys": 107,
+            "unknown": 0
+          },
+          "technical": {
+            "core_and_pubchem": 155,
+            "core_only": 6,
+            "eligible_rows": 5474,
+            "neither": 23,
+            "pubchem_only": 181,
+            "scorer_keys": 365,
+            "unknown": 0
+          }
+        }
+      },
+      "incremental": {
+        "source_and_union": {
+          "union": {
+            "deposited_keys_in_pubchem_snapshot": 8029,
+            "unmeasured_deposited_keys_in_pubchem_snapshot": 349
+          }
+        }
+      }
+    },
+    "panel_overlap": {
+      "confirm/organizer": {
+        "massbank-2026.11": 2,
+        "panel_keys": 25,
+        "pyrrolizidine-alkaloid-spectral-library": 0,
+        "tuebingen-natural-product-collection": 0,
+        "um-npdc": 0,
+        "xanthones-db": 0
+      },
+      "confirm/public": {
+        "massbank-2026.11": 223,
+        "panel_keys": 256,
+        "pyrrolizidine-alkaloid-spectral-library": 2,
+        "tuebingen-natural-product-collection": 1,
+        "um-npdc": 0,
+        "xanthones-db": 0
+      },
+      "tune/organizer": {
+        "massbank-2026.11": 0,
+        "panel_keys": 26,
+        "pyrrolizidine-alkaloid-spectral-library": 0,
+        "tuebingen-natural-product-collection": 0,
+        "um-npdc": 0,
+        "xanthones-db": 0
+      },
+      "tune/public": {
+        "massbank-2026.11": 102,
+        "panel_keys": 256,
+        "pyrrolizidine-alkaloid-spectral-library": 1,
+        "tuebingen-natural-product-collection": 2,
+        "um-npdc": 0,
+        "xanthones-db": 0
+      }
+    }
+  }
+}

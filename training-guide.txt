@@ -1,0 +1,146 @@
+CASMI 2026 training guide
+=========================
+
+1. Input layout
+
+The paths, sizes and SHA-256 values in training/inputs.json identify the exact
+source snapshots. Store them under SOURCE. An input may be a symbolic link to a
+file on another volume. Keep the sources available and read-only during a run.
+The training command checks all selected inputs before linking any of them.
+
+The snapshot is about 34 GB before expansion. It comprises the competition
+train.parquet, test.parquet and sample_submission.csv, plus 49 reference files.
+It includes the following releases.
+
+- COCONUT, October 2024 for search and November 2026 for the structure corpus.
+- PubChem compound mappings for mass, SMILES, InChIKey, substance and literature
+  records, plus PubChemLite for exposomics dated September 2025.
+- MassBank 2026.11 and MassSpecGym 1.5. See the release records and source links
+  in training/audits/quality-2026-11-18.json and massspecgym-2026-11-21.json.
+- Enveda-180 v3 (Zenodo 21346580), MSnLib, GNPS including the audited library
+  imports, MoNA and the experimental MS-DIAL VS19 releases.
+- Both polarities of ISDB-LOTUS (Zenodo 14887271) and the five VT0 arrays from
+  the Kaggle source named in the input manifest.
+
+Obtain the files under their respective access conditions. Snapshots can change
+in place. A newer release with the same filename may have a different digest.
+The test solution is never required. Allow additional storage for the expanded
+catalogs, synthetic spectra, candidate traces, training rows and checkpoints.
+
+2. Check the environment with small jobs
+
+Use a fresh directory outside the checkout. The first job trains a small peak
+transformer for two GPU optimizer steps. The other two jobs fit and reload the
+ranking models using synthetic candidate groups.
+
+    export QUICK=/path/to/new-quick-run
+    uv run --frozen python train.py init --source "$SOURCE" --group competition --data "$QUICK"
+    uv run --frozen python train.py run smoke --data "$QUICK"
+    uv run --frozen python train.py run s109-smoke --data "$QUICK"
+    uv run --frozen python train.py run rank-smoke --data "$QUICK"
+
+The small network appears at models/fingerprint/proof-pt/weights.pt under QUICK.
+The production recipes use separate model names.
+
+3. Run in stages
+
+Each run has its own persistent directory. For an uninterrupted attempt use
+run.py scratch as shown in README.rst. For a manually staged attempt, initialize
+a fresh RUN and inspect the stage order and individual commands first.
+
+    export RUN=/path/to/new-run
+    uv run --frozen python train.py init --source "$SOURCE" --data "$RUN"
+    uv run --frozen python train.py rebuild both --dry-run
+    uv run --frozen python train.py plan formula
+    uv run --frozen python train.py rebuild both --data "$RUN" --through exclusions
+    uv run --frozen python train.py rebuild both --data "$RUN" --from-stage corpus
+
+A scratch attempt uses OUT/training as RUN. The first error stops the run.
+Check training-runs.jsonl for the last attempted recipe and its exit code.
+A stage can be resumed at a one-based command number. For example, with
+completed formula rows in place, run only the fit.
+
+    uv run --frozen python train.py run formula --data "$RUN" --start 2 --stop 2
+
+Only resume when the upstream files belong to the same inputs and settings.
+Changing a generator requires new pools and dependent scores. Reuse an existing
+set of candidates only when the query set and generator settings are unchanged.
+Some producers intentionally reject overwriting prior results.
+
+4. Recipe map
+
+training/recipes.json contains every command. training/hyperparameters.json
+records settings from 20 original assets. training/src/pipeline/model_settings.json
+contains resolved training profiles. The fingerprints in manifests/training-settings.json
+can be used to detect a settings change.
+
+- structure, catalog and pubchem build the search indexes, documentation counts
+  and derivative fragments. The two COCONUT versions live in separate folders.
+- reference prepares the measured and predicted spectra, identifies duplicates
+  and builds the label-conflict table in source order.
+- panel and exclusions rebuild the held-out queries and check the seven training
+  fields against a digest over 6,182 rows. Keep structures and tautomer twins
+  out of the corresponding development fits.
+- corpus and prior prepare the vocabulary, structure-only training data and
+  formula counts, then fit the decoder prior in two rounds.
+- fingerprint and fingerprint-dev fit the peak transformer and separation head.
+  The development network generates features for held-out candidates.
+- rte-rows-dev, rte-dev, rte-rows and rte prepare negatives and fit the base
+  round-trip encoder and adduct specialists.
+- forward-dev, forward, simulated-dev and simulated fit spectrum predictors and
+  build synthetic spectra for the writers.
+- r4-dev, r4, formula-dev, formula and sim-encoder train the R4 writer, formula
+  model and simulated-pair encoder. Formula row construction uses CPU workers.
+- fp4-dev and fp4 fit the fingerprint-conditioned writer and its calibration.
+- tower-dev, pools and columns train the retrieval towers, save proposals,
+  then add score columns for the selector.
+- selector, selector-scores, edits and chooser fit the selector and derive
+  out-of-fold features, edit-parent and two-pass PubChem models.
+- s109-rank and s109-predict use a single pool of 50 candidates. Four boosted
+  ranker components and one set transformer are fitted on out-of-fold features
+  from all five folds. The fit-only command omits old comparison reports.
+- wr1-dev, wr1, clean-np, specialists-dev and specialists prepare the analog
+  retrieval banks, train the analog-conditioned writer and fit additional
+  adduct models. These stages are specific to S119.
+- rollouts, judge-dev and judge train the discriminative judge on generated
+  examples. Keep the training exclusions and the original source mixtures.
+- s119-pools, s119-rank and s119-judges fit retrieval and writer rankings,
+  capture the union and score it with the extra judges.
+- s119-refit fits batch 18 fusion on development folds 0, 1 and 2. It checks
+  the 4,538-row capture and excludes evaluation-only chemistry from fitting.
+  It exports and reloads the serving correction. s119-predict runs inference.
+
+5. Compare a new fit
+
+    uv run --frozen python train.py compare S109 --data "$RUN" > S109-comparison.json
+    uv run --frozen python train.py compare S119 --data "$RUN" > S119-comparison.json
+
+Each row names the producing stage, deployed path, original digest and observed
+digest. Status 1 means at least one file is missing or different. Expect some
+metadata to change when packaging removes training identifiers. Matching the
+file inventory alone does not establish prediction equality.
+
+An optional stricter historical S119 comparison requires the archived validation
+scores and ranking files pinned in training/comparisons.json. They are separate
+from the frozen pack. If authorized to use them, stop after s119-judges and use
+this route instead of s119-refit in a fresh run.
+
+    uv run --frozen python train.py attach --source "$CHECKS" --data "$RUN" --group comparisons
+    uv run --frozen python train.py run s119-parent --data "$RUN"
+    uv run --frozen python train.py run s119-fusion --data "$RUN"
+    uv run --frozen python train.py run s119-predict --data "$RUN"
+
+This requires the historical selector and parent correction digests and checks
+the order of the held-out rankings before installing the corrected model.
+The optional panel group can supply the historical roster in place of exclusions.
+Neither group is used by a fresh scratch attempt.
+
+6. Verification limits
+
+The original fits spanned several code revisions. The release brings their
+production commands into one environment. The full sequence from the complete
+raw snapshot through every neural fit and both final rankers has not been
+independently rerun. In particular, intermediate candidate traces, resumption
+boundaries and rebuilt libraries are unverified as a complete chain. The old
+rankings cannot replace the original training features. Rebuild those features
+using their producers. See manifests/verification.json for the actual checks.

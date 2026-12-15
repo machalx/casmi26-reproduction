@@ -1,0 +1,106 @@
+CASMI 2026 Training and Replay
+=============================
+
+The two entries rank up to 25 candidate structures from tandem mass spectra.
+Kaggle scored mean reciprocal rank by connectivity key.
+
+=====  =========================  ======  =======
+Entry  Final selection            Public  Private
+=====  =========================  ======  =======
+S119   Selected, sixth place       0.475    0.455
+S109   Submitted, unselected       0.467    0.483
+=====  =========================  ======  =======
+
+S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-conditioned judge and a five-component ranker.
+S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
+Both use a round-trip encoder and a formula ranker.
+
+Start here
+----------
+
+Use Linux, Python 3.13, uv and a CUDA-capable NVIDIA GPU. Run from the repository root.
+Keep all inputs and outputs outside this directory. Load only trusted checkpoints.
+
+.. code-block:: bash
+
+   uv sync --frozen
+   uv run --frozen python -m unittest discover -s tests -v
+   export COMPETITION=/path/to/competition
+   export ASSETS=/path/to/frozen-assets
+
+The competition directory contains the original train.parquet and test.parquet from
+the `competition <https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data>`_.
+The separate authorized asset pack contains 159 unique files, about 9.15 GB.
+The two entries share many files. Each file in the portable pack is named by its SHA-256 digest.
+Git contains code and manifests only.
+
+1. Reproduce the submitted pipelines
+-------------------------------------
+
+.. code-block:: bash
+
+   uv run --frozen python run.py replay --data "$COMPETITION" --assets "$ASSETS" --out ../replay
+
+This verifies the files, assembles each version in isolation, runs each model on
+the entire visible test, checks the CSVs and saves report.json. The visible test
+contains 400 molecules. The original Kaggle notebook preview ranked its first
+24 visible molecules for an execution check. The hidden scoring run processed the
+entire test. Only the organizers can rerun and score that hidden set.
+
+Use a new output directory per run. Choose one entry with --release S109 or
+--release S119. One GPU is the default. Specify --parts 2 for two GPUs as
+in the submitted notebooks. Hardware, batching and floating point differences can
+change the order of lower-ranked candidates. An authorized organizer can supply
+--test /path/to/hidden/test.parquet. The original training and asset digests
+are still required. S119 retains its original 7.8-hour budget.
+
+2. Rebuild the formula model and run inference
+----------------------------------------------
+
+.. code-block:: bash
+
+   export CORPUS=/path/to/prepared/decoder/corpora/all-2026-11-everything/structures.parquet
+   uv run --frozen python run.py formula --data "$COMPETITION" --assets "$ASSETS" --corpus "$CORPUS" --out ../refit
+
+This route starts from the original training spectra, the prepared structure corpus,
+the search and formula-count tables and the trained round-trip encoder. It rebuilds
+the training examples and fits five LightGBM models. The deployed formula ranker is
+excluded from the input list. The refitted file must match its submitted digest
+before inference. If it differs, inspect training/comparison.json in the output.
+The other models remain frozen. The corpus can be obtained from an authorized
+holder or produced in the corpus stage below.
+
+3. Prepare the data and retrain all components
+----------------------------------------------
+
+.. code-block:: bash
+
+   export SOURCE=/path/to/source-snapshots
+   uv run --frozen python train.py inputs --source "$SOURCE"
+   uv run --frozen python train.py rebuild both --dry-run
+   uv run --frozen python run.py scratch --data "$SOURCE" --out ../new-fit
+
+This long reconstruction starts with the 52 files in training/inputs.json and
+takes no frozen model pack. It trains the shared components once, then fits and
+runs the two ranking pipelines. Read `the stage guide <training-guide.txt>`_
+before allocating compute. It covers the data releases, checkpoint boundaries,
+commands and the limits of the available verification. The complete production
+retraining sequence has not been validated in one uninterrupted run.
+
+Outputs and checks
+------------------
+
+The main outputs are S109.csv, S119.csv and report.json in the requested folder.
+Each CSV has the columns molecule_id and smiles. Guesses are separated
+by semicolons. The checker rejects missing, extra or duplicate molecule IDs,
+empty lists, repeated strings, excessive guesses and fallback rows. It does not
+use answer labels.
+
+.. code-block:: bash
+
+   uv run --frozen python run.py check --data "$COMPETITION" --out ../replay
+
+See `verification results <manifests/verification.json>`_ for the measured
+checks and their scope. The original serving configurations are in
+engine/src/pipeline/release.json and s109/src/pipeline/release.json.
+The S119 profile retained the internal name s117-super-engine.

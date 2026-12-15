@@ -1,0 +1,67 @@
+{
+  "environment": {
+    "python": "3.13.16",
+    "gpu": "NVIDIA GeForce RTX 5070 Ti",
+    "workers_per_prediction": 1,
+    "dependencies": "uv.lock"
+  },
+  "package_checks": {
+    "unit_and_command_tests": 19,
+    "recipes": 52,
+    "command_steps": 180,
+    "profiles_checked": 13,
+    "frozen_files_unique": 159,
+    "frozen_bytes": 9149021638
+  },
+  "input_checks": {
+    "matched_source_files": 52,
+    "total_bytes": 34028372233,
+    "exclusion_rows_matched": 6182,
+    "exclusion_fields": [
+      "cell",
+      "molecule_id",
+      "answer_key",
+      "answer_inchikey14",
+      "answer_smiles",
+      "fold",
+      "stage"
+    ],
+    "prepared_output_matches": {
+      "external/structure_database.parquet": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e",
+      "catalog-releases/current/external/structure_database.parquet": "4f83f4ef7574368112d8e4cd72fcef9585454debd539ef263235d1d674893b5d",
+      "audits/public-sources/held_out_structures.parquet": "567ba431c7f08d30103ad2c2bc0d4a7371a69aebcd90dfd3b57f010176505e28",
+      "public-reference/parity-2026-11-26/truth.csv": "329b8fa526bc729b3ba959678dd0172d7f1b7fce88722044742c96432c2b758e",
+      "validation/o-new/molecules.parquet": "ec8ce616e082c8198aa4bc6a5b0f250233b7b191e4000ad80bfe138d5c4d94f5",
+      "validation/b-panel-v1/t1-tims/molecules.parquet": "2d8c8cddc48376eec40860007fe8cd1f1ca64943886fc4d95c85c199e2e85ca3",
+      "validation/b-panel-v1/t1-tims/queries.parquet": "8d3bbe1e3144eae007707a3e03b07d84e3933c1db4e5a82f55ddd052caccf15e",
+      "validation/b-panel-v1/t1-tims/hidden_rows.parquet": "da6c0f15b54ceeecef9adae9ef5360429cd146a509d36b57322d3d0eb339936b"
+    }
+  },
+  "scope": {
+    "preparation": "Both structure tables and the public exclusion table were rebuilt. Reference draw and organizer split checks used prepared spectral libraries. Each exclusion field was compared with the archived roster.",
+    "earlier_component_checks": "Two fingerprint training steps on competition data with weights saved. Synthetic fit and reload of 32 wide-v5 query groups and 36 wide-v6 evaluation groups.",
+    "hardware": "The reference runs below used isolated versions of the inference code. Model execution and resolved parameters were checked for equivalence when packaging.",
+    "raw_to_all_models_retrained": false,
+    "hidden_test_replayed": false
+  },
+  "entries": {
+    "S109": {
+      "run": "2c6ea7eb42",
+      "settings": "2d1b267ea5",
+      "verified_input_paths": 129,
+      "kaggle_public": 0.467,
+      "kaggle_private": 0.483,
+      "selected": false,
+      "local_two_query_sha256": "3ba94e45614c23375d32f06a44042405277bcae6753f8e9932cdbaf841d91556"
+    },
+    "S119": {
+      "run": "8d43173ba0",
+      "settings": "fce3c5242e",
+      "verified_input_paths": 159,
+      "kaggle_public": 0.475,
+      "kaggle_private": 0.455,
+      "selected": true,
+      "local_two_query_sha256": "91b17b986f1ea2b64d48715f1321d40ae49d4f8f201dec146743acb6680a2a3f"
+    }
+  }
+}

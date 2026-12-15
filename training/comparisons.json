@@ -1,0 +1,532 @@
+{
+  "validation/b-panel-v1/roster.parquet": {
+    "group": "panel",
+    "bytes": 369998,
+    "sha256": "6125882b73769b94889c8aa416290e4bd2452e037f00cae97bfa7f926c87f0de"
+  },
+  "validation/runs/ASTRA-OOF-BASE/o-new-held/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 170340,
+    "sha256": "e2c0505a2a536dc96c89c783277d93e70bb1a015e5241db49b877535dc3247fd"
+  },
+  "validation/runs/ASTRA-OOF-BASE/o-new-held/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 7653,
+    "sha256": "9e76c1fc61d82f0c019e4e006f1187eae72f04ded31a4142c91dab0b83cb7883"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247526,
+    "sha256": "5c33291db37fcf29e7bba5ca729bc15019b41c7db8798200439531158784e671"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11039,
+    "sha256": "56f33500bda314b9e5d152b63385be9a2c0f1d7434b0edd2c1e52b587c5cedcb"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247527,
+    "sha256": "bb26e6843329aa0a807bb0d5c7b40c1de252c9714909f468bf5bd05670766268"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 12828,
+    "sha256": "f8c2d7ad7b3f10d6d89ddbba1d68b525616a6c0a5176aa0aee08e189590d523f"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247505,
+    "sha256": "67f6879579f63cc6b7e77d2be93e71f6c8c736b00c2f74a3b579169f1c4ce750"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-public.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11684,
+    "sha256": "9ab2898ec0c40a884dc96f53f3351f87e00d4987ae93585d8ab9a618b778b27f"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134455,
+    "sha256": "504e16476fb7b986b57b614f4c07afac1d855de8bd06c8ce1be0303a3e724fee"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 5959,
+    "sha256": "6fea596884b80e6290adbaf304a4d19194d1406a00dc570860c3afb0261a2cfc"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134475,
+    "sha256": "cc2afc935dc506b1c1953540980a5040df4f86147a62ea120f984977930b49d1"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 7141,
+    "sha256": "bd9d14b9203642aebe782f16493c965fa624ba6c8245ece067f02e687a05079a"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134415,
+    "sha256": "98aa47488e3a603cb0a773b255b7db903a45ad9a03a3872e1476a8fef9f96f76"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-fit.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6150,
+    "sha256": "a7a1d768f7ef1eed4df18c12a041db54a2fcb8706225de1ed12c9ea9fcabad4e"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70711,
+    "sha256": "ff1036eb90d32c1318ecaef7f31f1c721dae2224d383a1f7170d568dfd61f4a7"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3124,
+    "sha256": "9457f43104a6cbc9f0ae49b6ecb9729b0be5a56ad091e1bf1bc2a730478c86d8"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70712,
+    "sha256": "b53dd1ea00182034726b6da887c5d8aa28945e0353712452773033e0c9606855"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3746,
+    "sha256": "218ca1a4a0234a88e9d2f83a9270a00cacf46f105e216a75365e403916c32592"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70665,
+    "sha256": "492c826a2e374a7a380fee3f86962a757682486e0257615270de0267b1157a13"
+  },
+  "validation/runs/ASTRA-OOF-BASE/s-timstof-held.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3158,
+    "sha256": "ba4524b49bca8a370e4dffa3a9fca8cb61e134d356fe19661918732a1f4730a8"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t1/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138196,
+    "sha256": "8ad77852b2ee13a07c62a64529e62818121326d888eda381d206a38d1f7314b4"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t1/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6255,
+    "sha256": "8ebc0c31ca7b15e22100b3454eb96af150e8387d2b88c1ce6a6a2880bdc3a3fb"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t1-own/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138262,
+    "sha256": "631fc5ea603d54a6526b596d91363fc36feb8e3e2df257de697c2cdd4f2a2c2d"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t1-own/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6393,
+    "sha256": "de818dc85e73e3297b70317f0043f8c1a4de8dbe1044d018523963365e1af143"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t2-coconut/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135905,
+    "sha256": "b69b7ae447463fd8e505eb05cd3926048201824710fef78d2b9b14abfd788638"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t2-coconut/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6540,
+    "sha256": "7181474155ac46141983f8f0ba5908aa3ce15cf987ba0b3ca9e0b14e1c7c4380"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t2-far-pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 64459,
+    "sha256": "08e7d118e68c1f4379a985cb0ee1c1740f2c02f28d3c43b3e428b66f473fe708"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t2-far-pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3119,
+    "sha256": "88baee264c97dfef4b0f8ea6b057c97cbe907276cb61d7c602f090aa319f48ea"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t3-far/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 64465,
+    "sha256": "82535ad73986366d5154ac567ac3669ca7b1763c156f82334fde989105a122e2"
+  },
+  "validation/runs/ASTRA-OOF-BASE/t3-far/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3333,
+    "sha256": "5896d5ade1e8c02c730122de3d53e19aee80ab3b0e97c89d387d107fc822927d"
+  },
+  "validation/runs/ASTRA-OOF-C/o-new-held/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 170346,
+    "sha256": "961e53e496c61da7a99c95e13d3346763af97eceb6a9a6d594ecd55b56842122"
+  },
+  "validation/runs/ASTRA-OOF-C/o-new-held/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 7684,
+    "sha256": "b01b1a2cbf8c54f2b26857eefef637b7b3d021b3cf72bc21f7af4f4d17a687df"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247517,
+    "sha256": "ca017df04b47255f75bd229339cfd274c24e5121bee2406f8a67b8dadc05338b"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11024,
+    "sha256": "38567a3e3975eeacf0c1c05b533c23d8febe157acdcefd591c692d9cff3272e2"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247532,
+    "sha256": "3e85f73c05437ad695ab18f2102ad6f5ab20f84c70f76a7b2545da99ebbc10de"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 12378,
+    "sha256": "8ba4c55c0474755e5a970ca373babde2916934e1fa04c46c3888fe6353b4e548"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 247432,
+    "sha256": "ce04f6f2bff7e4b2e78bc7f7ffb6fb4c5b4eb492e2cc7fda771b293c479283f4"
+  },
+  "validation/runs/ASTRA-OOF-C/s-public.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11739,
+    "sha256": "43facfcc1898638f6467a43ac8a1a271ca682eff39af4cc6335ea49c5a42ffe3"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134395,
+    "sha256": "17cb7a6b87bef9267c2adeef611057164022cb278f0cfb6708bcf0018d3869cb"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 5975,
+    "sha256": "2eaacd7c3ee13933b3e163581d818a9042c6dc3315fe66c700164eb2c5cca808"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134475,
+    "sha256": "37ae8e1be0c5f2575ac9fb50f7f349ec83496a03403319241013c63e57100085"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6676,
+    "sha256": "67edb3da5ed32909f1b9e48ebaaeb7a422de44f453b53790b49bef7367aa60f4"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 134411,
+    "sha256": "917674d9d83005ca6b0512b33e7e739249f8cda0d3263c7962acc4b3299227d6"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-fit.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6149,
+    "sha256": "f81f7e8c86ad9ca94fdd6e8f9c95eed969ecb1b65d54af5c7e7ad2d68c6efb44"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70619,
+    "sha256": "c6cddddc1f4dda5540c62fb5ff4ec9b873b1309c5486ed01446795236608136d"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3110,
+    "sha256": "b336a622ed2adb2005a6b71411a56a4cdecd8bcf7ae0a74a3e0573e8a91a2d1d"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70667,
+    "sha256": "5aecb96323eba8e25acef9cae289c1728cf41a46c1adee09c665361d9a3f2682"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3575,
+    "sha256": "52e2f1d6c2d49d835b32d91533c011f405b180124ba4114908b729954a8c261a"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 70611,
+    "sha256": "ea99849911c1b9c13eee54b3e06a2476e69b544182efadf04c5ea7480e2e6ff5"
+  },
+  "validation/runs/ASTRA-OOF-C/s-timstof-held.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3172,
+    "sha256": "abc0ff5960e7768b3bfeb14ebe6f61f2f60bad405a4b0939137e08ced1e695f1"
+  },
+  "validation/runs/ASTRA-OOF-C/t1/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138214,
+    "sha256": "401de06ca7e9974d1dc0e424d6f563c3f7e0c70cabb9610398b46915b94c8fcb"
+  },
+  "validation/runs/ASTRA-OOF-C/t1/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6240,
+    "sha256": "24a49045b526fb3863a065f11ac4596bbd3f9b0d0f052cc3ccd576ac1c1cd85d"
+  },
+  "validation/runs/ASTRA-OOF-C/t1-own/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138193,
+    "sha256": "95712b68ede02e5b5d2a52089d76c50f072a9622ca4beb25cc49fc703a073f04"
+  },
+  "validation/runs/ASTRA-OOF-C/t1-own/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6408,
+    "sha256": "e7845ccb2c7e961eb91ace62dc5ee2376e20b97b4afd7a51303a81da90dd4a8d"
+  },
+  "validation/runs/ASTRA-OOF-C/t2-coconut/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135866,
+    "sha256": "88faa6a8c5caabeef5da46a4c41c9e87a4954122c2b11567e98cec39684ef438"
+  },
+  "validation/runs/ASTRA-OOF-C/t2-coconut/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6524,
+    "sha256": "b9e8bfce6fda47637d19f982f5984de2a7e2ffc50b24ab87a965306cf4c43989"
+  },
+  "validation/runs/ASTRA-OOF-C/t2-far-pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 64475,
+    "sha256": "54127294f09e43e778d1dd76c0cfe59a591fe94f46441d9faab549c3859a5844"
+  },
+  "validation/runs/ASTRA-OOF-C/t2-far-pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3044,
+    "sha256": "3708bcf696c9d4b6a49500bde9ce71455110679d6fc0439edd50ccc58bb39152"
+  },
+  "validation/runs/ASTRA-OOF-C/t3-far/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 64494,
+    "sha256": "ae02533032bc8665b5769108d7fc19ec1c5a8de53ae1295acf105e23117b9e42"
+  },
+  "validation/runs/ASTRA-OOF-C/t3-far/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3169,
+    "sha256": "9a9c1ee4437eccb6f839fb62bedfd7747ae1806c4b0f469cdcf4a9083c826618"
+  },
+  "validation/runs/ASTRA-D-VOTE/o-new-held/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 171826,
+    "sha256": "03d683828f9793fc19ba5b2014e96101e9153f3320f09eb34ba304522c3ea626"
+  },
+  "validation/runs/ASTRA-D-VOTE/o-new-held/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 7684,
+    "sha256": "3ac503fbf429434948e7a5015333d91ec10a22ab9083b297549cccbfb57ed2d0"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 249010,
+    "sha256": "6815c63b53d685a586fd583041e099c41510e735e18dde0dffaf6d5ca29e1569"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11024,
+    "sha256": "0e0112bb7e810591b3250fdf2e3269f6332bf9c58a95c2cce87783a434e405bc"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 249083,
+    "sha256": "351e9f9ed485942285e174298eb7f3afe807719305514cc2280dd1a4710c5b90"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 12363,
+    "sha256": "4c85037145f01eea9d0f87f627f6f5fcf769ded16364ce61f942dddaa8bd6d8e"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 249005,
+    "sha256": "d9f6b88d5e77c7f09615d38776fbcc3d5c3124c6ce2998c7823ac50e06ac4ce4"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-public.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 11739,
+    "sha256": "25578b29e3d5f956f34110de6b471eb2adbd723a768af63b561cc837175fe985"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135934,
+    "sha256": "f6de307f63a8a35fd14fc8a3c72f33c2aadf9ed7f18a9e4bd46b5cbb0a44b2b9"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 5975,
+    "sha256": "e344de27b03dc2a366cdf90c7b084bbb60b89f10e9189777eec890ffeb84f821"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135983,
+    "sha256": "6482bcebe50e040f6d7b89c1552b6bef7086bb834a49cb967e34124ae9185735"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6645,
+    "sha256": "70abca9adadae296cdcce70b6d55aff1dddc29c9cb16b1b57c942eab3d375065"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135918,
+    "sha256": "58d47b5ff805062c4fd070d873838d82dfa82608f88d68bc83a22dc3f7f13dac"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-fit.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6149,
+    "sha256": "885666bf4873589774e25a7cd96bc6b03582c74d7e93b2279fe5ac7bc401ce0b"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 72194,
+    "sha256": "628f25a04ed4d2fdcd28fae65a91e507fec9a80aa873e1b2433d7eaae39f2774"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.database/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3125,
+    "sha256": "e2e8c9f0922d1eae4f6a3cc78e6dfe999ebf1b43f612f1cbe0918580d698eb0e"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 72218,
+    "sha256": "880c1719a7bbc29ed8d5b32a903a180d95fa3100a4cb401b4bc45d815280de9e"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.nowhere/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3575,
+    "sha256": "56a4ec8fcbc6a11a50c9e69d4bfc5986bdac78a6809504231667e0a3f8357e0f"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 72137,
+    "sha256": "c85a91a7a1fe4fc53cd5d38baa77a167c1adcfed0b06aa1ba08e5d5777dc2b67"
+  },
+  "validation/runs/ASTRA-D-VOTE/s-timstof-held.pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3172,
+    "sha256": "de4be2ce322b21e072661e04ce559a19d1f9ae206f90230d465aea89fa846e60"
+  },
+  "validation/runs/ASTRA-D-VOTE/t1/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 139695,
+    "sha256": "ab2b6c6cb38d0a67769972a02f1b08c0cb3d7bb650f65ee19595bffb4dd083bc"
+  },
+  "validation/runs/ASTRA-D-VOTE/t1/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6240,
+    "sha256": "581e3b4fc2196b7101893e8602fc1a99e11948c738e475146716c361d0981d0c"
+  },
+  "validation/runs/ASTRA-D-VOTE/t1-own/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 139751,
+    "sha256": "d8d08975113587677da5f78c5df2230c3a0ea8660dd519e739b9777856a9aa18"
+  },
+  "validation/runs/ASTRA-D-VOTE/t1-own/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6408,
+    "sha256": "a0fcad1c68c2d12b26b0278909a6faa40768d3abe84eb7c927896770ebc09b9a"
+  },
+  "validation/runs/ASTRA-D-VOTE/t2-coconut/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 137383,
+    "sha256": "c68ce0d7ee88cb72862fd846e5f357a1a7ed307b0ac5dfb5b4ab90ad4d535e9f"
+  },
+  "validation/runs/ASTRA-D-VOTE/t2-coconut/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 6524,
+    "sha256": "d48c33e2be3fa7e24e7b79351b2f4ed29d13e9ac823012c8a550fa13edac5608"
+  },
+  "validation/runs/ASTRA-D-VOTE/t2-far-pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 65946,
+    "sha256": "8779dbd15f0ae523a2a3596b6f35318d122badefa368a4fcabd8e3cc83709073"
+  },
+  "validation/runs/ASTRA-D-VOTE/t2-far-pubchem/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3044,
+    "sha256": "c0d86346fe802d338abd66accbbd1d731a7a95a49d5a7527f10ceb51ef9e3ee0"
+  },
+  "validation/runs/ASTRA-D-VOTE/t3-far/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 65962,
+    "sha256": "0784506d1d3596de73587edbd8363454c4b5dec4ebb974a98ce84146aa5cbd1e"
+  },
+  "validation/runs/ASTRA-D-VOTE/t3-far/molecule_scores.csv": {
+    "group": "comparisons",
+    "bytes": 3169,
+    "sha256": "ceb041a3e9d1d6f01d7de2ad3712e7f07bc33247b0ac1293a3d0ba655dd9e4d2"
+  },
+  "validation/runs/NEON-ASTRA-B18/o-new-held/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 171110,
+    "sha256": "e6da90b94470c31ffa010187288190d666348c26d3aa359ae0c92fbf78cc80aa"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-public.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 248344,
+    "sha256": "17eeeb397512456e9866f9c348b347fed23bc3b16bcc36d7579e02b92e2028c6"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-public.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 248356,
+    "sha256": "3f3c7bdf20b80e532e7776518a4cbdd9155f18c998082edd59b7f9c31f231fe7"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-public.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 248372,
+    "sha256": "c9d82a7af57efa60992381f7c4b97e3207bb4d3a6c58cdeccb8b3bfc581b0db7"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-fit.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135156,
+    "sha256": "30d228bbdb3e429680e1cf07355fb89a3d082390d5217c95ad3c8937ccc386f5"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-fit.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135250,
+    "sha256": "113047c542d245a3ce6d14f002d115e0c97e23972a109cf5a8ea4d6bae50effb"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-fit.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 135156,
+    "sha256": "79ca30a46ae444f9223dff3730348446e332adff96d9e72aa2113dd318c6df01"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-held.database/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 71273,
+    "sha256": "00d23598e4f1122ed14e0ba3ae85b4295c6c4791b4bf246f6b72b668be14b338"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-held.nowhere/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 71316,
+    "sha256": "e103b150fd90fd20af9e71b11eb173749de212b505aa5e653df8f17a186a1266"
+  },
+  "validation/runs/NEON-ASTRA-B18/s-timstof-held.pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 71328,
+    "sha256": "a911b1bbe1d3db2810190e21831a8a181e56cadd78338f58d748608699f6c0ea"
+  },
+  "validation/runs/NEON-ASTRA-B18/t1/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138876,
+    "sha256": "0b8f7b64a6b5229c3396825faa24b3bfe58628bcaed52a41ff5f1f28e710ce75"
+  },
+  "validation/runs/NEON-ASTRA-B18/t1-own/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 138930,
+    "sha256": "d9bc268e3495d652d26d9cc58e00cbdcd208f0231debf4cd005544b3784a0235"
+  },
+  "validation/runs/NEON-ASTRA-B18/t2-coconut/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 136440,
+    "sha256": "2e1dd518457405a089455eddd7573da0b59b15be9dfb5b6d35b92f91aee47850"
+  },
+  "validation/runs/NEON-ASTRA-B18/t2-far-pubchem/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 65109,
+    "sha256": "f2edeacb21859077a4233726d2dcfb751c90566f1405e353dd7eb981410ea93c"
+  },
+  "validation/runs/NEON-ASTRA-B18/t3-far/connectivity_order.parquet": {
+    "group": "comparisons",
+    "bytes": 65113,
+    "sha256": "f0915ed439509cecc24a00d14e5be77444427cddf1faa8887d8dbbcf52be29aa"
+  }
+}

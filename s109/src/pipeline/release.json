@@ -1,0 +1,603 @@
+{
+  "profile": {
+    "name": "s109-b-wide-v5-fp4j-gbdtpcv2-fg10-psr-pcedit",
+    "description": "S105 (2-FG + rtr-d2z + fr-v2 + ep-v2 + RegioisomerConfig.v2, no WA+WK, r4-50 writer) plus wide-v5 (b-wide-v5-fg2-rtrd2z-fp4j-rr-d50), echo-free fp4 judge (ws-fp4-rte4-cd30-everything), gbdt-pubchem-chooser-v2-everything (proposed=1500) + two_pass_shortlist, fg-all-adducts-everything (nondirect_condition_weight=0.0), per_spectrum_routing (nondirect_scan_weight=0.25), and guarded PubchemEditAugmenter.",
+    "spectra": {
+      "preprocessing": {
+        "precursor_margin": 2.0,
+        "max_peaks": 128
+      },
+      "cosine_tolerance": 0.01,
+      "comparison": {
+        "isotope_copies": false,
+        "isotope_copy_bound": false,
+        "isotope_tolerance": 0.003,
+        "precursor_margin_below": 1.6
+      }
+    },
+    "databases": {
+      "external": true,
+      "fractional_core_precursors": null
+    },
+    "library": {
+      "generator": {
+        "search_tolerance_ppm": 50.0,
+        "mass_tolerance_ppm": 10.0,
+        "min_candidates": 25,
+        "related_adducts": null
+      },
+      "confidence": 0.8,
+      "peak_weight_readings": null
+    },
+    "analogs": {
+      "generator": {
+        "search_tolerance_ppm": 50.0,
+        "mass_tolerance_ppm": 10.0,
+        "hits": 200,
+        "analogs": 5,
+        "form": "weighted",
+        "index_weights": [
+          1.0
+        ]
+      },
+      "index": {
+        "bin_width": 0.01,
+        "max_mz": 3000.0,
+        "neighbour_bins": 1
+      },
+      "encoder": null,
+      "rescoring": {
+        "similarity": "modified-cosine",
+        "searched": 1000
+      }
+    },
+    "analog_max": null,
+    "fingerprint": null,
+    "catalog_fingerprint": null,
+    "towers": null,
+    "edits": {
+      "generator": {
+        "search_tolerance_ppm": 50.0,
+        "mass_tolerance_ppm": 10.0,
+        "parents": 30,
+        "pubchem_parent_tolerance_ppm": null,
+        "pubchem_parents_read": null,
+        "products": 250,
+        "parent_chooser": null,
+        "flat_parents": true,
+        "filter_applicable": true,
+        "productive_parents": null,
+        "product_precut_parents": 100,
+        "protected_parents": 30
+      },
+      "penalty": 0.1
+    },
+    "pubchem": {
+      "generator": {
+        "search_tolerance_ppm": 50.0,
+        "mass_tolerance_ppm": 10.0,
+        "proposed": 1500,
+        "pooled": 250,
+        "chooser": {
+          "weight": 0.5,
+          "made_at_most": null
+        },
+        "separation_first": null,
+        "documented_first": null,
+        "round_trip_first": null,
+        "admission": null,
+        "precut_limit": null,
+        "precut_sep_weight": null,
+        "precut_rte_floor": null,
+        "precut_sep_floor": null,
+        "chooser_doc_quota": null
+      },
+      "penalty": 0.15,
+      "documentation_table": null
+    },
+    "pubchem_edits": null,
+    "regioisomers": {
+      "seed_top_k": 5,
+      "max_products_per_seed": 60,
+      "max_heavy_atoms": 65,
+      "precut_top_k": 50,
+      "decoder_top_k": 15,
+      "shifts": [
+        "ch3_shift_aliph",
+        "ch3_shift_onc",
+        "och3_shift",
+        "oh_shift",
+        "db_shift",
+        "carbonyl_ch2_shift"
+      ],
+      "library_skip_threshold": 0.75,
+      "seat_library_protect_threshold": 0.1,
+      "protected_top_k": 3,
+      "protected_catalog_top_k": 15,
+      "min_delta_fg": -0.03,
+      "min_delta_rte": -0.03,
+      "catalog_fg_margin": 0.05,
+      "catalog_rte_margin": 0.03,
+      "max_inserted": 5,
+      "score_decoder": true,
+      "protect_documented_catalog": true,
+      "min_delta_decoder": -5.0,
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "consensus_min_delta_decoder": 0.0,
+      "min_delta_decoder_net": null,
+      "consensus_use_decoder_net": null,
+      "precut_network": null,
+      "forward_network": null,
+      "decoder_network": null
+    },
+    "pubchem_edit_augmenter": {
+      "generator": {
+        "window_order": "round-trip",
+        "network": null,
+        "tolerance_ppm": 10.0,
+        "formula_window_ppm": 5.0,
+        "structures_per_window": 3000,
+        "parents_per_window": 30,
+        "moves": [
+          "remove a methyl",
+          "add a methyl to an oxygen or a nitrogen",
+          "add a methyl to a ring carbon",
+          "add a hydroxyl"
+        ],
+        "product_order": "reader",
+        "products": 50,
+        "mass_tolerance_ppm": 10.0,
+        "search_tolerance_ppm": 50.0,
+        "flat_parents": true,
+        "stored_bits": null
+      },
+      "guard": null,
+      "max_neutral_mass": 650.0,
+      "max_heavy_atoms": 45,
+      "max_products_per_parent": 60,
+      "max_total_products": 1000,
+      "cosine_precut_k": 150
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-everything",
+    "edit_parent_ranker_model": "ep-v2-everything",
+    "two_pass_shortlist": true,
+    "documented": null,
+    "mass_error": null,
+    "likeness": null,
+    "fragment_judge": {
+      "explanation": {
+        "bonds": 2,
+        "hydrogens": 2,
+        "tolerance_ppm": 10.0,
+        "tolerance_floor": 0.005,
+        "bond_penalty": 0.5
+      },
+      "share": {
+        "weight": 0.3,
+        "temperature": 0.05,
+        "groups": [],
+        "term": "plain"
+      },
+      "predictor": "fragment-generator",
+      "network": "fg-r1-np-everything",
+      "grid": null,
+      "records": null,
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "fallback_adducts_network": "fg-all-adducts-everything",
+      "peak_weight_cap": null,
+      "nondirect_condition_weight": 0.0
+    },
+    "chooser_records": {
+      "network": "fg-r1-np-everything",
+      "grid": "test-v1",
+      "records": null,
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ]
+    },
+    "written": {
+      "network": "r4-50-everything",
+      "writer": {
+        "beam_width": 40,
+        "finished_per_beam_place": 4,
+        "state_cache": null,
+        "pool_conditioning": null,
+        "fp_temperature": null,
+        "ensemble_pooling": null,
+        "ensemble_temperature": null,
+        "ensemble_rrf_k": null
+      },
+      "generator": {
+        "formulas": 3,
+        "kept": 25,
+        "filter_before_limit": null,
+        "search_tolerance_ppm": 50.0,
+        "mass_tolerance_ppm": 10.0,
+        "formula_rules": null,
+        "mass_formulas": null,
+        "learned_formulas": {
+          "ranker": "fr-f12x-v2-everything",
+          "counts": "all-2026-11-everything"
+        },
+        "chooser": null,
+        "formula_keep": {
+          "threshold": 0.0,
+          "weight": 1.0,
+          "probability_floor": 0.0001,
+          "score_calibration": null,
+          "zipf_c": null,
+          "zipf_alpha": null,
+          "cumulative_threshold": null,
+          "beam_budget": null,
+          "beam_exponent": null,
+          "min_beam_width": null,
+          "max_beam_width": null
+        },
+        "encoder_keep": null,
+        "fingerprint_keep": null,
+        "combined_keep": null,
+        "combined_keep_shortlist": null,
+        "peak_weight_readings": null
+      },
+      "penalty": 0.1,
+      "judged_apart": true,
+      "defers_to_earlier": true,
+      "silent": null,
+      "ensemble": null
+    },
+    "catalog_analog_bridge": null,
+    "judge": {
+      "network": "ws-fp4-rte4-cd30-everything",
+      "share": {
+        "weight": 0.1,
+        "temperature": 1.0,
+        "formula_share": 1.0
+      },
+      "ensemble": null,
+      "analog_mode": null
+    },
+    "generated_tower": null,
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all",
+      "kind": null
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything",
+      "fragments": "pubchem-b1",
+      "rescore_network": null,
+      "rescore_first": null,
+      "rich_admission": null,
+      "direct_blend_network": null,
+      "direct_blend_weight": null,
+      "nondirect_network": "rtr-d2z-everything",
+      "per_spectrum_routing": true,
+      "nondirect_scan_weight": 0.25
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "pubchem_window": "round-trip",
+      "edit_parents": "round-trip",
+      "group_term": "round-trip",
+      "formula_vote": "round-trip",
+      "edit_parent_form": "own"
+    },
+    "public_sources": {
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ],
+      "structure_tables": [],
+      "label_conflicts": "training-v1"
+    },
+    "rules": {
+      "names": [
+        "adduct-atoms"
+      ]
+    },
+    "order": "library-first-towers",
+    "ranker": null,
+    "selector": {
+      "name": "pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np",
+      "world_prior": null,
+      "documentation_table": "pubchem",
+      "fitted_pubchem_kept": 300
+    },
+    "table_ranker": null,
+    "selector_rank_correction": "b-wide-v5-fg2-rtrd2z-fp4j-rr-d50",
+    "adduct_spectrum_vote": null,
+    "pubchem_ion_vector": null,
+    "b_downstream": null,
+    "glmr_isomer_bundle_sha256": null,
+    "b_crossover_sha256": null,
+    "fragment_vote": null,
+    "spectral_order": null,
+    "spectral_source_order": null,
+    "natural_fragnet": null,
+    "energy_library_rerank": null,
+    "submitted_groups": null,
+    "submitted_probe": null,
+    "documentation_rerank": null,
+    "pubchem_leader_gate": null,
+    "lists": null,
+    "arm_fuser": null,
+    "shared_pubchem_arm": null,
+    "shared_pubchem_fingerprint": null,
+    "final_rank_fusion": null,
+    "final_stages": null,
+    "decoder_precision": null,
+    "reference_evidence": null
+  },
+  "settings_fingerprint": "2d1b267ea5",
+  "run_fingerprint": "2c6ea7eb42",
+  "files": [
+    {
+      "label": "the external structures",
+      "attached": "external/structure_database.parquet",
+      "hashed": "external/structure_database.parquet",
+      "exists": true,
+      "required": false,
+      "sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e",
+      "omitted_files": []
+    },
+    {
+      "label": "separation fingerprint network pt-fp-sep-all",
+      "attached": "models/fingerprint/pt-fp-sep-all",
+      "hashed": "models/fingerprint/pt-fp-sep-all/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "9b89dd3e187eb65e9709a04aa2bc5364c5d5df74e28235c3606df4dd44624187",
+      "omitted_files": []
+    },
+    {
+      "label": "structure decoder ws-fp4-rte4-cd30-everything",
+      "attached": "models/decoder/ws-fp4-rte4-cd30-everything",
+      "hashed": "models/decoder/ws-fp4-rte4-cd30-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "5afb7f52be7bea99db2c0ba90f286100daa4da3cc9918f7d1f1b851f5dfe5e37",
+      "omitted_files": []
+    },
+    {
+      "label": "structure decoder r4-50-everything",
+      "attached": "models/decoder/r4-50-everything",
+      "hashed": "models/decoder/r4-50-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "2f1bb2d4b280b3fc24c2697249f4e1bfa91e81c948706f0feac792ce7e7eb666",
+      "omitted_files": []
+    },
+    {
+      "label": "fragment generator fg-r1-np-everything",
+      "attached": "models/forward/fg-r1-np-everything",
+      "hashed": "models/forward/fg-r1-np-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "5c426601ee958713f69ebce5a63e88424263405783fc9c3229dc7057e9769e62",
+      "omitted_files": []
+    },
+    {
+      "label": "fragment generator fg-r1-general-everything",
+      "attached": "models/forward/fg-r1-general-everything",
+      "hashed": "models/forward/fg-r1-general-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "e390bbd5aaf9b8fdf602bbc7cd9e0be23cb3f4a8715256b351a26123fabc55e3",
+      "omitted_files": []
+    },
+    {
+      "label": "fallback adducts fragment generator fg-all-adducts-everything",
+      "attached": "models/forward/fg-all-adducts-everything",
+      "hashed": "models/forward/fg-all-adducts-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "8a34942601b08d2c89e5b8be9df968c1e2772bc3e1bb6311d6fe130109916f5f",
+      "omitted_files": []
+    },
+    {
+      "label": "round-trip encoder rte-1b-all-everything",
+      "attached": "models/round_trip_encoder/rte-1b-all-everything",
+      "hashed": "models/round_trip_encoder/rte-1b-all-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "0f40c3b0e79fa1efa7802ad836b8f4fed37fbeb7314996d65cd7f042d1060440",
+      "omitted_files": []
+    },
+    {
+      "label": "round-trip encoder rtr-d2z-everything",
+      "attached": "models/round_trip_encoder/rtr-d2z-everything",
+      "hashed": "models/round_trip_encoder/rtr-d2z-everything/weights.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "63f582ea04df9a6ef2146d0104d15fd5db44112ee3693d8593cb361f7657c45a",
+      "omitted_files": []
+    },
+    {
+      "label": "stored fragments pubchem-b1",
+      "attached": "external/derivative_fragments/pubchem-b1",
+      "hashed": "external/derivative_fragments/pubchem-b1/manifest.json",
+      "exists": true,
+      "required": true,
+      "sha256": "2e43cdcdbb40b568987bb7d5ea6792bfd4d371f98be1805dc04b5b89626fb1ea",
+      "omitted_files": []
+    },
+    {
+      "label": "pool selector pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np",
+      "attached": "models/selector/pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np.json",
+      "hashed": "models/selector/pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np.json",
+      "exists": true,
+      "required": true,
+      "sha256": "dcb6dfeaaba9972435cfe189e7212d2d3053cc9b7109600613e2957cb5c7edc7",
+      "omitted_files": []
+    },
+    {
+      "label": "selector rank correction b-wide-v5-fg2-rtrd2z-fp4j-rr-d50",
+      "attached": "models/rank_correction/b-wide-v5-fg2-rtrd2z-fp4j-rr-d50.json",
+      "hashed": "models/rank_correction/b-wide-v5-fg2-rtrd2z-fp4j-rr-d50.json",
+      "exists": true,
+      "required": true,
+      "sha256": "f918450c20e6196c62bdf1f48364eed060fa7735357ed8eb48294dc4b751debd",
+      "omitted_files": []
+    },
+    {
+      "label": "edit parent ranker ep-v2-everything",
+      "attached": "models/edit_parent_ranker/ep-v2-everything.json",
+      "hashed": "models/edit_parent_ranker/ep-v2-everything.json",
+      "exists": true,
+      "required": true,
+      "sha256": "e9a4c295ef3794cc2ed856170e7d54004078dbaa842a574f2eb44697d72938ab",
+      "omitted_files": []
+    },
+    {
+      "label": "edit parent ranker ep-v2-everything ep-v2-everything.transitions.npz",
+      "attached": "models/edit_parent_ranker/ep-v2-everything.transitions.npz",
+      "hashed": "models/edit_parent_ranker/ep-v2-everything.transitions.npz",
+      "exists": true,
+      "required": true,
+      "sha256": "4b96eece0f0bde5eeaeed3ae679e61e12b2fa040fa5d61f98ce89aa384e297b5",
+      "omitted_files": []
+    },
+    {
+      "label": "edit parent ranker ep-v2-everything ep-v2-everything.adapter_v2.pt",
+      "attached": "models/edit_parent_ranker/ep-v2-everything.adapter_v2.pt",
+      "hashed": "models/edit_parent_ranker/ep-v2-everything.adapter_v2.pt",
+      "exists": true,
+      "required": true,
+      "sha256": "4b84e3058a6d4388596e74f74924bfbe9c3665d6379f844e630ec5cf84115f64",
+      "omitted_files": []
+    },
+    {
+      "label": "pubchem chooser gbdt-pubchem-chooser-v2-everything",
+      "attached": "models/pubchem_chooser/gbdt-pubchem-chooser-v2-everything.json",
+      "hashed": "models/pubchem_chooser/gbdt-pubchem-chooser-v2-everything.json",
+      "exists": true,
+      "required": true,
+      "sha256": "5f5a5ac7fea41a2fb0273f93c6b817a785f1db65e76111f85c64b191cd2058fc",
+      "omitted_files": []
+    },
+    {
+      "label": "connections of structure decoder r4-50-everything",
+      "attached": "models/decoder/r4-50-everything/connections.json",
+      "hashed": "models/decoder/r4-50-everything/connections.json",
+      "exists": true,
+      "required": true,
+      "sha256": "bc4dea8033fb70e6a1d9cee0e4d855c2f7a38aa829fdd5985dfcf1aa499cf98e",
+      "omitted_files": []
+    },
+    {
+      "label": "formula ranker fr-f12x-v2-everything",
+      "attached": "models/formula_ranker/fr-f12x-v2-everything.json",
+      "hashed": "models/formula_ranker/fr-f12x-v2-everything.json",
+      "exists": true,
+      "required": true,
+      "sha256": "1f8d42e343dac1d00a7e09cd557384649a42c56618ea3416212df225a529ea04",
+      "omitted_files": []
+    },
+    {
+      "label": "formula counts of all-2026-11-everything",
+      "attached": "external/formula_counts__all-2026-11-everything.parquet",
+      "hashed": "external/formula_counts__all-2026-11-everything.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "e102c50d466d500898f1c894196c28986b9964d84fe9ac12ef8292cf28ee3d43",
+      "omitted_files": []
+    },
+    {
+      "label": "PubChem's structures",
+      "attached": "external/pubchem_structures.parquet",
+      "hashed": "external/pubchem_structures.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "ef38eb031fd35d6ac91e1416de9860c18ccf7c9b95b3311a35bfd462604c501a",
+      "omitted_files": []
+    },
+    {
+      "label": "the documented structures",
+      "attached": "external/documented_structures_pubchem.parquet",
+      "hashed": "external/documented_structures_pubchem.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "cbf8e862b267ce85a64ef6c70f8f6d6c02b2b62efb1d8cc1f2cce97bdbaed6f3",
+      "omitted_files": []
+    },
+    {
+      "label": "MassBank reference spectra",
+      "attached": "external/massbank_references.parquet",
+      "hashed": "external/massbank_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "8b44bdab0753309aef2248b4d0a47a9db97f7bfe9db76e324fb62eabd3519f3d",
+      "omitted_files": []
+    },
+    {
+      "label": "LOTUS/ISDB predicted reference spectra",
+      "attached": "external/lotus/14887271/references.parquet",
+      "hashed": "external/lotus/14887271/references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "880427a95b9fa095d5351ec19ad7bbe21ac1704a3c42a641917de29f92f669e8",
+      "omitted_files": []
+    },
+    {
+      "label": "MassSpecGym reference spectra",
+      "attached": "external/massspecgym_references.parquet",
+      "hashed": "external/massspecgym_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "93792d69f9e3e20efed6c416f9861add44be433f98eb430a1b8dc36554ba6ab9",
+      "omitted_files": []
+    },
+    {
+      "label": "enveda-zenodo reference spectra",
+      "attached": "external/enveda_zenodo_references.parquet",
+      "hashed": "external/enveda_zenodo_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "749159d5bd3dcfec0849ba82770498bb69f11afcc6b55bfd4b39e9764745088f",
+      "omitted_files": []
+    },
+    {
+      "label": "gnps reference spectra",
+      "attached": "external/gnps_references.parquet",
+      "hashed": "external/gnps_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "5d42cb0072e2da11c421829ee1dbfccd774dc0dd58451925533d340255d52752",
+      "omitted_files": []
+    },
+    {
+      "label": "mona reference spectra",
+      "attached": "external/mona_references.parquet",
+      "hashed": "external/mona_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "fdbd8fc5451e861dcb2ea841c85941decab74a746b1937d747fcd57887392789",
+      "omitted_files": []
+    },
+    {
+      "label": "msnlib reference spectra",
+      "attached": "external/msnlib_references.parquet",
+      "hashed": "external/msnlib_references.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "4736d19eca87266c279a5304db86a3f3e27d1165b3e5da34f99130d6f3010d7b",
+      "omitted_files": []
+    },
+    {
+      "label": "label conflicts training-v1",
+      "attached": "external/label_conflicts/training-v1.parquet",
+      "hashed": "external/label_conflicts/training-v1.parquet",
+      "exists": true,
+      "required": true,
+      "sha256": "46edc52e4a678da5fc5f0cc8aa556f404c9732bdf7fdf167feb6f14cc060622f",
+      "omitted_files": []
+    }
+  ]
+}

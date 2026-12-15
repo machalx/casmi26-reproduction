@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "downloaded_on_utc": "2026-11-19",
+  "current_alias": "data/catalog-releases/current",
+  "inputs": [
+    {
+      "file": "coconut_csv-11-2026.zip",
+      "source": "https://coconut.s3.uni-jena.de/prod/downloads/2026-11/coconut_csv-11-2026.zip",
+      "release": "November 2026",
+      "last_modified_utc": "2026-11-01T01:16:21Z",
+      "bytes": 247958739,
+      "sha256": "74582c17f34ce33ea8ff27ba721a7bcfb654e2521aa94d6d3caf53f19159187a"
+    },
+    {
+      "file": "CID-Mass.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-Mass.gz",
+      "release": "November 17, 2026 Compound Extras",
+      "last_modified_utc": "2026-11-16T23:58:38Z",
+      "bytes": 1393553069,
+      "sha256": "301edae70929f5d23d116b392d4e6aad4c8bd41328465b35113e418dbf249ec3"
+    },
+    {
+      "file": "CID-SMILES.gz",
+      "source": "https://ftp.ncbi.nlm.nih.gov/pubchem/Compound/Extras/CID-SMILES.gz",
+      "release": "November 17, 2026 Compound Extras",
+      "last_modified_utc": "2026-11-17T00:25:13Z",
+      "bytes": 1488799841,
+      "sha256": "4f05a76fe11563ed5312867b30419f4cdba4f9dcf95979496dc70a495112c632"
+    }
+  ],
+  "builder_environment": {
+    "python": "3.13.16",
+    "rdkit": "2026.3.3",
+    "pyarrow": "26.0.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "snapshots": {
+    "previous": {
+      "data_dir": "data",
+      "coconut": "October 2024",
+      "pubchem": "November 14, 2026",
+      "structure_database": {
+        "file": "data/external/structure_database.parquet",
+        "rows": 470545,
+        "bytes": 24079807,
+        "sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e"
+      },
+      "pubchem_structures": {
+        "file": "data/external/pubchem_structures.parquet",
+        "rows": 90743191,
+        "bytes": 2216263070,
+        "sha256": "ef38eb031fd35d6ac91e1416de9860c18ccf7c9b95b3311a35bfd462604c501a"
+      }
+    },
+    "current": {
+      "data_dir": "data/catalog-releases/2026-11-19",
+      "coconut": "November 2026",
+      "pubchem": "November 17, 2026",
+      "structure_database": {
+        "file": "data/catalog-releases/2026-11-19/external/structure_database.parquet",
+        "rows": 475918,
+        "bytes": 24424661,
+        "sha256": "4f83f4ef7574368112d8e4cd72fcef9585454debd539ef263235d1d674893b5d"
+      },
+      "pubchem_structures": {
+        "file": "data/catalog-releases/2026-11-19/external/pubchem_structures.parquet",
+        "rows": 90743260,
+        "bytes": 2216064990,
+        "sha256": "841f17a79de83b6cccb2cf2f03b5bc1f8349aeaee5c3e4b0c7e470a6596eee1e"
+      }
+    }
+  },
+  "counts": {
+    "coconut_source_rows": {
+      "previous": 695133,
+      "current": 738793
+    },
+    "pubchem_source_rows": {
+      "previous": 124863548,
+      "current": 124863650
+    },
+    "pubchem_formula_mass_filtered_rows": {
+      "previous": 114996961,
+      "current": 114997045
+    },
+    "coconut_key_diff": {
+      "added": {
+        "keys": 5722,
+        "by_mass_da": {
+          "0-157": 260,
+          "157-300": 981,
+          "300-500": 2391,
+          "500-800": 1176,
+          "800-1159": 566,
+          "1159-inf": 348
+        },
+        "in_previous_pubchem": 3317,
+        "in_current_pubchem": 3317
+      },
+      "removed": {
+        "keys": 349,
+        "by_mass_da": {
+          "0-157": 17,
+          "157-300": 82,
+          "300-500": 178,
+          "500-800": 48,
+          "800-1159": 17,
+          "1159-inf": 7
+        },
+        "in_previous_pubchem": 220,
+        "in_current_pubchem": 220
+      },
+      "kept": {
+        "keys": 470196,
+        "by_mass_da": {
+          "0-157": 10504,
+          "157-300": 78275,
+          "300-500": 221576,
+          "500-800": 91521,
+          "800-1159": 54700,
+          "1159-inf": 13620
+        }
+      }
+    },
+    "old_external": 470545,
+    "new_external": 475918,
+    "external_added": 5722,
+    "external_removed": 349,
+    "external_kept": 470196,
+    "train_keys": 275810,
+    "old_external_in_train": 25943,
+    "new_external_in_train": 26108,
+    "old_core_union": 720412,
+    "new_core_union": 725620,
+    "local_pool": {
+      "gained_answer": 1,
+      "lost_answer": 0,
+      "pool_membership_changed": 151,
+      "added_candidate_slots": 443,
+      "removed_candidate_slots": 252
+    }
+  },
+  "production_profile": {
+    "name": "b-written-shifted",
+    "settings_fingerprint": "d364ba6b50",
+    "run_fingerprint": "50dc4bf3ea",
+    "path": "data/catalog-releases/2026-11-19/production-profile.json",
+    "asset_hashes": {
+      "external/structure_database.parquet": "4f83f4ef7574368112d8e4cd72fcef9585454debd539ef263235d1d674893b5d",
+      "models/towers/tw-b/weights.pt": "0ced480753f9dfa9f4148e4866ccd86775b2bbfb166b8c282ee2d668b9df7e0e",
+      "models/towers/tw-c/weights.pt": "53e6ffa8755ee2f4fd42f48f448fb529e457788d4085f07d6bd4e84b8026d992",
+      "models/towers/tw-d/weights.pt": "35a8f86b1b441f4e5a7f9dd85ac1b0a8669922001719005e37c6e883087eb47d",
+      "models/decoder/g1/weights.pt": "ef0d2341098777c07980fee560cdfd34dba14e5371f80da5902e557d5fdb3345",
+      "models/decoder/g1/connections.json": "e6fb0dfbefaa9f3698e7445f8fd6d8132d59787f175620b18bafc6b3a100e239",
+      "external/pubchem_structures.parquet": "841f17a79de83b6cccb2cf2f03b5bc1f8349aeaee5c3e4b0c7e470a6596eee1e"
+    }
+  },
+  "local_coconut_control": {
+    "panel_sha256": "f0c0e5a12f785b16056202f9b85a1e8a5d0559366006c49b65451e1b0ec36900",
+    "setup": "data/local-eval/shifted-sampling-study/local-shifted-5-coconut-2026-11/setup.json",
+    "setup_sha256": "3137c7af128964da527152db7308575cd5860420862372aad86873d228c29f41",
+    "settings_fingerprint": "c7b8300ed4",
+    "run_fingerprint": "1502d85b95",
+    "paired_mrr25": {
+      "molecules": 282,
+      "families": 92,
+      "parent_mrr25": 0.32325024711088307,
+      "challenger_mrr25": 0.3223172649164557,
+      "delta": -0.0009329821944274222,
+      "family_bootstrap_95": [
+        -0.010486572088193402,
+        0.005315494142577606
+      ],
+      "better": 5,
+      "worse": 5,
+      "gained_first": 1,
+      "lost_first": 1
+    },
+    "diagnostics": {
+      "candidate_database_structures": 636773,
+      "candidate_pool_median": 47.0,
+      "candidate_pools_sha256": "52acfb4a87bd7986bf256b8aabdcba9a7db509d52a9750c9dc1e5aae263f1593",
+      "reference_spectra": 1057136,
+      "reference_structures": 173574
+    }
+  },
+  "mass_matched_windows": {
+    "visible_core": {
+      "queries": 400,
+      "changed_windows": 89,
+      "queries_with_additions": 79,
+      "queries_with_removals": 13,
+      "added_query_structure_pairs": 138,
+      "removed_query_structure_pairs": 19,
+      "median_candidate_counts": [
+        107.0,
+        107.5
+      ]
+    },
+    "pubchem": {
+      "search_tolerance_ppm": 50.0,
+      "match_tolerance_ppm": 10.0,
+      "frozen_tuning": {
+        "queries": 282,
+        "changed_search_windows": 5,
+        "changed_mass_matched_windows": 0,
+        "added_mass_matched_slots": 0,
+        "removed_mass_matched_slots": 0
+      },
+      "visible_test": {
+        "queries": 400,
+        "changed_search_windows": 4,
+        "changed_mass_matched_windows": 0,
+        "added_mass_matched_slots": 0,
+        "removed_mass_matched_slots": 0
+      }
+    }
+  },
+  "panel_inventory": {
+    "previous": {
+      "historical_with_test_adduct": {
+        "in_external_structure_table": 249,
+        "in_multiple_ingest_sources": 250,
+        "in_structure_table_and_multiple_sources": 249,
+        "keys": 250
+      },
+      "organizer_timstof_and_public_excluding_historical": {
+        "in_external_structure_table": 8,
+        "in_multiple_ingest_sources": 2257,
+        "in_structure_table_and_multiple_sources": 8,
+        "keys": 2257
+      },
+      "organizer_timstof_excluding_historical": {
+        "in_external_structure_table": 51,
+        "in_multiple_ingest_sources": 2257,
+        "in_structure_table_and_multiple_sources": 8,
+        "keys": 179693
+      },
+      "public_excluding_historical": {
+        "in_external_structure_table": 25002,
+        "in_multiple_ingest_sources": 26967,
+        "in_structure_table_and_multiple_sources": 13119,
+        "keys": 92160
+      }
+    },
+    "current": {
+      "historical_with_test_adduct": {
+        "in_external_structure_table": 249,
+        "in_multiple_ingest_sources": 250,
+        "in_structure_table_and_multiple_sources": 249,
+        "keys": 250
+      },
+      "organizer_timstof_and_public_excluding_historical": {
+        "in_external_structure_table": 8,
+        "in_multiple_ingest_sources": 2257,
+        "in_structure_table_and_multiple_sources": 8,
+        "keys": 2257
+      },
+      "organizer_timstof_excluding_historical": {
+        "in_external_structure_table": 51,
+        "in_multiple_ingest_sources": 2257,
+        "in_structure_table_and_multiple_sources": 8,
+        "keys": 179693
+      },
+      "public_excluding_historical": {
+        "in_external_structure_table": 25154,
+        "in_multiple_ingest_sources": 26967,
+        "in_structure_table_and_multiple_sources": 13143,
+        "keys": 92160
+      }
+    }
+  },
+  "reference_metadata": {
+    "previous": {
+      "massbank_keys_absent_from_train": 351,
+      "massbank_keys_absent_from_train_and_core": 210
+    },
+    "current": {
+      "massbank_keys_absent_from_train": 351,
+      "massbank_keys_absent_from_train_and_core": 205
+    }
+  },
+  "local_full_profile": {
+    "panel_sha256": "f0c0e5a12f785b16056202f9b85a1e8a5d0559366006c49b65451e1b0ec36900",
+    "setup": "data/local-eval/shifted-sampling-study/local-b-written-shifted-catalog-2026-11-19/setup.json",
+    "setup_sha256": "a61cde6ae50db30ed0bb9169199b43cf721eaa4aff0c0851786b89b5d8cfe920",
+    "pools_sha256": "60220c909fae7711bdf3a77a7cb090a9dab91382ed83a4d33d947017874f8b09",
+    "settings_fingerprint": "d364ba6b50",
+    "run_fingerprint": "50dc4bf3ea",
+    "paired_mrr25": {
+      "molecules": 282,
+      "families": 92,
+      "parent_mrr25": 0.7867021276595746,
+      "challenger_mrr25": 0.7855200945626477,
+      "delta": -0.0011820330969267141,
+      "family_bootstrap_95": [
+        -0.010964912280701754,
+        0.005000628140703514
+      ],
+      "better": 1,
+      "worse": 1,
+      "gained_first": 1,
+      "lost_first": 1
+    },
+    "metrics": {
+      "candidate_recall": 0.8652482269503546,
+      "families": 92,
+      "hit1": 0.7411347517730497,
+      "hit25": 0.851063829787234,
+      "hit5": 0.8439716312056738,
+      "missing_predictions": 0,
+      "molecules": 282,
+      "mrr25": 0.7855200945626477
+    },
+    "diagnostics": {
+      "candidate_database_structures": 636773,
+      "candidate_pool_median": 434.5,
+      "candidate_pools_sha256": "cb4a63ae773d39def947ae5aad045e4f758d75f83f9f52a4eb2c4eb1b1c1c1dc",
+      "reference_spectra": 1057136,
+      "reference_structures": 173574
+    },
+    "exposure": "unknown historical training exposure"
+  }
+}

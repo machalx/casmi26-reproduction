@@ -1,0 +1,1920 @@
+{
+  "b-wide-v5-fg2-rtrd2z-fp4j-rr-d50": {
+    "evidence_set": "wide-v5",
+    "shortlist_depth": 50,
+    "version": 1
+  },
+  "b-wide-v6-super-engine-s117": {
+    "evidence_set": "wide-v6",
+    "shortlist_depth": 40,
+    "version": 1
+  },
+  "ep-v2-everything": {
+    "metadata": {
+      "confirmation_passed": true,
+      "documentation_used": false,
+      "experiment": "EXP-edit-parent-ranker-v2",
+      "mass_error_ppm_used": false,
+      "meta_feature_networks": [
+        "rte-1b-all",
+        "pt-fp-sep"
+      ],
+      "n_molecules": 849,
+      "n_rows": 428327,
+      "natural_likeness_used": false,
+      "serving_networks": [
+        "rte-1b-all-everything",
+        "pt-fp-sep-all"
+      ],
+      "stage": "everything_serving",
+      "trained_on_everything": true,
+      "tw_b_used": false
+    },
+    "version": 2
+  },
+  "fg-all-adducts-everything": {
+    "adducts": [
+      "[M+H]+",
+      "[M+NH4]+",
+      "[M-H2O+H]+",
+      "[M-2H2O+H]+",
+      "[M+Na]+",
+      "[M+K]+",
+      "[M-H]-",
+      "[M-H2O-H]-",
+      "[M+CH2O2-H]-",
+      "[M+Cl]-"
+    ],
+    "initialized_from": null,
+    "kept_step": 150000,
+    "network": {
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "builder_hidden": 768,
+      "channel_losses": [
+        "water",
+        "ammonia",
+        "carbon-monoxide",
+        "carbon-dioxide",
+        "methanol"
+      ],
+      "condition_mode": "state",
+      "condition_rank": 8,
+      "detach_atom_states": false,
+      "dropout": 0.1,
+      "graph": {
+        "dropout": 0.1,
+        "heads": 12,
+        "layers": 6,
+        "width": 384,
+        "within_bonds": null
+      },
+      "graph_context": false,
+      "head_hidden": [
+        768,
+        384
+      ],
+      "interaction_layers": 0,
+      "max_bonds": 2,
+      "pooling": "mean"
+    },
+    "other_adducts": true,
+    "snapshot_of": "sweep:fg-all-adducts-everything/balanced-w384-nl-5-all-adducts-everything",
+    "trained_from": {
+      "stored_by": "765e4855",
+      "supplements": {},
+      "training_file": {
+        "name": null
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 128,
+      "clip_norm": 1.0,
+      "evaluate_every": 1000,
+      "held_out_structures": 0,
+      "learning_rate": 0.0003,
+      "loss_rise_limit": 1.5,
+      "max_fragments": 768,
+      "rank_from_step": 2000,
+      "rank_margin": 0.4,
+      "rank_temperature": 0.05,
+      "rank_weight": 1.0,
+      "seed": 17,
+      "spectrum_loss": "cosine",
+      "steps": 150000,
+      "warmup_steps": 2000,
+      "weight_decay": 0.01,
+      "wrong_structures": null
+    }
+  },
+  "fg-r1-general-everything": {
+    "initialized_from": null,
+    "kept_step": 150000,
+    "network": {
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "builder_hidden": 768,
+      "channel_losses": [
+        "water",
+        "ammonia",
+        "carbon-monoxide",
+        "carbon-dioxide",
+        "methanol"
+      ],
+      "condition_mode": "state",
+      "condition_rank": 8,
+      "detach_atom_states": false,
+      "dropout": 0.1,
+      "graph": {
+        "dropout": 0.1,
+        "heads": 12,
+        "layers": 6,
+        "width": 384,
+        "within_bonds": null
+      },
+      "graph_context": false,
+      "head_hidden": [
+        768,
+        384
+      ],
+      "interaction_layers": 0,
+      "max_bonds": 2,
+      "pooling": "mean"
+    },
+    "snapshot_of": "sweep:fg-retrain-long/w384-nl-5-everything",
+    "trained_from": {
+      "stored_by": "10ad496a",
+      "supplements": {},
+      "training_file": {
+        "name": null
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 128,
+      "clip_norm": 1.0,
+      "evaluate_every": 1000,
+      "held_out_structures": 0,
+      "learning_rate": 0.0003,
+      "loss_rise_limit": 1.5,
+      "max_fragments": 768,
+      "rank_from_step": 2000,
+      "rank_margin": 0.4,
+      "rank_temperature": 0.05,
+      "rank_weight": 1.0,
+      "seed": 17,
+      "spectrum_loss": "cosine",
+      "steps": 150000,
+      "warmup_steps": 1000,
+      "weight_decay": 0.01,
+      "wrong_structures": null
+    }
+  },
+  "fg-r1-np-everything": {
+    "initialized_from": null,
+    "kept_step": 150000,
+    "network": {
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "builder_hidden": 768,
+      "channel_losses": [
+        "water",
+        "ammonia",
+        "carbon-monoxide",
+        "carbon-dioxide",
+        "methanol"
+      ],
+      "condition_mode": "state",
+      "condition_rank": 8,
+      "detach_atom_states": false,
+      "dropout": 0.1,
+      "graph": {
+        "dropout": 0.1,
+        "heads": 12,
+        "layers": 6,
+        "width": 384,
+        "within_bonds": null
+      },
+      "graph_context": false,
+      "head_hidden": [
+        768,
+        384
+      ],
+      "interaction_layers": 0,
+      "max_bonds": 2,
+      "pooling": "mean"
+    },
+    "snapshot_of": "sweep:fg-retrain-long/balanced-w384-nl-5-everything",
+    "trained_from": {
+      "stored_by": "e49a2ed9",
+      "supplements": {},
+      "training_file": {
+        "name": null
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 128,
+      "clip_norm": 1.0,
+      "evaluate_every": 1000,
+      "held_out_structures": 0,
+      "learning_rate": 0.0003,
+      "loss_rise_limit": 1.5,
+      "max_fragments": 768,
+      "rank_from_step": 2000,
+      "rank_margin": 0.4,
+      "rank_temperature": 0.05,
+      "rank_weight": 1.0,
+      "seed": 17,
+      "spectrum_loss": "cosine",
+      "steps": 150000,
+      "warmup_steps": 1000,
+      "weight_decay": 0.01,
+      "wrong_structures": null
+    }
+  },
+  "fr-f12x-v2-everything": {
+    "everything": true,
+    "ranking": {
+      "bit_fit": null,
+      "cations": true,
+      "enumeration": {
+        "limits": {
+          "Br": 4,
+          "Cl": 4,
+          "F": 9,
+          "I": 1,
+          "N": 8,
+          "O": 60,
+          "P": 2,
+          "S": 4
+        },
+        "min_carbons": 1,
+        "rules": [
+          "whole rings and double bonds",
+          "no rings below zero",
+          "nitrogen parity"
+        ],
+        "tolerance_ppm": 5.0,
+        "widened_tolerance_ppm": 10.0
+      },
+      "known_patterns_only": true,
+      "offsets": {
+        "minimum_pairs": 20,
+        "organizer_negative_ppm": 0.73,
+        "organizer_positive_ppm": 2.14
+      },
+      "scoring": {
+        "drop_isotope_peaks": true,
+        "intensity_power": 0.5,
+        "isotope_parent_share": 0.8,
+        "isotope_tolerance": 0.003,
+        "loss_molecules": 2,
+        "merge_tolerance_ppm": 10.0,
+        "peak_tolerance": 0.0,
+        "peak_tolerance_ppm": 10.0,
+        "peaks": 40,
+        "precursor_window": 0.5,
+        "radical_weight": 0.5,
+        "valid_parts_only": true
+      },
+      "signs": {
+        "bromide_adducts": [
+          "[M-H]-"
+        ],
+        "bromide_mz": 78.918886,
+        "bromide_share": 0.1,
+        "bromide_tolerance": 0.003,
+        "partner_adducts": [
+          "[M+H]+",
+          "[M+NH4]+",
+          "[M-H2O+H]+",
+          "[M-2H2O+H]+",
+          "[M+Na]+",
+          "[M-H]-",
+          "[M-H2O-H]-",
+          "[M+CH2O2-H]-"
+        ],
+        "partner_share": 0.25,
+        "partner_shift": 1.9975,
+        "precursor_share": 0.02,
+        "tolerance": 0.004,
+        "tolerance_ppm": 8.0
+      },
+      "uncertainty": {
+        "negative_ppm": 0.8896358027,
+        "positive_ppm": 0.8774760657
+      },
+      "uncounted": 30,
+      "uncounted_by_explained": true,
+      "uncounted_scored": 750,
+      "uncounted_uncertainties": 2.0,
+      "window_ppm": 5.0
+    }
+  },
+  "gbdt-pubchem-chooser-v2-everything": {
+    "metadata": {
+      "features": [
+        "rte_score",
+        "rte_cosine",
+        "rte_leg",
+        "rte_gap",
+        "rte_z",
+        "rte_log_rank",
+        "fg_record_match",
+        "fg_record_gap",
+        "fg_record_z",
+        "fg_record_precision",
+        "fg_record_prec_gap",
+        "documentation",
+        "documentation_gap",
+        "analog_score",
+        "fp_separation",
+        "fp_sep_gap",
+        "fp_sep_z",
+        "fp_sep_log_rank",
+        "has_direct_ion",
+        "few_peaks",
+        "neutral_mass"
+      ],
+      "notes": null,
+      "num_boost_round": 150,
+      "num_leaves": 15,
+      "seeds": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np": {
+    "feature_set": "landed-fingerprint-separation-documentation-v1",
+    "fitted_prior": {
+      "database": 0.4606485386542744,
+      "nowhere": 0.14939097103755025,
+      "pubchem": 0.25437890648941125,
+      "references": 0.13558158381876415
+    },
+    "form": "network",
+    "l2": 0.001,
+    "make_up": {
+      "database": 0.17,
+      "nowhere": 0.53,
+      "pubchem": 0.1,
+      "references": 0.2
+    },
+    "pools": {
+      "database": {
+        "database": 1443
+      },
+      "nowhere": {
+        "nowhere": 128
+      },
+      "pubchem": {
+        "nowhere": 14,
+        "pubchem": 1179
+      },
+      "references": {
+        "database": 21,
+        "references": 127
+      }
+    }
+  },
+  "pt-fp-sep-all": {
+    "initialized_from": {
+      "name": "pt-fp-all"
+    },
+    "network": {
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "bin_width": 0.01,
+      "collision_energy": false,
+      "dropout": 0.2,
+      "fingerprint_radius": 2,
+      "fingerprint_size": 4096,
+      "formula_input": false,
+      "hidden_layers": 2,
+      "hidden_size": 1024,
+      "max_mz": 1500.0,
+      "peak_names": false,
+      "peak_transformer": {
+        "dropout": 0.1,
+        "frequencies": 64,
+        "heads": 6,
+        "layers": 4,
+        "longest_wavelength": 2000.0,
+        "peaks": 100,
+        "shortest_wavelength": 0.01,
+        "width": 192
+      },
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "reader": "peak-transformer",
+      "separation_head": true
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 1024,
+      "evaluate_every": 1000,
+      "formula_hidden_share": 0.1,
+      "learning_rate": 0.0003,
+      "peak_dropout": 0.0,
+      "seed": 0,
+      "separation_rivals": 8,
+      "separation_weight": 1.0,
+      "steps": 10000,
+      "tuning_seed": 0,
+      "tuning_share": 0.0,
+      "warmup_share": 0.05,
+      "weight_decay": 0.0
+    }
+  },
+  "r4-50-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "cross_attention_gate": false,
+      "dropout": 0.1,
+      "fingerprint_bits": 0,
+      "fingerprint_hidden": 1024,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "streams": [],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "config": {
+        "adam_beta2": 0.999,
+        "batch_size": 512,
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cross_attention_zero_start": true,
+        "evaluate_every": 5000,
+        "fingerprint_weight": 0.3,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "learning_rate": 0.0002,
+        "measured_final_steps": 2000,
+        "peak_dropout": 0.1,
+        "seed": 0,
+        "simulated_share": 0.5,
+        "snapshot_every": 20000,
+        "steps": 40000,
+        "stop_after": null,
+        "structure_share": 0.125,
+        "warmup_steps": 2000,
+        "weight_decay": 0.01,
+        "writer_learning_rate": null
+      },
+      "corpus": "all-2026-11",
+      "prior": "g2-prior-2",
+      "prior_trained_on_everything": false,
+      "simulated": {
+        "records": 6442019,
+        "store": "fg-s1-everything__test-v1",
+        "table": "held"
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "evaluate_every": 5000,
+      "hidden_share": 0.1,
+      "learning_rate": 0.0002,
+      "peak_dropout": 0.1,
+      "seed": 0,
+      "steps": 40000,
+      "structure_only_share": 0.125,
+      "tuning_share": 0.0,
+      "warmup_steps": 2000,
+      "weight_decay": 0.01
+    }
+  },
+  "rte-1b-all-everything": {
+    "kept_step": 30000,
+    "network": {
+      "bits_width": 512,
+      "critic_widths": [
+        512,
+        128
+      ],
+      "embedding_size": 256,
+      "fingerprint_head_width": 1024,
+      "formula_temperature": 0.1,
+      "formula_width": 512,
+      "fragment_adduct_width": 8,
+      "fragment_bonds": 1,
+      "fragment_explained_weight": 4.0,
+      "fragment_found_weight": 0.0,
+      "fragment_hydrogens": 2,
+      "fragment_input": false,
+      "fragment_input_hidden": 128,
+      "fragment_input_width": 512,
+      "fragment_ion_bias": 4.0,
+      "fragment_ion_width": 64,
+      "fragment_leg": true,
+      "fragment_tolerance_floor": 0.005,
+      "fragment_tolerance_ppm": 10.0,
+      "fragment_two_bond_bias": -2.0,
+      "identity_temperature": 0.05,
+      "joined_width": 1024,
+      "reader": {
+        "adducts": [
+          "[M+H]+",
+          "[M+NH4]+",
+          "[M-H2O+H]+",
+          "[M-2H2O+H]+",
+          "[M+Na]+",
+          "[M+K]+",
+          "[M-H]-",
+          "[M-H2O-H]-",
+          "[M+CH2O2-H]-",
+          "[M+Cl]-"
+        ],
+        "bin_width": 0.01,
+        "collision_energy": false,
+        "dropout": 0.2,
+        "fingerprint_radius": 2,
+        "fingerprint_size": 4096,
+        "formula_input": false,
+        "hidden_layers": 2,
+        "hidden_size": 1024,
+        "max_mz": 1500.0,
+        "peak_names": false,
+        "peak_transformer": {
+          "dropout": 0.1,
+          "frequencies": 64,
+          "heads": 6,
+          "layers": 4,
+          "longest_wavelength": 2000.0,
+          "peaks": 100,
+          "shortest_wavelength": 0.01,
+          "width": 192
+        },
+        "preprocessing": {
+          "max_peaks": 128,
+          "precursor_margin": 2.0
+        },
+        "reader": "peak-transformer",
+        "separation_head": false,
+        "synthetic_marker": false
+      },
+      "structure_side": "linear"
+    },
+    "rows_name": "rte-rows-everything-x",
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "checkpoint_every": 2000,
+      "checkpoint_minutes": 20.0,
+      "critic_others": 31,
+      "critic_weight": 1.0,
+      "cycle_weight": 0.0,
+      "evaluate_every": 2000,
+      "fingerprint_weight": 1.0,
+      "fixed_structure_side": false,
+      "formula_bit_shares": null,
+      "formula_weight": 1.0,
+      "formula_wrong": 8,
+      "gradient_clip": 1.0,
+      "height_jitter": 0.0,
+      "identity_weight": 1.0,
+      "keep": "last",
+      "kept_margin": 0.002,
+      "learning_rate_floor": 0.1,
+      "learning_rate_new": 0.0003,
+      "learning_rate_reader": 0.0001,
+      "mask_identical_inputs": false,
+      "mass_wrong": 8,
+      "near_wrong": 16,
+      "round_trip_weight": 0.5,
+      "row_formula_wrong": 12,
+      "row_mass_wrong": 4,
+      "seed": 0,
+      "steps": 30000,
+      "structure_only": 1024,
+      "structure_only_row_share": 0.5,
+      "telling_weight": 0.0,
+      "tuning_rival_spectra": 5000,
+      "warmup_share": 0.05,
+      "weight_decay": 0.01,
+      "with_rows": false
+    }
+  },
+  "rtr-d2z-everything": {
+    "kept_step": 30000,
+    "network": {
+      "bits_width": 512,
+      "critic_widths": [
+        512,
+        128
+      ],
+      "embedding_size": 256,
+      "fingerprint_head_width": 1024,
+      "formula_temperature": 0.1,
+      "formula_width": 512,
+      "fragment_adduct_width": 8,
+      "fragment_bonds": 1,
+      "fragment_explained_weight": 4.0,
+      "fragment_found_weight": 0.0,
+      "fragment_hydrogens": 2,
+      "fragment_input": false,
+      "fragment_input_hidden": 128,
+      "fragment_input_width": 512,
+      "fragment_ion_bias": 4.0,
+      "fragment_ion_width": 64,
+      "fragment_leg": true,
+      "fragment_tolerance_floor": 0.005,
+      "fragment_tolerance_ppm": 10.0,
+      "fragment_two_bond_bias": -2.0,
+      "identity_temperature": 0.05,
+      "joined_width": 1024,
+      "reader": {
+        "adducts": [
+          "[M+H]+",
+          "[M+NH4]+",
+          "[M-H2O+H]+",
+          "[M-2H2O+H]+",
+          "[M+Na]+",
+          "[M+K]+",
+          "[M-H]-",
+          "[M-H2O-H]-",
+          "[M+CH2O2-H]-",
+          "[M+Cl]-"
+        ],
+        "bin_width": 0.01,
+        "collision_energy": false,
+        "dropout": 0.2,
+        "fingerprint_radius": 2,
+        "fingerprint_size": 4096,
+        "formula_input": false,
+        "hidden_layers": 2,
+        "hidden_size": 1024,
+        "max_mz": 1500.0,
+        "peak_names": false,
+        "peak_transformer": {
+          "dropout": 0.1,
+          "frequencies": 64,
+          "heads": 6,
+          "layers": 4,
+          "longest_wavelength": 2000.0,
+          "peaks": 100,
+          "shortest_wavelength": 0.01,
+          "width": 192
+        },
+        "preprocessing": {
+          "max_peaks": 128,
+          "precursor_margin": 2.0
+        },
+        "reader": "peak-transformer",
+        "separation_head": false,
+        "synthetic_marker": false
+      },
+      "reader_extra_layers": 0,
+      "structure_side": "linear"
+    },
+    "rows_name": "rte-rows-everything-x",
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "checkpoint_every": 2000,
+      "checkpoint_minutes": 20.0,
+      "critic_others": 31,
+      "critic_weight": 1.0,
+      "cycle_weight": 0.0,
+      "evaluate_every": 2000,
+      "fingerprint_weight": 1.0,
+      "fixed_structure_side": false,
+      "formula_bit_shares": null,
+      "formula_weight": 1.0,
+      "formula_wrong": 8,
+      "gradient_clip": 1.0,
+      "height_jitter": 0.0,
+      "identity_weight": 1.0,
+      "keep": "last",
+      "kept_margin": 0.002,
+      "learning_rate_floor": 0.1,
+      "learning_rate_new": 0.0003,
+      "learning_rate_reader": 0.0001,
+      "mask_identical_inputs": false,
+      "mass_wrong": 8,
+      "near_wrong": 16,
+      "round_trip_weight": 0.5,
+      "row_formula_wrong": 12,
+      "row_mass_wrong": 4,
+      "seed": 0,
+      "steps": 30000,
+      "structure_only": 1024,
+      "structure_only_row_share": 0.5,
+      "telling_weight": 0.0,
+      "tuning_rival_spectra": 5000,
+      "warmup_share": 0.05,
+      "weight_decay": 0.01,
+      "with_rows": false
+    }
+  },
+  "rtr-d2z-s2-everything": {
+    "kept_step": 30000,
+    "network": {
+      "bits_width": 512,
+      "critic_widths": [
+        512,
+        128
+      ],
+      "embedding_size": 256,
+      "fingerprint_head_width": 1024,
+      "formula_temperature": 0.1,
+      "formula_width": 512,
+      "fragment_adduct_width": 8,
+      "fragment_bonds": 1,
+      "fragment_explained_weight": 4.0,
+      "fragment_found_weight": 0.0,
+      "fragment_hydrogens": 2,
+      "fragment_input": false,
+      "fragment_input_hidden": 128,
+      "fragment_input_width": 512,
+      "fragment_ion_bias": 4.0,
+      "fragment_ion_width": 64,
+      "fragment_leg": true,
+      "fragment_tolerance_floor": 0.005,
+      "fragment_tolerance_ppm": 10.0,
+      "fragment_two_bond_bias": -2.0,
+      "identity_temperature": 0.05,
+      "joined_width": 1024,
+      "reader": {
+        "adducts": [
+          "[M+H]+",
+          "[M+NH4]+",
+          "[M-H2O+H]+",
+          "[M-2H2O+H]+",
+          "[M+Na]+",
+          "[M+K]+",
+          "[M-H]-",
+          "[M-H2O-H]-",
+          "[M+CH2O2-H]-",
+          "[M+Cl]-"
+        ],
+        "bin_width": 0.01,
+        "collision_energy": false,
+        "dropout": 0.2,
+        "fingerprint_radius": 2,
+        "fingerprint_size": 4096,
+        "formula_input": false,
+        "hidden_layers": 2,
+        "hidden_size": 1024,
+        "max_mz": 1500.0,
+        "peak_names": false,
+        "peak_transformer": {
+          "dropout": 0.1,
+          "frequencies": 64,
+          "heads": 6,
+          "layers": 4,
+          "longest_wavelength": 2000.0,
+          "peaks": 100,
+          "shortest_wavelength": 0.01,
+          "width": 192
+        },
+        "preprocessing": {
+          "max_peaks": 128,
+          "precursor_margin": 2.0
+        },
+        "reader": "peak-transformer",
+        "separation_head": false,
+        "synthetic_marker": false
+      },
+      "reader_extra_layers": 0,
+      "structure_side": "linear"
+    },
+    "rows_name": "rte-rows-everything-x",
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "checkpoint_every": 2000,
+      "checkpoint_minutes": 20.0,
+      "critic_others": 31,
+      "critic_weight": 1.0,
+      "cycle_weight": 0.0,
+      "evaluate_every": 2000,
+      "fingerprint_weight": 1.0,
+      "fixed_structure_side": false,
+      "formula_bit_shares": null,
+      "formula_weight": 1.0,
+      "formula_wrong": 8,
+      "gradient_clip": 1.0,
+      "height_jitter": 0.0,
+      "identity_weight": 1.0,
+      "keep": "last",
+      "kept_margin": 0.002,
+      "learning_rate_floor": 0.1,
+      "learning_rate_new": 0.0003,
+      "learning_rate_reader": 0.0001,
+      "mask_identical_inputs": false,
+      "mass_wrong": 8,
+      "near_wrong": 16,
+      "round_trip_weight": 0.5,
+      "row_formula_wrong": 12,
+      "row_mass_wrong": 4,
+      "seed": 42,
+      "steps": 30000,
+      "structure_only": 1024,
+      "structure_only_row_share": 0.5,
+      "telling_weight": 0.0,
+      "tuning_rival_spectra": 5000,
+      "warmup_share": 0.05,
+      "weight_decay": 0.01,
+      "with_rows": false
+    }
+  },
+  "w6-pool-sel-r-dev": {
+    "feature_set": "landed-fingerprint-separation-documentation-v1",
+    "fitted_prior": {
+      "database": 0.7976587332953546,
+      "nowhere": 0.01747974293521806,
+      "pubchem": 0.1848615237694273,
+      "references": 0.0
+    },
+    "form": "network",
+    "l2": 0.001,
+    "make_up": {
+      "database": 0.787234,
+      "nowhere": 0.0,
+      "pubchem": 0.212766,
+      "references": 0.0
+    },
+    "pools": {
+      "database": {
+        "database": 814
+      },
+      "pubchem": {
+        "nowhere": 66,
+        "pubchem": 698
+      }
+    }
+  },
+  "wr-adduct10-rtrd2z-v2-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "analog_stream": null,
+      "bit_stream": null,
+      "cortex": null,
+      "cross_attention_gate": false,
+      "cross_attention_heads": null,
+      "dropout": 0.1,
+      "fingerprint_bits": 0,
+      "fingerprint_hidden": 1024,
+      "formula_ion_loss": null,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "neutral_loss_flags": null,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reader_heads": null,
+      "reader_size": null,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "stream_mlp": null,
+      "stream_start_token": null,
+      "streams": [
+        {
+          "features": 4096,
+          "name": "fp",
+          "tokens": 4
+        },
+        {
+          "features": 256,
+          "name": "rte",
+          "tokens": 4
+        }
+      ],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "calibration_run": "writer-nondirect-rtrd2z",
+      "conditioners": {
+        "fp": "pt-fp-sep-all",
+        "rte": "rtr-d2z-everything"
+      },
+      "config": {
+        "adam_beta2": 0.999,
+        "analog_calibrate": false,
+        "analog_dropout": null,
+        "analog_min_similarity": null,
+        "analog_slot_dropout": null,
+        "backbone_learning_rate": 3e-05,
+        "batch_size": 512,
+        "checkpoint_every": 2000,
+        "checkpoint_minutes": 10.0,
+        "conditioning": [
+          {
+            "dropout": 0.45,
+            "measured": "read",
+            "stream": "fp"
+          },
+          {
+            "dropout": 0.3,
+            "measured": "calibrated",
+            "stream": "rte"
+          }
+        ],
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cortex_aux_weight": null,
+        "cortex_frozen_backbone_steps": null,
+        "cortex_gate_weight": null,
+        "cortex_learning_rate": null,
+        "cortex_step_dropout": null,
+        "cross_attention_zero_start": false,
+        "evaluate_every": 2000,
+        "fingerprint_weight": 0.3,
+        "fp_stream_learning_rate": 5e-06,
+        "frozen_backbone_steps": 1500,
+        "frozen_writer_steps": 3000,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "intensity_jitter": 0.15,
+        "label_smoothing": null,
+        "learning_rate": 0.00015,
+        "measured_adduct_shares": [
+          0.23,
+          0.13,
+          0.16,
+          0.015,
+          0.15,
+          0.04,
+          0.11,
+          0.004,
+          0.121,
+          0.04
+        ],
+        "measured_domain_shares": null,
+        "measured_final_steps": 1000,
+        "peak_dropout": 0.15,
+        "piece_first_share": null,
+        "seed": 0,
+        "simulated_adduct_chances": [
+          0.16,
+          0.26,
+          0.16,
+          0.1,
+          0.04,
+          0.16,
+          0.08,
+          0.04
+        ],
+        "simulated_mass_jitter_ppm": 5.0,
+        "simulated_natural_share": null,
+        "simulated_noise_peaks": null,
+        "simulated_share": 0.35,
+        "snapshot_every": 2000,
+        "steps": 10000,
+        "stop_after": null,
+        "stream_hidden_share": 0.1,
+        "structure_share": 0.125,
+        "unfreeze_warmup_steps": 500,
+        "warmup_steps": 500,
+        "weight_decay": 0.01,
+        "writer_learning_rate": 1.5e-05
+      },
+      "corpus": "all-2026-11",
+      "entry": "EXP-writer-adduct10-rtrd2z",
+      "prior": "g2-prior-2",
+      "reset_stream": "rte",
+      "simulated": {
+        "store": "fg-all-adducts-everything__test-nondirect-v1__wr1-nd8",
+        "table": "held"
+      },
+      "supplement_known_only": true,
+      "supplements": {
+        "enveda-zenodo": {
+          "left_out_held": 0,
+          "left_out_licence": 0,
+          "left_out_training_copies": 63,
+          "left_out_unknown": 7082,
+          "spectra": 14692,
+          "structures": 5252
+        }
+      },
+      "warm_started_from": "ws-fp4-rte4-cd30-everything"
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "evaluate_every": 2000,
+      "hidden_share": 0.1,
+      "learning_rate": 0.00015,
+      "peak_dropout": 0.15,
+      "seed": 0,
+      "steps": 10000,
+      "structure_only_share": 0.125,
+      "tuning_share": 0.0,
+      "warmup_steps": 500,
+      "weight_decay": 0.01
+    }
+  },
+  "wr1-analog-rag-v2-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "analog_stream": {
+        "catalog_min_similarity": 0.0,
+        "catalog_top_k": 4,
+        "fingerprint_bits": 4096,
+        "fingerprint_radius": 2,
+        "formula_deltas": true,
+        "graph_dim": 1152,
+        "mass_round_da": 0.1,
+        "min_similarity": 0.0,
+        "top_k": 4
+      },
+      "bit_stream": null,
+      "cortex": null,
+      "cross_attention_gate": false,
+      "cross_attention_heads": null,
+      "dropout": 0.1,
+      "fingerprint_bits": 4096,
+      "fingerprint_hidden": 1024,
+      "formula_ion_loss": null,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "neutral_loss_flags": true,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reader_heads": null,
+      "reader_size": null,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "stream_mlp": true,
+      "stream_start_token": true,
+      "streams": [
+        {
+          "features": 4096,
+          "name": "fp",
+          "tokens": 4
+        },
+        {
+          "features": 256,
+          "name": "rte",
+          "tokens": 4
+        }
+      ],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "analog_bank": "p2-rte1b-2path-everything",
+      "calibration_run": "writer-sweep-s1",
+      "conditioners": {
+        "fp": "pt-fp-sep-all",
+        "rte": "rte-1b-all-everything"
+      },
+      "config": {
+        "adam_beta2": 0.999,
+        "analog_calibrate": true,
+        "analog_dropout": 0.15,
+        "analog_min_similarity": 0.0,
+        "analog_slot_dropout": 0.1,
+        "batch_size": 512,
+        "checkpoint_every": 2000,
+        "checkpoint_minutes": 20.0,
+        "conditioning": [
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "fp"
+          },
+          {
+            "dropout": 0.3,
+            "measured": "calibrated",
+            "stream": "rte"
+          }
+        ],
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cortex_aux_weight": null,
+        "cortex_frozen_backbone_steps": null,
+        "cortex_gate_weight": null,
+        "cortex_learning_rate": null,
+        "cortex_step_dropout": null,
+        "cross_attention_zero_start": true,
+        "evaluate_every": 5000,
+        "fingerprint_weight": 0.3,
+        "frozen_writer_steps": 2000,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "intensity_jitter": null,
+        "label_smoothing": null,
+        "learning_rate": 0.0002,
+        "measured_domain_shares": null,
+        "measured_final_steps": 2000,
+        "peak_dropout": 0.1,
+        "piece_first_share": null,
+        "seed": 0,
+        "simulated_mass_jitter_ppm": null,
+        "simulated_natural_share": null,
+        "simulated_noise_peaks": null,
+        "simulated_share": 0.5,
+        "snapshot_every": 1000000000,
+        "steps": 90000,
+        "stop_after": null,
+        "stream_hidden_share": 0.1,
+        "structure_share": 0.125,
+        "warmup_steps": 2000,
+        "weight_decay": 0.01,
+        "writer_learning_rate": null
+      },
+      "corpus": "all-2026-11",
+      "entry": "EXP-writer-analog-rag",
+      "prior": "g2-prior-2",
+      "simulated": {
+        "store": "fg-r1-np-everything__test-v1__wr1",
+        "table": "held"
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "evaluate_every": 5000,
+      "hidden_share": 0.1,
+      "learning_rate": 0.0002,
+      "peak_dropout": 0.1,
+      "seed": 0,
+      "steps": 90000,
+      "structure_only_share": 0.125,
+      "tuning_share": 0.02,
+      "warmup_steps": 2000,
+      "weight_decay": 0.01
+    }
+  },
+  "ws-fp4-judge-disc-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "analog_stream": null,
+      "bit_stream": null,
+      "cortex": null,
+      "cross_attention_gate": false,
+      "cross_attention_heads": null,
+      "dropout": 0.1,
+      "fingerprint_bits": 0,
+      "fingerprint_hidden": 1024,
+      "formula_ion_loss": null,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "neutral_loss_flags": null,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reader_heads": null,
+      "reader_size": null,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "stream_mlp": null,
+      "stream_start_token": null,
+      "streams": [
+        {
+          "features": 4096,
+          "name": "fp",
+          "tokens": 4
+        },
+        {
+          "features": 256,
+          "name": "rte",
+          "tokens": 4
+        }
+      ],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "conditioners": {
+        "fp": "pt-fp-sep-all",
+        "rte": "rte-1b-all-everything"
+      },
+      "config": {
+        "adam_beta2": 0.999,
+        "analog_calibrate": false,
+        "analog_dropout": null,
+        "analog_min_similarity": null,
+        "analog_slot_dropout": null,
+        "batch_size": 512,
+        "checkpoint_every": 2000,
+        "checkpoint_minutes": 20.0,
+        "conditioning": [
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "fp"
+          },
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "rte"
+          }
+        ],
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cortex_aux_weight": null,
+        "cortex_frozen_backbone_steps": null,
+        "cortex_gate_weight": null,
+        "cortex_learning_rate": null,
+        "cortex_step_dropout": null,
+        "cross_attention_zero_start": true,
+        "evaluate_every": 5000,
+        "fingerprint_weight": 0.3,
+        "frozen_writer_steps": null,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "intensity_jitter": null,
+        "label_smoothing": null,
+        "learning_rate": 0.0002,
+        "measured_domain_shares": null,
+        "measured_final_steps": 2000,
+        "peak_dropout": 0.1,
+        "piece_first_share": null,
+        "seed": 0,
+        "simulated_mass_jitter_ppm": null,
+        "simulated_natural_share": null,
+        "simulated_noise_peaks": null,
+        "simulated_share": 0.5,
+        "snapshot_every": 1000000000,
+        "steps": 120000,
+        "stop_after": null,
+        "stream_hidden_share": 0.1,
+        "structure_share": 0.125,
+        "warmup_steps": 2000,
+        "weight_decay": 0.01,
+        "writer_learning_rate": null
+      },
+      "corpus": "all-2026-11",
+      "judge_disc": {
+        "config": {
+          "adam_beta2": 0.999,
+          "batch_size": 32,
+          "beta_norm": 2.0,
+          "checkpoint_every": 500,
+          "checkpoint_minutes": 20.0,
+          "grad_clip": 1.0,
+          "lambda_kl_prior": 1.0,
+          "lambda_kl_spec": 1.0,
+          "lambda_sft": 1.0,
+          "learning_rate": 1.5e-05,
+          "log_every": 50,
+          "min_learning_rate_ratio": 0.1,
+          "prior_sft_weight": 0.2,
+          "seed": 42,
+          "snapshot_every": 500,
+          "steps": 3000,
+          "tau_judge": 2.5,
+          "w_ce_judge": 0.2,
+          "w_dpo_norm": 0.5,
+          "warmup_steps": 150,
+          "weight_decay": 0.01
+        },
+        "entry": "EXP-ws-fp4-judge-disc",
+        "parent": "ws-fp4-rte4-cd30-everything",
+        "rollout_groups": 29989,
+        "rollouts_name": "wr1-sft-dpo",
+        "rollouts_parent": "wr1-analog-rag-v2"
+      },
+      "prior": "g2-prior-2",
+      "simulated": {
+        "store": "fg-r1-np-everything__test-v1__wr1",
+        "table": "held"
+      },
+      "sweep": {
+        "contender": {
+          "change": "fp4-cd30 and rte4, each hidden for 30% (a combination)",
+          "conditioning": [
+            {
+              "dropout": 0.3,
+              "measured": "read",
+              "stream": "fp",
+              "tokens": 4
+            },
+            {
+              "dropout": 0.3,
+              "measured": "read",
+              "stream": "rte",
+              "tokens": 4
+            }
+          ],
+          "family": "Conditioning",
+          "kaggle": "the fingerprint is already computed at run time (B's judge pt-fp-sep-everything); the writer is handed it; 8 more memory places",
+          "name": "fp4-rte4-cd30",
+          "network": {},
+          "reason": "the two summaries together",
+          "seed": 0,
+          "shape": true,
+          "store": "fg-r1-np__test-v1__wr1",
+          "training": {}
+        },
+        "entry": "EXP-writer-sweep"
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 32,
+      "evaluate_every": 500,
+      "hidden_share": 0.1,
+      "learning_rate": 1.5e-05,
+      "peak_dropout": 0.1,
+      "seed": 42,
+      "steps": 3000,
+      "structure_only_share": 0.0,
+      "tuning_share": 0.02,
+      "warmup_steps": 150,
+      "weight_decay": 0.01
+    }
+  },
+  "ws-fp4-rte4-cd30-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "analog_stream": null,
+      "bit_stream": null,
+      "cortex": null,
+      "cross_attention_gate": false,
+      "cross_attention_heads": null,
+      "dropout": 0.1,
+      "fingerprint_bits": 0,
+      "fingerprint_hidden": 1024,
+      "formula_ion_loss": null,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "neutral_loss_flags": null,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reader_heads": null,
+      "reader_size": null,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "stream_mlp": null,
+      "stream_start_token": null,
+      "streams": [
+        {
+          "features": 4096,
+          "name": "fp",
+          "tokens": 4
+        },
+        {
+          "features": 256,
+          "name": "rte",
+          "tokens": 4
+        }
+      ],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "conditioners": {
+        "fp": "pt-fp-sep-all",
+        "rte": "rte-1b-all-everything"
+      },
+      "config": {
+        "adam_beta2": 0.999,
+        "analog_calibrate": false,
+        "analog_dropout": null,
+        "analog_min_similarity": null,
+        "analog_slot_dropout": null,
+        "batch_size": 512,
+        "checkpoint_every": 2000,
+        "checkpoint_minutes": 20.0,
+        "conditioning": [
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "fp"
+          },
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "rte"
+          }
+        ],
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cortex_aux_weight": null,
+        "cortex_frozen_backbone_steps": null,
+        "cortex_gate_weight": null,
+        "cortex_learning_rate": null,
+        "cortex_step_dropout": null,
+        "cross_attention_zero_start": true,
+        "evaluate_every": 5000,
+        "fingerprint_weight": 0.3,
+        "frozen_writer_steps": null,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "intensity_jitter": null,
+        "label_smoothing": null,
+        "learning_rate": 0.0002,
+        "measured_domain_shares": null,
+        "measured_final_steps": 2000,
+        "peak_dropout": 0.1,
+        "piece_first_share": null,
+        "seed": 0,
+        "simulated_mass_jitter_ppm": null,
+        "simulated_natural_share": null,
+        "simulated_noise_peaks": null,
+        "simulated_share": 0.5,
+        "snapshot_every": 1000000000,
+        "steps": 120000,
+        "stop_after": null,
+        "stream_hidden_share": 0.1,
+        "structure_share": 0.125,
+        "warmup_steps": 2000,
+        "weight_decay": 0.01,
+        "writer_learning_rate": null
+      },
+      "corpus": "all-2026-11",
+      "prior": "g2-prior-2",
+      "simulated": {
+        "store": "fg-r1-np-everything__test-v1__wr1",
+        "table": "held"
+      },
+      "sweep": {
+        "contender": {
+          "change": "fp4-cd30 and rte4, each hidden for 30% (a combination)",
+          "conditioning": [
+            {
+              "dropout": 0.3,
+              "measured": "read",
+              "stream": "fp",
+              "tokens": 4
+            },
+            {
+              "dropout": 0.3,
+              "measured": "read",
+              "stream": "rte",
+              "tokens": 4
+            }
+          ],
+          "family": "Conditioning",
+          "kaggle": "the fingerprint is already computed at run time (B's judge pt-fp-sep-everything); the writer is handed it; 8 more memory places",
+          "name": "fp4-rte4-cd30",
+          "network": {},
+          "reason": "the two summaries together",
+          "seed": 0,
+          "shape": true,
+          "store": "fg-r1-np__test-v1__wr1",
+          "training": {}
+        },
+        "entry": "EXP-writer-sweep"
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "evaluate_every": 5000,
+      "hidden_share": 0.1,
+      "learning_rate": 0.0002,
+      "peak_dropout": 0.1,
+      "seed": 0,
+      "steps": 120000,
+      "structure_only_share": 0.125,
+      "tuning_share": 0.02,
+      "warmup_steps": 2000,
+      "weight_decay": 0.01
+    }
+  },
+  "ws-rtrd2z-10add-everything": {
+    "network": {
+      "acquisition_features": 0,
+      "adducts": [
+        "[M+H]+",
+        "[M+NH4]+",
+        "[M-H2O+H]+",
+        "[M-2H2O+H]+",
+        "[M+Na]+",
+        "[M+K]+",
+        "[M-H]-",
+        "[M-H2O-H]-",
+        "[M+CH2O2-H]-",
+        "[M+Cl]-"
+      ],
+      "analog_stream": null,
+      "bit_stream": null,
+      "cortex": null,
+      "cross_attention_gate": false,
+      "cross_attention_heads": null,
+      "dropout": 0.1,
+      "fingerprint_bits": 0,
+      "fingerprint_hidden": 1024,
+      "formula_ion_loss": null,
+      "group_peaks": 256,
+      "heads": 6,
+      "longest_wavelength": 2000.0,
+      "mass_wavelengths": 48,
+      "max_tokens": 200,
+      "memory_norm": true,
+      "name_features": 0,
+      "neutral_loss_flags": null,
+      "peak_condition_features": 0,
+      "peak_layers": 4,
+      "preprocessing": {
+        "max_peaks": 128,
+        "precursor_margin": 2.0
+      },
+      "prior_skips_reader": true,
+      "reader_heads": null,
+      "reader_size": null,
+      "reads_origin": true,
+      "shortest_wavelength": 0.02,
+      "size": 384,
+      "spectra_per_reading": 1,
+      "stream_mlp": null,
+      "stream_start_token": null,
+      "streams": [
+        {
+          "features": 4096,
+          "name": "fp",
+          "tokens": 4
+        },
+        {
+          "features": 256,
+          "name": "rte",
+          "tokens": 4
+        }
+      ],
+      "structure_layers": 6
+    },
+    "reader_training": {
+      "calibration": {
+        "held": {
+          "count": 11970.0,
+          "mean": 0.5533894896507263,
+          "q10": 0.38325685262680054,
+          "q25": 0.4827069938182831,
+          "q50": 0.5735610723495483,
+          "q75": 0.6454649567604065,
+          "q90": 0.6966024041175842
+        },
+        "trained": {
+          "count": 20000.0,
+          "mean": 0.560287594795227,
+          "q10": 0.400258868932724,
+          "q25": 0.49148422479629517,
+          "q50": 0.5757889747619629,
+          "q75": 0.6470460891723633,
+          "q90": 0.6978052854537964
+        }
+      },
+      "conditioners": {
+        "fp": "pt-fp-sep-all",
+        "rte": "rtr-d2z-everything"
+      },
+      "config": {
+        "adam_beta2": 0.999,
+        "analog_calibrate": false,
+        "analog_dropout": null,
+        "analog_min_similarity": null,
+        "analog_slot_dropout": null,
+        "backbone_learning_rate": null,
+        "batch_size": 512,
+        "checkpoint_every": 5000,
+        "checkpoint_minutes": 15.0,
+        "conditioning": [
+          {
+            "dropout": 0.3,
+            "measured": "read",
+            "stream": "fp"
+          },
+          {
+            "dropout": 0.3,
+            "measured": "calibrated",
+            "stream": "rte"
+          }
+        ],
+        "corpus_shares": [
+          0.2,
+          0.35,
+          0.45
+        ],
+        "cortex_aux_weight": null,
+        "cortex_frozen_backbone_steps": null,
+        "cortex_gate_weight": null,
+        "cortex_learning_rate": null,
+        "cortex_step_dropout": null,
+        "cross_attention_zero_start": true,
+        "evaluate_every": 5000,
+        "fingerprint_weight": 0.3,
+        "fp_stream_learning_rate": null,
+        "frozen_backbone_steps": null,
+        "frozen_writer_steps": 2000,
+        "group_size_chances": [
+          0.18,
+          0.29,
+          0.28,
+          0.25
+        ],
+        "hidden_share": 0.1,
+        "intensity_jitter": null,
+        "label_smoothing": null,
+        "learning_rate": 0.0002,
+        "measured_adduct_shares": null,
+        "measured_domain_shares": null,
+        "measured_final_steps": 2000,
+        "peak_dropout": 0.1,
+        "piece_first_share": null,
+        "seed": 42,
+        "simulated_adduct_chances": null,
+        "simulated_mass_jitter_ppm": null,
+        "simulated_natural_share": null,
+        "simulated_noise_peaks": null,
+        "simulated_share": 0.5,
+        "snapshot_every": 1000000000,
+        "steps": 120000,
+        "stop_after": null,
+        "stream_hidden_share": 0.1,
+        "structure_share": 0.125,
+        "unfreeze_warmup_steps": null,
+        "warmup_steps": 2000,
+        "weight_decay": 0.01,
+        "writer_learning_rate": null
+      },
+      "corpus": "all-2026-11",
+      "entry": "EXP-judge-writer-rtrd2z-full10",
+      "prior": "g2-prior-2",
+      "prior_trained_on_everything": false,
+      "simulated": {
+        "mix": [
+          {
+            "adduct_chances": [
+              0.7813142396588882,
+              0.21868576034111176
+            ],
+            "adducts": [
+              "[M+H]+",
+              "[M-H]-"
+            ],
+            "records": 6442019,
+            "store": "fg-r1-np-everything__test-v1__wr1",
+            "table": "held",
+            "weight": 0.7
+          },
+          {
+            "adduct_chances": [
+              0.16,
+              0.24,
+              0.1,
+              0.18,
+              0.04,
+              0.08,
+              0.15,
+              0.05
+            ],
+            "adducts": [
+              "[M+NH4]+",
+              "[M-H2O+H]+",
+              "[M-2H2O+H]+",
+              "[M+Na]+",
+              "[M+K]+",
+              "[M-H2O-H]-",
+              "[M+CH2O2-H]-",
+              "[M+Cl]-"
+            ],
+            "records": 442941,
+            "store": "fg-all-adducts-everything__test-nondirect-v1__wr1-nd8",
+            "table": "held",
+            "weight": 0.3
+          }
+        ],
+        "store": "fg-r1-np-everything__test-v1__wr1",
+        "table": "held"
+      },
+      "supplement_known_only": true,
+      "supplements": {
+        "enveda-zenodo": {
+          "left_out_held": 0,
+          "left_out_licence": 0,
+          "left_out_training_copies": 63,
+          "left_out_unknown": 7082,
+          "spectra": 14692,
+          "structures": 5252
+        }
+      }
+    },
+    "trained_from": {
+      "supplements": {
+        "enveda-zenodo": {
+          "file": null
+        }
+      },
+      "training_file": {
+        "name": null
+      }
+    },
+    "trained_on_everything": true,
+    "training": {
+      "batch_size": 512,
+      "evaluate_every": 5000,
+      "hidden_share": 0.1,
+      "learning_rate": 0.0002,
+      "peak_dropout": 0.1,
+      "seed": 42,
+      "steps": 120000,
+      "structure_only_share": 0.125,
+      "tuning_share": 0.0,
+      "warmup_steps": 2000,
+      "weight_decay": 0.01
+    }
+  }
+}

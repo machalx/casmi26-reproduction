@@ -1,0 +1,1175 @@
+{
+  "a": {
+    "edits": {
+      "penalty": 0.03
+    },
+    "judge": {
+      "network": "g1",
+      "share": {
+        "formula_share": 0.0
+      }
+    },
+    "name": "a",
+    "order": "library-first-towers",
+    "towers": {
+      "networks": [
+        "tw-b",
+        "tw-c",
+        "tw-d"
+      ]
+    }
+  },
+  "b": {
+    "edits": {},
+    "judge": {
+      "network": "g1",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b",
+    "order": "library-first-towers",
+    "pubchem": {},
+    "towers": {
+      "networks": [
+        "tw-b",
+        "tw-c",
+        "tw-d"
+      ]
+    }
+  },
+  "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "network": "fg-r1-np"
+    },
+    "edits": {},
+    "fragment_judge": {
+      "network": "fg-r1-np",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 100,
+        "proposed": 3000,
+        "round_trip_first": 200
+      }
+    },
+    "round_trip": {
+      "network": "rte-1b-all"
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "group_term": "round-trip"
+    },
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-ft-msg"
+      ]
+    },
+    "written": {
+      "generator": {
+        "mass_formulas": {
+          "counts": "all-2026-11"
+        }
+      },
+      "network": "r4-50"
+    }
+  },
+  "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-selector-st-r450w-n10-mass-formulas-documentation-term-separation": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "network": "fg-s1-everything",
+      "records": "fg-s1-everything__test-v1"
+    },
+    "edits": {},
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "network": "fg-s1-everything",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-selector-st-r450w-n10-mass-formulas-documentation-term-separation",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "proposed": 3000
+      }
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "name": "pch-st-r450w-n10-doc-sep"
+    },
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-everything-msg"
+      ]
+    },
+    "written": {
+      "generator": {
+        "mass_formulas": {
+          "counts": "all-2026-11-everything"
+        }
+      },
+      "network": "r4-50-everything"
+    }
+  },
+  "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "network": "fg-s1-a",
+      "records": "fg-s1-a__test-v1"
+    },
+    "edits": {},
+    "fragment_judge": {
+      "network": "fg-s1-a",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "proposed": 3000
+      }
+    },
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-ft-msg"
+      ]
+    },
+    "written": {
+      "network": "r4-50"
+    }
+  },
+  "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "network": "fg-s1-a",
+      "records": "fg-s1-a__test-v1"
+    },
+    "edits": {},
+    "fingerprint_separation": {
+      "network": "pt-fp-sep"
+    },
+    "fragment_judge": {
+      "network": "fg-s1-a",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "proposed": 3000
+      }
+    },
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-ft-msg"
+      ]
+    },
+    "written": {
+      "network": "r4-50"
+    }
+  },
+  "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation-round-trip-encoder-places-fg-r1-np": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "network": "fg-r1-np"
+    },
+    "edits": {},
+    "fingerprint_separation": {
+      "network": "pt-fp-sep"
+    },
+    "fragment_judge": {
+      "network": "fg-r1-np",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation-round-trip-encoder-places-fg-r1-np",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 100,
+        "proposed": 3000,
+        "round_trip_first": 200
+      }
+    },
+    "round_trip": {
+      "network": "rte-1b-all"
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "group_term": "round-trip"
+    },
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-ft-msg"
+      ]
+    },
+    "written": {
+      "network": "r4-50"
+    }
+  },
+  "s104-b-wide-v3-fg2ens-frev-regiov2": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything"
+    },
+    "edits": {
+      "generator": {
+        "flat_parents": true
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything",
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "r4-50-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s104-b-wide-v3-fg2ens-frev-regiov2",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250
+      }
+    },
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything"
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "fitted_pubchem_kept": 300,
+      "name": "pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np"
+    },
+    "selector_rank_correction": "b-wide-v3-fg-r1-np-d50-l2-5-b5",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "towers": {
+      "networks": [
+        "tw-b-everything-msg"
+      ]
+    },
+    "written": {
+      "generator": {
+        "formula_keep": {
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11-everything",
+          "ranker": "fr-f12x-w5-everything"
+        }
+      },
+      "network": "r4-50-everything"
+    }
+  },
+  "s109-b-wide-v5-fp4j-gbdtpcv2-fg10-psr-pcedit": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything"
+    },
+    "edit_parent_ranker_model": "ep-v2-everything",
+    "edits": {
+      "generator": {
+        "filter_applicable": true,
+        "flat_parents": true,
+        "product_precut_parents": 100,
+        "products": 250,
+        "protected_parents": 30
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "fallback_adducts_network": "fg-all-adducts-everything",
+      "network": "fg-r1-np-everything",
+      "nondirect_condition_weight": 0.0,
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "ws-fp4-rte4-cd30-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s109-b-wide-v5-fp4j-gbdtpcv2-fg10-psr-pcedit",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250,
+        "proposed": 1500
+      }
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-everything",
+    "pubchem_edit_augmenter": {},
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything",
+      "nondirect_network": "rtr-d2z-everything",
+      "nondirect_scan_weight": 0.25,
+      "per_spectrum_routing": true
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "edit_parents": "round-trip",
+      "formula_vote": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "fitted_pubchem_kept": 300,
+      "name": "pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np"
+    },
+    "selector_rank_correction": "b-wide-v5-fg2-rtrd2z-fp4j-rr-d50",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "two_pass_shortlist": true,
+    "written": {
+      "generator": {
+        "formula_keep": {
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11-everything",
+          "ranker": "fr-f12x-v2-everything"
+        }
+      },
+      "network": "r4-50-everything"
+    }
+  },
+  "s110-b-dual-arm-stage-a-twin": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "catalog_analog_bridge": {
+      "fg_shortlist": 64,
+      "min_override_cosine": 0.3,
+      "reserve_bank_slots": 2
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np",
+        "fg-r1-general"
+      ],
+      "network": "fg-r1-np"
+    },
+    "decoder_precision": "auto_fp16",
+    "dual_arm_stage_a": {
+      "falsification_max_r_scope": "top5",
+      "unpin_undocumented_catalog_consensus": true
+    },
+    "edit_parent_ranker_model": "ep-v2-dev",
+    "edits": {
+      "generator": {
+        "filter_applicable": true,
+        "flat_parents": true,
+        "product_precut_parents": 100,
+        "products": 250,
+        "protected_parents": 30
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np",
+        "fg-r1-general"
+      ],
+      "fallback_adducts_network": "fg-all-adducts",
+      "network": "fg-r1-np",
+      "nondirect_condition_weight": 0.0,
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "ws-fp4-rte4-cd30",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s110-b-dual-arm-stage-a-twin",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250,
+        "proposed": 1500
+      }
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-dev",
+    "pubchem_edit_augmenter": {},
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all",
+      "nondirect_network": "rtr-d2z",
+      "nondirect_scan_weight": 0.25,
+      "per_spectrum_routing": true
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "edit_parents": "round-trip",
+      "formula_vote": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "fitted_pubchem_kept": 300,
+      "name": "pch-dev02-doc-sep-rt-fg-r1-np"
+    },
+    "selector_rank_correction": "b-wide-v5-dev02-fg2-rtrd2z-fp4j-rr-d50",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "two_pass_shortlist": true,
+    "written": {
+      "ensemble": [
+        "ws-fp4-rte4-cd30"
+      ],
+      "generator": {
+        "formula_keep": {
+          "score_calibration": "zipf",
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11",
+          "ranker": "fr-f12x-v2-dev"
+        }
+      },
+      "network": "wr1-analog-rag-v2",
+      "writer": {
+        "ensemble_pooling": "rank",
+        "state_cache": true
+      }
+    }
+  },
+  "s111astra-e": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "catalog_analog_bridge": {
+      "fg_shortlist": 64,
+      "min_override_cosine": 0.3,
+      "reserve_bank_slots": 2
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything"
+    },
+    "decoder_precision": "auto_fp16",
+    "dual_arm_arbitrator": {
+      "astra_batch": 5
+    },
+    "edit_parent_ranker_model": "ep-v2-everything",
+    "edits": {
+      "generator": {
+        "filter_applicable": true,
+        "flat_parents": true,
+        "product_precut_parents": 100,
+        "products": 250,
+        "protected_parents": 30
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "fallback_adducts_network": "fg-all-adducts-everything",
+      "network": "fg-r1-np-everything",
+      "nondirect_condition_weight": 0.0,
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "ws-fp4-rte4-cd30-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s111astra-e",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250,
+        "proposed": 1500
+      }
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-everything",
+    "pubchem_edit_augmenter": {},
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything",
+      "nondirect_network": "rtr-d2z-everything",
+      "nondirect_scan_weight": 0.25,
+      "per_spectrum_routing": true
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "edit_parents": "round-trip",
+      "formula_vote": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "name": "w6-pool-sel-r-dev"
+    },
+    "selector_decoder_temperature": 4.0,
+    "selector_pool_groups": [
+      {
+        "judged_apart": true,
+        "kept": 250,
+        "name": "pubchem",
+        "penalty": 0.15
+      },
+      {
+        "name": "edits",
+        "penalty": 0.1
+      },
+      {
+        "name": "regioisomers",
+        "penalty": 0.1
+      },
+      {
+        "name": "pubchem-edits",
+        "penalty": 0.1
+      }
+    ],
+    "selector_rank_correction": "b-wide-v6-neon-astra-15",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "two_pass_shortlist": true,
+    "written": {
+      "ensemble": [
+        "ws-fp4-rte4-cd30-everything"
+      ],
+      "generator": {
+        "formula_keep": {
+          "score_calibration": "zipf",
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11-everything",
+          "ranker": "fr-f12x-v2-everything"
+        }
+      },
+      "network": "wr1-analog-rag-v2-everything",
+      "writer": {
+        "ensemble_pooling": "rank",
+        "state_cache": true
+      }
+    }
+  },
+  "s111astra-f": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "catalog_analog_bridge": {
+      "fg_shortlist": 64,
+      "min_override_cosine": 0.3,
+      "reserve_bank_slots": 2
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything"
+    },
+    "decoder_precision": "auto_fp16",
+    "dual_arm_arbitrator": {
+      "astra_batch": 5
+    },
+    "edit_parent_ranker_model": "ep-v2-everything",
+    "edits": {
+      "generator": {
+        "filter_applicable": true,
+        "flat_parents": true,
+        "product_precut_parents": 100,
+        "products": 250,
+        "protected_parents": 30
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "fallback_adducts_network": "fg-all-adducts-everything",
+      "network": "fg-r1-np-everything",
+      "nondirect_condition_weight": 0.0,
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "ws-fp4-rte4-cd30-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s111astra-f",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250,
+        "proposed": 1500
+      }
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-everything",
+    "pubchem_edit_augmenter": {},
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything",
+      "nondirect_network": "rtr-d2z-everything",
+      "nondirect_scan_weight": 0.25,
+      "per_spectrum_routing": true
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "edit_parents": "round-trip",
+      "formula_vote": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "name": "w6-pool-sel-r-dev"
+    },
+    "selector_decoder_temperature": 4.0,
+    "selector_pool_groups": [
+      {
+        "judged_apart": true,
+        "kept": 250,
+        "name": "pubchem",
+        "penalty": 0.15
+      },
+      {
+        "name": "edits",
+        "penalty": 0.1
+      },
+      {
+        "name": "regioisomers",
+        "penalty": 0.1
+      },
+      {
+        "name": "pubchem-edits",
+        "penalty": 0.1
+      }
+    ],
+    "selector_rank_correction": "b-wide-v6-neon-astra-t3",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "two_pass_shortlist": true,
+    "written": {
+      "ensemble": [
+        "ws-fp4-rte4-cd30-everything"
+      ],
+      "generator": {
+        "formula_keep": {
+          "merge_by_total_score": true,
+          "score_calibration": "zipf",
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11-everything",
+          "ranker": "fr-f12x-v2-everything"
+        }
+      },
+      "network": "wr1-analog-rag-v2-everything",
+      "writer": {
+        "ensemble_pooling": "rank",
+        "state_cache": true
+      }
+    }
+  },
+  "s117-super-engine": {
+    "analogs": {
+      "generator": {
+        "analogs": 5
+      },
+      "rescoring": {}
+    },
+    "catalog_analog_bridge": {
+      "fg_shortlist": 64,
+      "min_override_cosine": 0.3,
+      "reserve_bank_slots": 2
+    },
+    "chooser_records": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "network": "fg-r1-np-everything"
+    },
+    "decoder_precision": "auto_fp16",
+    "dual_arm_arbitrator": {
+      "astra_batch": 6,
+      "extra_judge_networks": [
+        [
+          "disc",
+          "ws-fp4-judge-disc-everything"
+        ],
+        [
+          "rtr10",
+          "ws-rtrd2z-10add-everything"
+        ]
+      ],
+      "writer_relocations_cap": 40,
+      "writer_relocations_max_lib": 0.3,
+      "writer_relocations_top_k": 10
+    },
+    "edit_parent_ranker_model": "ep-v2-everything",
+    "edits": {
+      "generator": {
+        "filter_applicable": true,
+        "flat_parents": true,
+        "product_precut_parents": 100,
+        "products": 250,
+        "protected_parents": 30
+      }
+    },
+    "fingerprint_separation": {
+      "network": "pt-fp-sep-all"
+    },
+    "fragment_judge": {
+      "ensemble": [
+        "fg-r1-np-everything",
+        "fg-r1-general-everything"
+      ],
+      "fallback_adducts_network": "fg-all-adducts-everything",
+      "network": "fg-r1-np-everything",
+      "nondirect_condition_weight": 0.0,
+      "predictor": "fragment-generator",
+      "share": {
+        "groups": [],
+        "term": "plain",
+        "weight": 0.3
+      }
+    },
+    "judge": {
+      "network": "ws-fp4-rte4-cd30-everything",
+      "share": {
+        "formula_share": 1.0
+      }
+    },
+    "name": "s117-super-engine",
+    "order": "library-first-towers",
+    "pubchem": {
+      "generator": {
+        "chooser": {
+          "weight": 0.5
+        },
+        "pooled": 250,
+        "proposed": 1500
+      }
+    },
+    "pubchem_chooser_model": "gbdt-pubchem-chooser-v2-everything",
+    "pubchem_edit_augmenter": {},
+    "public_sources": {
+      "label_conflicts": "training-v1",
+      "references": [
+        "enveda-zenodo",
+        "gnps",
+        "mona",
+        "msnlib"
+      ]
+    },
+    "regioisomers": {
+      "allow_generated_top_k_consensus": true,
+      "consensus_min_delta_decoder": 0.0,
+      "consensus_min_delta_fg": 0.0,
+      "consensus_min_delta_rte": 0.0,
+      "min_delta_decoder": -5.0,
+      "protect_documented_catalog": true,
+      "protected_catalog_top_k": 15
+    },
+    "round_trip": {
+      "network": "rte-1b-all-everything",
+      "nondirect_ensemble": [
+        "rtr-d2z-everything",
+        "rtr-d2z-s2-everything"
+      ],
+      "nondirect_network": "rtr-d2z-everything",
+      "nondirect_scan_weight": 0.25,
+      "per_spectrum_routing": true
+    },
+    "scorer_places": {
+      "database_term": "round-trip",
+      "edit_parents": "round-trip",
+      "formula_vote": "round-trip",
+      "group_term": "round-trip",
+      "pubchem_window": "round-trip"
+    },
+    "selector": {
+      "documentation_table": "pubchem",
+      "name": "w6-pool-sel-r-dev"
+    },
+    "selector_decoder_temperature": 4.0,
+    "selector_pool_groups": [
+      {
+        "judged_apart": true,
+        "kept": 250,
+        "name": "pubchem",
+        "penalty": 0.15
+      },
+      {
+        "name": "edits",
+        "penalty": 0.1
+      },
+      {
+        "name": "regioisomers",
+        "penalty": 0.1
+      },
+      {
+        "name": "pubchem-edits",
+        "penalty": 0.1
+      }
+    ],
+    "selector_rank_correction": "b-wide-v6-super-engine-s117",
+    "spectra": {
+      "comparison": {
+        "precursor_margin_below": 1.6
+      }
+    },
+    "two_pass_shortlist": true,
+    "written": {
+      "ensemble": [
+        "ws-fp4-rte4-cd30-everything"
+      ],
+      "generator": {
+        "formula_keep": {
+          "merge_by_total_score": true,
+          "score_calibration": "zipf",
+          "weight": 1.0
+        },
+        "learned_formulas": {
+          "counts": "all-2026-11-everything",
+          "ranker": "fr-f12x-v2-everything"
+        }
+      },
+      "network": "wr1-analog-rag-v2-everything",
+      "nondirect_only_network": "wr-adduct10-rtrd2z-v2-everything",
+      "writer": {
+        "ensemble_pooling": "rank",
+        "state_cache": true
+      }
+    }
+  }
+}

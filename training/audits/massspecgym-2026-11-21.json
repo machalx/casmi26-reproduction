@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "file": "MassSpecGym1.5.tsv",
+      "format": "massspecgym-tsv",
+      "sha256": "50cfdd1d22f79543c59555f9ce43c6893bd788a19a42b21fb4e2e3a54673c06a",
+      "url": "https://huggingface.co/datasets/roman-bushuiev/MassSpecGym/resolve/018a9542378725cf5620423f930608730c36dd8c/data/MassSpecGym1.5.tsv",
+      "revision": "018a9542378725cf5620423f930608730c36dd8c",
+      "licence": "MIT"
+    }
+  ],
+  "baseline_inputs": {
+    "training_sha256": "9423f90ec08b941a9646b535bf0606183e86ff0c5a297978f5a70693d41bcd98",
+    "structure_table_sha256": "12f55afb5d1dc3dff0dcaf81a7038132c4281a595d9c2982fbdab4b8b8ca437e"
+  },
+  "expected_views": {
+    "massspecgym": {
+      "audit_version": 1,
+      "tuning_structures": 5392,
+      "validation_structures": 250,
+      "census": {
+        "all": {
+          "spectra": 231104,
+          "deposited_keys": 28929,
+          "connectivity_keys": 28895
+        }
+      },
+      "overlap": {
+        "all": {
+          "structures_in_training_file": 28697,
+          "structures_twin_of_a_training_structure": 167,
+          "structures_new_to_training_file": 65,
+          "spectra_same_measurement_as_training": 212682,
+          "new_spectra_of_known_structures": 18166,
+          "spectra_of_new_structures": 256
+        }
+      },
+      "new_structures": {
+        "in_neither": 6,
+        "in_pubchem": 59,
+        "in_structure_database": 36,
+        "total": 65,
+        "validation_or_tuning": 0
+      },
+      "held_out": {
+        "tuning": {
+          "structures": 602,
+          "spectra": 5063,
+          "new_spectra": 298
+        },
+        "validation": {
+          "structures": 239,
+          "spectra": 13405,
+          "new_spectra": 641
+        }
+      },
+      "far_tuning_structures": {
+        "far_structures": 237,
+        "gaining": 0
+      }
+    }
+  }
+}

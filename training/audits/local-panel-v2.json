@@ -1,0 +1,17 @@
+{
+  "version": "np-source-family-v2",
+  "expected_manifest_sha256": "f0c0e5a12f785b16056202f9b85a1e8a5d0559366006c49b65451e1b0ec36900",
+  "seed": "CASMI-2026-panel-v1",
+  "tune_source": "riken",
+  "confirm_source": "massbank",
+  "organizer_source": "enveda-180",
+  "historical_source": "enveda-np-examples",
+  "public_queries_per_arm": 256,
+  "scans_per_query": 8,
+  "mass_min": 157.0,
+  "mass_max": 1159.0,
+  "candidate_ppm": 10.0,
+  "tune_family_bucket": 0,
+  "confirm_family_bucket": 1,
+  "family_buckets": 8
+}

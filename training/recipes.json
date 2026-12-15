@@ -1,0 +1,519 @@
+{
+  "structure": {
+    "purpose": "Build the October 2024 COCONUT structure database.",
+    "steps": [
+      "build_structure_database data/external/coconut/coconut-10-2024.csv"
+    ],
+    "requires": [
+      "external/coconut/coconut-10-2024.csv"
+    ]
+  },
+  "catalog": {
+    "purpose": "Build the November 2026 COCONUT copy used for corpus assembly.",
+    "steps": [
+      "build_structure_database data/catalog-releases/2026-11-19/downloads/coconut_csv-11-2026.csv"
+    ],
+    "subroot": "catalog-releases/current"
+  },
+  "pubchem": {
+    "purpose": "Prepare the mass-sorted PubChem table, the two documentation sources and one-bond features.",
+    "steps": [
+      "build_pubchem_database data/external/pubchem/CID-SMILES.gz data/external/pubchem/CID-Mass.gz",
+      "build_documented_structures data/external/pubchemlite/PubChemLite_exposomics_20250926.csv",
+      "build_pubchem_documented_structures data/external/pubchem_documentation/CID-InChI-Key.gz data/external/pubchem_documentation/CID-SID.gz data/external/pubchem_documentation/CID-PMID.gz",
+      "fingerprint structure-arrays data/external/pubchem_structures.parquet data/external/pubchem_arrays",
+      "fingerprint derivative-fragments pubchem-b1 --derivatives data/external/pubchem_arrays --max-bonds 1"
+    ]
+  },
+  "reference": {
+    "purpose": "Audit identities and process measured and predicted library releases in order.",
+    "steps": [
+      "dataset_audit quality",
+      "dataset_audit reference-quality",
+      "dataset_audit build-massbank-references",
+      "build_lotus_references",
+      "dataset_audit massspecgym",
+      "dataset_audit build-massspecgym-references",
+      "build_public_sources held-out",
+      "build_public_sources references enveda-zenodo",
+      "build_public_sources references msnlib",
+      "build_public_sources references gnps",
+      "build_public_sources references mona",
+      "build_public_sources references gnps-imports",
+      "build_public_sources references msdial",
+      "build_public_sources label-conflicts training-v1 --library enveda-zenodo --library msnlib --library gnps --library mona --library gnps-imports --library msdial"
+    ],
+    "requires": [
+      "train.parquet",
+      "test.parquet",
+      "external/pubchem_structures.parquet",
+      "external/structure_database.parquet"
+    ]
+  },
+  "panel": {
+    "purpose": "Draw the parity set and rebuild the organizer and timsTOF splits from prepared references.",
+    "steps": [
+      "public_arm parity-set --output data/public-reference/parity-2026-11-26",
+      "dataset_audit o-new-build",
+      "b_panel t1-tims-build"
+    ],
+    "requires": [
+      "external/enveda_zenodo_references.parquet",
+      "external/msnlib_references.parquet",
+      "external/gnps_references.parquet",
+      "external/mona_references.parquet"
+    ]
+  },
+  "exclusions": {
+    "purpose": "Rebuild and verify the seven training fields of the 6,182-row exclusion roster.",
+    "steps": [
+      "training_roster"
+    ],
+    "requires": [
+      "validation/o-new/molecules.parquet",
+      "validation/b-panel-v1/t1-tims/molecules.parquet"
+    ]
+  },
+  "corpus": {
+    "purpose": "Build the structure corpus and formula counts with separate held-out and full-data versions.",
+    "steps": [
+      "towers added-catalog new-sources-2026-11",
+      "decoder corpus all-2026-11",
+      "decoder formula-counts all-2026-11",
+      "decoder corpus all-2026-11-everything --everything",
+      "decoder formula-counts all-2026-11-everything"
+    ],
+    "requires": [
+      "external/massbank_references.parquet",
+      "external/documented_structures.parquet",
+      "external/documented_structures_pubchem.parquet",
+      "external/lotus/14887271/references.parquet",
+      "catalog-releases/current/external/structure_database.parquet"
+    ]
+  },
+  "prior": {
+    "purpose": "Pretrain the structure-only decoder, then continue from its first checkpoint.",
+    "steps": [
+      "decoder pretrain g2-prior --corpus all-2026-11 --steps 100000",
+      "decoder pretrain g2-prior-2 --corpus all-2026-11 --initialize-from g2-prior --seed 1 --learning-rate 2e-4 --warmup-steps 1000 --steps 100000 --batch-size 512"
+    ]
+  },
+  "fingerprint": {
+    "purpose": "Full-data peak transformer and fingerprint separation head.",
+    "steps": [
+      "fingerprint train pt-fp-all --reader peak-transformer --steps 30000 --everything",
+      "fingerprint train pt-fp-sep-all --initialize-from pt-fp-all --reader peak-transformer --steps 10000 --learning-rate 3e-4 --separation-head --everything"
+    ],
+    "requires": [
+      "train.parquet"
+    ]
+  },
+  "fingerprint-dev": {
+    "purpose": "Held-out counterparts for out-of-fold features and calibration.",
+    "steps": [
+      "fingerprint train pt-fp --reader peak-transformer --steps 30000",
+      "fingerprint train pt-fp-sep --initialize-from pt-fp --reader peak-transformer --steps 10000 --learning-rate 3e-4 --separation-head"
+    ]
+  },
+  "rte-rows": {
+    "purpose": "Build full-data isomer negatives, retrieval rows and fragment tensors.",
+    "steps": [
+      "forward isomers iso-v1-everything --everything",
+      "fingerprint near-isomers near-v1-everything --isomers iso-v1-everything --everything",
+      "round_trip_encoder rows rte-rows-everything --everything --near-table near-v1-everything --workers 12",
+      "round_trip_encoder rows-extend rte-rows-everything rte-rows-everything-x --workers 14"
+    ]
+  },
+  "rte": {
+    "purpose": "Base round-trip encoder and the two adduct specialists.",
+    "steps": [
+      "round_trip_encoder train rte-1b-all-everything --rows rte-rows-everything-x --everything --initialize-from pt-fp-all --cycle-weight 0 --structure-side linear --fragment-leg --keep last --steps 30000",
+      "round_trip_encoder train rtr-d2z-everything --everything --rows rte-rows-everything-x --initialize-from pt-fp-all --steps 30000 --batch-size 512 --cycle-weight 0 --structure-side linear --fragment-leg --keep last --seed 0 --supplement enveda-zenodo",
+      "round_trip_encoder train rtr-d2z-s2-everything --everything --rows rte-rows-everything-x --initialize-from pt-fp-all --steps 30000 --batch-size 512 --cycle-weight 0 --structure-side linear --fragment-leg --keep last --seed 42 --supplement enveda-zenodo"
+    ],
+    "requires": [
+      "round_trip_encoder/rows/rte-rows-everything-x",
+      "models/fingerprint/pt-fp-all/weights.pt",
+      "external/enveda_zenodo_references.parquet"
+    ]
+  },
+  "rte-rows-dev": {
+    "purpose": "Exclude validation structures and build the development row set.",
+    "steps": [
+      "fingerprint derivative-table vt0 --derivatives data/external/notebooks/ishankarnick__casmi26-vt0/files",
+      "round_trip_encoder held-rows rte-held-s1m --rows 1000000",
+      "forward isomers iso-v1",
+      "fingerprint near-isomers near-v1 --isomers iso-v1",
+      "round_trip_encoder rows rte-rows-v1 --held-rows rte-held-s1m",
+      "round_trip_encoder rows-extend rte-rows-v1 rte-rows-v2"
+    ]
+  },
+  "rte-dev": {
+    "purpose": "Fit the held-out base encoder and the specialist for measured non-direct ions.",
+    "steps": [
+      "round_trip_encoder train rte-1b-all --rows rte-rows-v2 --cycle-weight 0 --structure-side linear --fragment-leg --keep last",
+      "round_trip_encoder train rtr-d2z --rows rte-rows-v2 --cycle-weight 0 --structure-side linear --fragment-leg --keep last --supplement enveda-zenodo",
+      "round_trip_encoder train rtr-d2z-s2 --rows rte-rows-v2 --cycle-weight 0 --structure-side linear --fragment-leg --keep last --supplement enveda-zenodo --seed 42"
+    ]
+  },
+  "forward-dev": {
+    "purpose": "Train the original fragment model and the general, natural-product and ten-adduct generators.",
+    "steps": [
+      "forward train fg-s1-a --steps 15000 --batch-size 128 --seed 17 --workers 10",
+      "fg_sweep run --sweep fg-retrain-long --schedule-steps 150000 --warmup-steps 1000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only w384-nl-5",
+      "forward snapshot fg-r1-general --from sweep:fg-retrain-long/w384-nl-5",
+      "fg_sweep run --sweep fg-retrain-long --schedule-steps 150000 --warmup-steps 1000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only balanced-w384-nl-5",
+      "forward snapshot fg-r1-np --from sweep:fg-retrain-long/balanced-w384-nl-5",
+      "fg_sweep run --sweep fg-all-adducts-long --schedule-steps 150000 --warmup-steps 1000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only balanced-w384-nl-5-all-adducts",
+      "forward snapshot fg-all-adducts --from sweep:fg-all-adducts-long/balanced-w384-nl-5-all-adducts"
+    ]
+  },
+  "forward": {
+    "purpose": "Train the original fragment model and the general, natural-product and ten-adduct generators.",
+    "steps": [
+      "forward train fg-s1-everything --steps 15000 --batch-size 128 --seed 17 --workers 10 --everything",
+      "fg_sweep run --sweep fg-retrain-long --schedule-steps 150000 --warmup-steps 1000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only w384-nl-5 --everything",
+      "forward snapshot fg-r1-general-everything --from sweep:fg-retrain-long/w384-nl-5-everything",
+      "fg_sweep run --sweep fg-retrain-long --schedule-steps 150000 --warmup-steps 1000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only balanced-w384-nl-5 --everything",
+      "forward snapshot fg-r1-np-everything --from sweep:fg-retrain-long/balanced-w384-nl-5-everything",
+      "fg_sweep run --sweep fg-all-adducts-everything --schedule-steps 150000 --warmup-steps 2000 --to-step 150000 --keep-steps 25000,50000,100000 --replay-steps 0 --workers 12 --only balanced-w384-nl-5-all-adducts --everything",
+      "forward snapshot fg-all-adducts-everything --from sweep:fg-all-adducts-everything/balanced-w384-nl-5-all-adducts-everything"
+    ]
+  },
+  "simulated-dev": {
+    "purpose": "Generate spectra for the R4 and conditioned writers.",
+    "steps": [
+      "forward synthesize fg-s1-a held --from corpus:all-2026-11,training,database",
+      "forward synthesize fg-r1-np held --from corpus:all-2026-11,training,database --tree-fragments --store-tag wr1"
+    ]
+  },
+  "simulated": {
+    "purpose": "Generate spectra for the R4 and conditioned writers.",
+    "steps": [
+      "forward synthesize fg-s1-everything held --from corpus:all-2026-11,training,database",
+      "forward synthesize fg-r1-np-everything held --from corpus:all-2026-11,training,database --tree-fragments --store-tag wr1"
+    ]
+  },
+  "r4-dev": {
+    "purpose": "Fit the R4-50 writer and its bond connection table.",
+    "steps": [
+      "decoder train r4-50 --initialize-from g2-prior-2 --steps 40000 --seed 0 --cross-attention-zero-start --learning-rate 2e-4 --simulated-records fg-s1-a__test-v1 --batch-size 512 --structure-share 0.125 --simulated-share 0.5",
+      "decoder connections r4-50"
+    ]
+  },
+  "r4": {
+    "purpose": "Fit the R4-50 writer and its bond connection table.",
+    "steps": [
+      "decoder train r4-50-everything --initialize-from g2-prior-2 --steps 40000 --seed 0 --cross-attention-zero-start --learning-rate 2e-4 --simulated-records fg-s1-everything__test-v1 --batch-size 512 --structure-share 0.125 --simulated-share 0.5 --everything",
+      "decoder connections r4-50-everything"
+    ]
+  },
+  "formula-dev": {
+    "purpose": "Create RTE vote rows and fit five formula rankers.",
+    "steps": [
+      "formula_ranker rows f72-50k-f12-rte --vote rte --windows 5 --coverage --tailed 0.2 --exact 0.2 --workers 10",
+      "formula_ranker fit fr-f12x-v2 --rows f72-50k-f12-rte --window 5 --objective listwise-softmax --bag 5 --lambda-l2 10.0 --threads 8"
+    ]
+  },
+  "formula": {
+    "purpose": "Create RTE vote rows and fit five formula rankers.",
+    "steps": [
+      "formula_ranker rows f72-50k-f12-rte-everything --vote rte --windows 5 --coverage --tailed 0.2 --exact 0.2 --workers 10 --everything",
+      "formula_ranker fit fr-f12x-v2-everything --rows f72-50k-f12-rte-everything --window 5 --objective listwise-softmax --bag 5 --lambda-l2 10.0 --threads 8"
+    ]
+  },
+  "sim-encoder": {
+    "purpose": "Fit the simulated analog encoder from the development RTE.",
+    "steps": [
+      "rte_simulated structures rte-rows-v2 data/scratch/rtr-structures.parquet",
+      "forward synthesize fg-r1-np held --from file:data/scratch/rtr-structures.parquet --store-tag rtr-s1 --tree-fragments",
+      "rte_simulated pairs rte-rows-v2 rtr-s1-fg-r1-np --store fg-r1-np__test-v1__rtr-s1",
+      "rte_simulated fine-tune rtr-s1b-sim --from rte-1b-all --simulated-pairs rtr-s1-fg-r1-np --simulated-share 0.3333333333333333 --simulated-on-top --steps 10000"
+    ]
+  },
+  "fp4-dev": {
+    "purpose": "Train the fingerprint and RTE conditioned decoder.",
+    "steps": [
+      "writer_sweep leaks",
+      "writer_sweep run --sweep writer-sweep-s1 --only fp4-rte4-cd30 --to-step 2000 --workers 4",
+      "writer_sweep run --long --only fp4-rte4-cd30 --workers 4",
+      "decoder connections ws-fp4-rte4-cd30"
+    ],
+    "requires": [
+      "validation/b-panel-v1/roster.parquet"
+    ]
+  },
+  "fp4": {
+    "purpose": "Train the fingerprint and RTE conditioned decoder.",
+    "steps": [
+      "writer_sweep run --long --everything --only fp4-rte4-cd30 --workers 4",
+      "decoder connections ws-fp4-rte4-cd30-everything"
+    ]
+  },
+  "wr1-dev": {
+    "purpose": "Build the measured and catalog analog bank. Train the analog writer.",
+    "steps": [
+      "writer_analog build-bank p2-rte1b-2path --encoder rte-1b-all --graph-network fg-r1-np --collapse-mode full",
+      "writer_analog train wr1-analog-rag-v2 --bank p2-rte1b-2path --use-graph --rte-tokens 4 --fp-network pt-fp-sep --fp-tokens 4 --conditioning-dropout 0.3 --stream-mlp --stream-start-token --neutral-loss-flags --fingerprint-head --frozen-writer-steps 2000 --steps 120000 --warmup-steps 2000 --evaluate-every 2000 --checkpoint-minutes 20 --workers 8",
+      "decoder connections wr1-analog-rag-v2"
+    ]
+  },
+  "wr1": {
+    "purpose": "Build the measured and catalog analog bank. Train the analog writer.",
+    "steps": [
+      "writer_analog build-bank p2-rte1b-2path-everything --encoder rte-1b-all-everything --graph-network fg-r1-np-everything --collapse-mode full --everything",
+      "writer_analog train wr1-analog-rag-v2-everything --everything --bank p2-rte1b-2path-everything --use-graph --rte-tokens 4 --fp-tokens 4 --conditioning-dropout 0.3 --stream-mlp --stream-start-token --neutral-loss-flags --fingerprint-head --frozen-writer-steps 2000 --steps 90000 --warmup-steps 2000 --evaluate-every 5000 --checkpoint-minutes 20 --workers 16",
+      "decoder connections wr1-analog-rag-v2-everything"
+    ]
+  },
+  "tower-dev": {
+    "purpose": "Rebuild the spectrum encoder and two retrieval towers used for development pools.",
+    "steps": [
+      "encoder train rank-20k --steps 20000 --batch-size 1024 --ranking-weight 0.1 --same-structure-share 0.3 --neighbours 16 --evaluate-every 2000",
+      "towers train tw-b --initialize-from-encoder rank-20k --steps 20000 --batch-size 512 --evaluate-every 2000",
+      "towers train tw-b-ft-msg --initialize-from-towers tw-b --added-catalog new-sources-2026-11 --massspecgym-pairs --steps 5000 --batch-size 512 --seed 1 --tuning-seed 0 --learning-rate 0.0003"
+    ]
+  },
+  "pools": {
+    "purpose": "Trace held-out near, far, organizer, public and tuning candidates.",
+    "steps": [
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np --splits t1,t2-coconut --record FF-NP-NEAR --hash-files",
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np --splits t2-far-pubchem,t3-far --record FF-NP-FAR --hash-files",
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation-round-trip-encoder-places-fg-r1-np --splits s-timstof --record FF-NP-ORG --hash-files",
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np --splits s-public --record FF-NP-SPUB --hash-files",
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np --splits p2,p2-pubchem --record FF-NP-250 --hash-files",
+      "retrieve validate --trace --keep-proposals 1000 --verdict pending --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-mass-formulas-twin-round-trip-encoder-places-fg-r1-np --splits t1-own --record FF-NP-T1OWN --hash-files",
+      "retrieve validate --profile b-written-shifted-stack-generator-pubchem-chooser-judge-writer-r450-twin-separation --splits o-new-held --trace --keep-proposals 1000 --record FS-PCH-twin-r450w-ONEW-held --verdict pending --hash-files"
+    ]
+  },
+  "columns": {
+    "purpose": "Recompute the separation features and materialize the masked source worlds.",
+    "steps": [
+      "joint fingerprint-column FF-NP-NEAR FF-NP-NEAR-sep --fingerprint pt-fp-sep:separation --threads 6 --splits t1,t2-coconut",
+      "joint fingerprint-column FF-NP-FAR FF-NP-FAR-sep --fingerprint pt-fp-sep:separation --threads 6 --splits t2-far-pubchem,t3-far",
+      "joint fingerprint-column FF-NP-SPUB FF-NP-SPUB-sep --fingerprint pt-fp-sep:separation --threads 6 --splits s-public",
+      "joint fingerprint-column FF-NP-250 FF-NP-250-sep --fingerprint pt-fp-sep:separation --threads 6 --splits p2,p2-pubchem",
+      "joint fingerprint-column FF-NP-T1OWN FF-NP-T1OWN-sep --fingerprint pt-fp-sep:separation --threads 6 --splits t1-own",
+      "selector pools FF-NP-ORG --splits s-timstof --held-out 250",
+      "selector pools FF-NP-SPUB-sep --splits s-public"
+    ]
+  },
+  "selector": {
+    "purpose": "Fit the shared S109 selection network from the frozen source mixture.",
+    "steps": [
+      "selector fit pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np --form network --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far,FF-NP-ORG:s-timstof.database,FF-NP-ORG:s-timstof.pubchem,FF-NP-ORG:s-timstof.nowhere --everything --make-up 0.20,0.17,0.10,0.53 --extra-term fingerprint-separation+documentation --documentation-table pubchem --seed 0 --towers-term round-trip"
+    ]
+  },
+  "selector-scores": {
+    "purpose": "Fit out-of-fold local scores and generate production feature tables.",
+    "steps": [
+      "selector validate --read FF-NP-NEAR-sep --splits t1,t2-coconut --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far --pools-out-of-fold --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-near",
+      "selector validate --read FF-NP-FAR-sep --splits t2-far-pubchem,t3-far --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far --pools-out-of-fold --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-far",
+      "selector validate --read FF-NP-ORG --splits s-timstof-held.database,s-timstof-held.pubchem,s-timstof-held.nowhere --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far  --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-org",
+      "selector validate --read FF-NP-ORG --splits s-timstof-fit.database,s-timstof-fit.pubchem,s-timstof-fit.nowhere --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far  --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-fresh",
+      "selector validate --read FF-NP-SPUB-sep --splits s-public.database,s-public.pubchem,s-public.nowhere --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far  --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-spub",
+      "selector validate --read FF-NP-T1OWN-sep --splits t1-own --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far --pools-out-of-fold --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-t1own",
+      "selector validate --read FF-NP-250-sep --splits p2,p2-pubchem --pools FF-NP-NEAR-sep:t1,FF-NP-NEAR-sep:t2-coconut,FF-NP-FAR-sep:t2-far-pubchem,FF-NP-FAR-sep:t3-far --form network --extra-term fingerprint-separation+documentation --documentation-table pubchem --towers-term round-trip --seeds 1 --workers 2 --make-up 0.2,0.17,0.1,0.53 --stand-at {prior} --scores ff-np-production-250",
+      "selector_rank_correction collect FF-NP-NEAR-sep ff-np-production-near t1 data/validation/fg-retrain-v1/full-form/tables/correction-t1.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-NEAR-sep ff-np-production-near t2-coconut data/validation/fg-retrain-v1/full-form/tables/correction-t2-coconut.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-FAR-sep ff-np-production-far t2-far-pubchem data/validation/fg-retrain-v1/full-form/tables/correction-t2-far-pubchem.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-FAR-sep ff-np-production-far t3-far data/validation/fg-retrain-v1/full-form/tables/correction-t3-far.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-T1OWN-sep ff-np-production-t1own t1-own data/validation/fg-retrain-v1/full-form/tables/correction-t1-own.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-org s-timstof-held.database data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-held.database.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-fresh s-timstof-fit.database data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-fit.database.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-SPUB-sep ff-np-production-spub s-public.database data/validation/fg-retrain-v1/full-form/tables/correction-s-public.database.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-org s-timstof-held.pubchem data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-held.pubchem.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-fresh s-timstof-fit.pubchem data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-fit.pubchem.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-SPUB-sep ff-np-production-spub s-public.pubchem data/validation/fg-retrain-v1/full-form/tables/correction-s-public.pubchem.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-org s-timstof-held.nowhere data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-held.nowhere.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-ORG ff-np-production-fresh s-timstof-fit.nowhere data/validation/fg-retrain-v1/full-form/tables/correction-s-timstof-fit.nowhere.parquet --evidence wide --structures",
+      "selector_rank_correction collect FF-NP-SPUB-sep ff-np-production-spub s-public.nowhere data/validation/fg-retrain-v1/full-form/tables/correction-s-public.nowhere.parquet --evidence wide --structures"
+    ],
+    "requires": [
+      "models/selector/pch-st-r450w-n10-doc-sep-rt-tte-fg-r1-np.json"
+    ]
+  },
+  "edits": {
+    "purpose": "Fit edit transitions and adapter, then the production edit-parent ranker.",
+    "steps": [
+      "fits/ep-v2-integration/fit_ep_v2_everything_assets.py",
+      "fits/ep-v2-integration/fit_ep_v2_everything_ranker.py"
+    ]
+  },
+  "chooser": {
+    "purpose": "Construct and confirm the candidate features before the five-fold PubChem fit.",
+    "steps": [
+      "fits/p3-2pass-gbdt-chooser/build_chooser_v2_dev_cache.py",
+      "fits/p3-2pass-gbdt-chooser/confirm_chooser_v2_folds34.py",
+      "fits/p3-2pass-gbdt-chooser/refit_chooser_v2_everything.py"
+    ]
+  },
+  "clean-np": {
+    "purpose": "Construct the filtered natural-product input to the non-direct store.",
+    "steps": [
+      "fits/lead-writer-adduct10-rtrd2z/build_clean_np_corpus.py",
+      "writer_nondirect calibrate"
+    ],
+    "requires": [
+      "validation/b-panel-v1/roster.parquet",
+      "validation/runs/FF-NP-ORG/s-timstof-fit.nowhere/kept_molecules.parquet"
+    ]
+  },
+  "specialists-dev": {
+    "purpose": "Synthesize the non-direct store, fine-tune the specialist and train the ten-adduct judge.",
+    "steps": [
+      "forward synthesize fg-all-adducts held --from file:data/scratch/clean_np_corpus_nondirect.parquet --grid test-nondirect-v1 --store-tag wr1-nd8 --tree-fragments",
+      "writer_nondirect train wr-adduct10-rtrd2z-v2 --build-connections",
+      "writer_rtrd2z train ws-rtrd2z-10add --direct-store fg-r1-np__test-v1__wr1 --nondirect-store fg-all-adducts__test-nondirect-v1__wr1-nd8 --workers 8",
+      "decoder connections ws-rtrd2z-10add"
+    ],
+    "requires": [
+      "scratch/clean_np_corpus_nondirect.parquet"
+    ]
+  },
+  "specialists": {
+    "purpose": "Synthesize the non-direct store, fine-tune the specialist and train the ten-adduct judge.",
+    "steps": [
+      "forward synthesize fg-all-adducts-everything held --from file:data/scratch/clean_np_corpus_nondirect.parquet --grid test-nondirect-v1 --store-tag wr1-nd8 --tree-fragments",
+      "writer_nondirect train wr-adduct10-rtrd2z-v2-everything --build-connections --everything",
+      "writer_rtrd2z train ws-rtrd2z-10add-everything --direct-store fg-r1-np-everything__test-v1__wr1 --nondirect-store fg-all-adducts-everything__test-nondirect-v1__wr1-nd8 --workers 8 --everything",
+      "decoder connections ws-rtrd2z-10add-everything"
+    ],
+    "requires": [
+      "scratch/clean_np_corpus_nondirect.parquet"
+    ]
+  },
+  "rollouts": {
+    "purpose": "Build query exclusions and verify the discriminative training samples.",
+    "steps": [
+      "writer_sft_dpo audit-exclusions",
+      "writer_sft_dpo prepare-queries",
+      "writer_sft_dpo rollout",
+      "writer_sft_dpo verify-rollouts"
+    ]
+  },
+  "judge-dev": {
+    "purpose": "Fine-tune the discriminative judge using verified writer rollouts.",
+    "steps": [
+      "ws_judge_disc train --name ws-fp4-judge-disc --parent ws-fp4-rte4-cd30 --steps 3000 --workers 4"
+    ]
+  },
+  "judge": {
+    "purpose": "Fine-tune the discriminative judge using verified writer rollouts.",
+    "steps": [
+      "ws_judge_disc train --name ws-fp4-judge-disc-everything --parent ws-fp4-rte4-cd30-everything --steps 3000 --workers 4 --everything"
+    ]
+  },
+  "s109-rank": {
+    "purpose": "Rebuild score features and fit the five production ranker components without old comparison CSVs.",
+    "steps": [
+      "fits/wide_v4/build_oof_enriched.py",
+      "fits/wide_v4/build_ref_readings_cache.py",
+      "fits/wide_v4/build_live_selector_replay_tables.py",
+      "fits/wide_v5/rescore_dev100_v5.py",
+      "fits/wide_v5/train_wide_v5_dev100.py --fit-only"
+    ]
+  },
+  "s119-pools": {
+    "purpose": "Trace the seven S119 base worlds for folds 0, 1 and 2.",
+    "steps": [
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits s-timstof,s-timstof-held.nowhere --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits s-timstof-fit.nowhere --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits t3-far,t2-far-pubchem --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits s-public,s-public.nowhere --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits t1,t1-own --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits t2-coconut --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files",
+      "retrieve validate --profile s110-b-dual-arm-stage-a-twin --splits o-new-held --dev-only --trace --record W6-DEV-TWIN --verdict reference --hash-files"
+    ]
+  },
+  "s119-rank": {
+    "purpose": "Fit separate retrieval and generation rankings, then generate the held-out candidate capture.",
+    "steps": [
+      "fits/wide_v6/step1_materialize_and_verify.py --materialize",
+      "fits/wide_v6/step2_fit_pool_selector_r.py",
+      "fits/wide_v6/step3_dump_wide_v6_features.py",
+      "fits/wide_v6/step4_train_eval_wide_v6.py"
+    ],
+    "requires": [
+      "validation/runs/W6-DEV-TWIN"
+    ]
+  },
+  "s119-judges": {
+    "purpose": "Score the captured union with both extra judges.",
+    "steps": [
+      "super_engine_judges data/scratch/wide_v6 data/scratch/wide_v6/dev_union_judges.parquet"
+    ],
+    "requires": [
+      "scratch/wide_v6/s111_oof_promotion_capture.parquet",
+      "scratch/wide_v6/s111_oof_grading_table.parquet"
+    ]
+  },
+  "s119-refit": {
+    "purpose": "Fit batch 18 on regenerated data and install a new serving correction. No historical comparison.",
+    "steps": [
+      "refit_fusion fit"
+    ],
+    "requires": [
+      "scratch/wide_v6/s111_oof_promotion_capture.parquet",
+      "scratch/wide_v6/s111_oof_grading_table.parquet",
+      "scratch/wide_v6/dev_union_judges.parquet",
+      "models/rank_correction/b-wide-v6-dual-arm-twin-dev.json"
+    ]
+  },
+  "s119-parent": {
+    "purpose": "Strict replay only. Require the exact historical selector and parent.",
+    "steps": [
+      "s111astra_inputs data/scratch/serving"
+    ]
+  },
+  "s119-fusion": {
+    "purpose": "Fit and verify the batch 18 fusion against archived out-of-fold rankings.",
+    "steps": [
+      "neon_fusion_fit data/scratch/wide_v6 data/scratch/serving --batch 18 --expected-run NEON-ASTRA-B18 --judges-parquet data/scratch/wide_v6/dev_union_judges.parquet --output-name b-wide-v6-super-engine-s117",
+      "refit_fusion install-verified"
+    ],
+    "requires": [
+      "scratch/wide_v6/s111_oof_promotion_capture.parquet",
+      "scratch/wide_v6/s111_oof_grading_table.parquet",
+      "scratch/serving/models/rank_correction/b-wide-v6-dual-arm-twin-dev.json",
+      "validation/runs/NEON-ASTRA-B18",
+      "scratch/wide_v6/dev_union_judges.parquet",
+      "validation/runs/ASTRA-OOF-BASE",
+      "validation/runs/ASTRA-OOF-C",
+      "validation/runs/ASTRA-D-VOTE"
+    ]
+  },
+  "s109-predict": {
+    "purpose": "Score a separately fitted data root. No original weights are substituted.",
+    "steps": [
+      "retrieve predict --profile s109-b-wide-v5-fp4j-gbdtpcv2-fg10-psr-pcedit --massbank --lotus --massspecgym --parts 1 --output data/S109-refit.csv"
+    ]
+  },
+  "s119-predict": {
+    "purpose": "Score a separately fitted data root. No original weights are substituted.",
+    "steps": [
+      "retrieve predict --profile s117-super-engine --massbank --lotus --massspecgym --parts 1 --output data/S119-refit.csv"
+    ]
+  },
+  "smoke": {
+    "purpose": "Exercise real peak-transformer training for two optimizer steps in a fresh data root.",
+    "steps": [
+      "fingerprint train proof-pt --reader peak-transformer --steps 2 --batch-size 32 --everything"
+    ],
+    "requires": [
+      "train.parquet"
+    ]
+  },
+  "rank-smoke": {
+    "purpose": "Exercise the wide-v6 fit on synthetic examples without competition data.",
+    "steps": [
+      "fits/wide_v6/step4_train_eval_wide_v6.py --synthetic-test"
+    ]
+  },
+  "s109-smoke": {
+    "purpose": "Exercise the wide-v5 ensemble on synthetic candidate features and reload its JSON.",
+    "steps": [
+      "fits/wide_v5/train_wide_v5_dev100.py --synthetic-test"
+    ]
+  }
+}
