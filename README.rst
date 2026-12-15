@@ -15,6 +15,26 @@ S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-co
 S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
 Both use a round-trip encoder and a formula ranker.
 
+Visible-test verification
+-------------------------
+
+On one RTX 5070 Ti, each submitted pipeline produced 25 different connectivity
+keys for each of the 400 visible molecules. The table compares each entry with
+a second run in which its shared formula ranker was retrained from the verified
+feature rows. Every other model was frozen. The figures describe output agreement.
+
+=====  ===============  ================  ================  =================
+Entry  Replay minutes   Same first guess  Same ordered 25   Same candidate set
+=====  ===============  ================  ================  =================
+S109   40.2             400 / 400         400 / 400         400 / 400
+S119   46.3             400 / 400         399 / 400         400 / 400
+=====  ===============  ================  ================  =================
+
+The S109 CSV matched byte for byte. S119 exchanged positions 5 and 6 for one
+molecule. The formula fit repeated exactly from the regenerated rows on this
+machine. Its model file differed from the original Kaggle asset. The hidden
+scores at the top of this page apply only to the submitted models.
+
 Start here
 ----------
 
