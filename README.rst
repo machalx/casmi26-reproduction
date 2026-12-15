@@ -113,6 +113,15 @@ use answer labels.
 
    uv run --frozen python run.py check --data "$COMPETITION" --out ../replay
 
+For a slower chemistry check, parse every candidate and deduplicate by the
+competition connectivity rule. The optional comparison reports rank agreement
+against a second set of predictions on the same molecules.
+
+.. code-block:: bash
+
+   uv run --frozen python check_predictions.py --test "$COMPETITION/test.parquet" --predictions ../replay
+   uv run --frozen python check_predictions.py --test "$COMPETITION/test.parquet" --predictions ../refit --against ../replay
+
 See `verification results <manifests/verification.json>`_ for the measured
 checks and their scope. The original serving configurations are in
 engine/src/pipeline/release.json and s109/src/pipeline/release.json.

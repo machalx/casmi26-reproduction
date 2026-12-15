@@ -33,3 +33,4 @@ __pycache__/
 .venv/
 !/training/src/pipeline/model_settings.json
 !/compare_formula.py
+!/check_predictions.py

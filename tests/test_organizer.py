@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
+import check_predictions
 import reproduce
 import run
 import train
@@ -25,6 +26,20 @@ class OrganizerChecks(unittest.TestCase):
         self.assertEqual(result["guesses"], 3)
         self.assertEqual(result["min_guesses"], 1)
         self.assertEqual(result["max_guesses"], 2)
+
+    def test_connectivity_and_rank_agreement(self):
+        path = self.root / "example.csv"
+        keyer = check_predictions.ConnectivityKeyer()
+        path.write_text("molecule_id,smiles\na,CCO;OCC\n")
+        with self.assertRaisesRegex(ValueError, "repeats a connectivity key"):
+            check_predictions.keyed(path, keyer)
+        path.write_text("molecule_id,smiles\na,CCO;CCN\n")
+        a = check_predictions.keyed(path, keyer)
+        path.write_text("molecule_id,smiles\na,NCC;OCC\n")
+        b = check_predictions.keyed(path, keyer)
+        stats = check_predictions.agreement(a, b)
+        self.assertEqual(stats["same_first"], 0)
+        self.assertEqual(stats["mean_shared_guesses"], 2.0)
 
     def test_invalid_predictions(self):
         path = self.root / "example.csv"

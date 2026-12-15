@@ -6,12 +6,20 @@
     "dependencies": "uv.lock"
   },
   "package_checks": {
-    "unit_and_command_tests": 21,
+    "unit_and_command_tests": 22,
     "recipes": 52,
     "command_steps": 180,
     "profiles_checked": 13,
     "frozen_files_unique": 159,
-    "frozen_bytes": 9149021638
+    "frozen_bytes": 9149021638,
+    "clean_clone_rebuilt": [
+      "October COCONUT",
+      "November COCONUT",
+      "public exclusion structures",
+      "wide-v5 synthetic",
+      "wide-v6 synthetic"
+    ],
+    "command_checks": "All registered commands resolved in isolation. Parser checks cover command options, not full training."
   },
   "input_checks": {
     "matched_source_files": 52,
@@ -40,7 +48,7 @@
   "scope": {
     "preparation": "Both structure tables and the public exclusion table were rebuilt. Reference draw and organizer split checks used prepared spectral libraries. Each exclusion field was compared with the archived roster.",
     "earlier_component_checks": "Two fingerprint training steps on competition data with weights saved. Synthetic fit and reload of 32 wide-v5 query groups and 36 wide-v6 evaluation groups.",
-    "hardware": "The reference runs below used isolated versions of the inference code. Model execution and resolved parameters were checked for equivalence when packaging.",
+    "hardware": "One GPU per replay on the complete visible test. S109 used the isolated inference sources before packaging, checked for equivalent executable logic and profile. S119 ran from a fresh clone.",
     "raw_to_all_models_retrained": false,
     "hidden_test_replayed": false
   },
@@ -52,7 +60,17 @@
       "kaggle_public": 0.467,
       "kaggle_private": 0.483,
       "selected": false,
-      "local_two_query_sha256": "3ba94e45614c23375d32f06a44042405277bcae6753f8e9932cdbaf841d91556"
+      "local_two_query_sha256": "3ba94e45614c23375d32f06a44042405277bcae6753f8e9932cdbaf841d91556",
+      "visible_replay": {
+        "molecules": 400,
+        "guesses": 10000,
+        "min_guesses": 25,
+        "max_guesses": 25,
+        "sha256": "22daae9b4b8c5503f20594d0c9946e1d6e8c51db4fbb28fc8b0d23376dcd4d5f",
+        "wall_seconds": 2410.212,
+        "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+        "valid_guesses_with_unique_keys_per_row": 10000
+      }
     },
     "S119": {
       "run": "8d43173ba0",
@@ -61,7 +79,17 @@
       "kaggle_public": 0.475,
       "kaggle_private": 0.455,
       "selected": true,
-      "local_two_query_sha256": "91b17b986f1ea2b64d48715f1321d40ae49d4f8f201dec146743acb6680a2a3f"
+      "local_two_query_sha256": "91b17b986f1ea2b64d48715f1321d40ae49d4f8f201dec146743acb6680a2a3f",
+      "visible_replay": {
+        "molecules": 400,
+        "guesses": 10000,
+        "min_guesses": 25,
+        "max_guesses": 25,
+        "sha256": "4d8fd55d1bd8844a93837b7895c6e7c1f4f74a3c7e9a7b0b2f48cd2a44dbe3ff",
+        "wall_seconds": 2776.153,
+        "test_sha256": "2fa29c4aa06e93b48e0cd6619fd2de3f4e956f0019d242141678b7287f2b43e0",
+        "valid_guesses_with_unique_keys_per_row": 10000
+      }
     }
   },
   "formula_training": {
