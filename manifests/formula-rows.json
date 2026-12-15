@@ -1,0 +1,17 @@
+{
+  "models/formula_ranker/rows/f72-50k-f12-rte-everything.molecules.parquet": {
+    "bytes": 6261151,
+    "sha256": "24338cf3209a40e6cd563e1a68c3a3e3360d6ff6cccce9a9a80193347f81ee5d",
+    "group": "derived-rows"
+  },
+  "models/formula_ranker/rows/f72-50k-f12-rte-everything.parquet": {
+    "bytes": 61141713,
+    "sha256": "aace02c24c1753417797390f868701c7a0b469791f567a83199be98405ddd75a",
+    "group": "derived-rows"
+  },
+  "models/formula_ranker/rows/f72-50k-f12-rte-everything.residuals.json": {
+    "bytes": 28915,
+    "sha256": "eeeb75942f5af2e8fcdc60a18eaa18d430edcd6d594cecb4170bdac18082a302",
+    "group": "derived-rows"
+  }
+}

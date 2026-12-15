@@ -6,7 +6,7 @@
     "dependencies": "uv.lock"
   },
   "package_checks": {
-    "unit_and_command_tests": 19,
+    "unit_and_command_tests": 21,
     "recipes": 52,
     "command_steps": 180,
     "profiles_checked": 13,
@@ -63,5 +63,31 @@
       "selected": true,
       "local_two_query_sha256": "91b17b986f1ea2b64d48715f1321d40ae49d4f8f201dec146743acb6680a2a3f"
     }
+  },
+  "formula_training": {
+    "molecules_drawn": 50000,
+    "molecules_with_candidates": 48885,
+    "candidate_rows": 1133149,
+    "rows_sha256": "aace02c24c1753417797390f868701c7a0b469791f567a83199be98405ddd75a",
+    "trained_sha256": "6c08c9cb6c2a23e229cbfc3e8027a3ab8927220144f494d11b93c88b68337e78",
+    "submitted_sha256": "1f8d42e343dac1d00a7e09cd557384649a42c56618ea3416212df225a529ea04",
+    "exact_match": false,
+    "fit": "formula-ranker rows f72-50k-f12-rte-everything, window 5 ppm, kinds all, listwise-softmax, bag 5, 1009 trees",
+    "input_corpus_sha256": "e71ef3465ac52eeb15f490d4986f209ce234ce59bf2ef1f1af155ce6a194f2d9",
+    "agreement": {
+      "role": "Formula calibration partition, no answer labels read",
+      "molecules": 4893,
+      "formula_candidates": 112942,
+      "same_first": 4888,
+      "same_five_in_order": 4260,
+      "same_complete_order": 1906
+    },
+    "original_fit": "formula-ranker rows f72-50k-f12-rte-everything, window 5 ppm, kinds all, listwise-softmax, bag 5, 1099 trees",
+    "source": "Training spectra plus original reference tables, structure corpus and round-trip encoder. Development and production use different bagging settings.",
+    "retrained_fingerprints": {
+      "S109": "3a3d5c792d",
+      "S119": "a54ac23777"
+    },
+    "earlier_reconstruction": "The development sampler and 8 threads gave 916 mean trees. The production variant uses native query bagging and 14 threads."
   }
 }

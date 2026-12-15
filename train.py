@@ -67,12 +67,12 @@ def initialize(source, data, groups):
         base.rename(data)
 
 
-def attach(source, data, groups):
+def attach(source, data, groups, *, manifest=None):
     """Attach an optional holdout roster or verification files to an existing training run."""
     data = data.resolve(strict=True)
     if not data.is_dir() or data.is_relative_to(ROOT):
         raise ValueError("Use a training area outside the repository")
-    verified = check_inputs(source, groups, CHECKS)
+    verified = check_inputs(source, groups, CHECKS if manifest is None else manifest)
     for key in verified:
         dest = data / key
         if not dest.resolve().is_relative_to(data) or dest.exists() or dest.is_symlink():

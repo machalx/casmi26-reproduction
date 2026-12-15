@@ -219,7 +219,7 @@
     "purpose": "Create RTE vote rows and fit five formula rankers.",
     "steps": [
       "formula_ranker rows f72-50k-f12-rte-everything --vote rte --windows 5 --coverage --tailed 0.2 --exact 0.2 --workers 10 --everything",
-      "formula_ranker fit fr-f12x-v2-everything --rows f72-50k-f12-rte-everything --window 5 --objective listwise-softmax --bag 5 --lambda-l2 10.0 --threads 8"
+      "formula_ranker fit fr-f12x-v2-everything --rows f72-50k-f12-rte-everything --window 5 --objective listwise-softmax --bag 5 --lambda-l2 10.0 --threads 14 --native-query-bagging"
     ]
   },
   "sim-encoder": {

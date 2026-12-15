@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import sys
 import time
@@ -84,23 +85,47 @@ def collect(releases, competition, assets, test, rebuild_formula):
     return plans, sources
 
 
-def fit_formula(sources, corpus, folder, expected):
+def prediction_fingerprint(plan, model_sha):
+    """Update just the refitted file in a copy of the release's file digests."""
+    layer = "s109" if plan["release"] == "S109" else "engine"
+    config = json.loads((train.ROOT / layer / "src/pipeline/release.json").read_bytes())
+    files = {f["hashed"]: f["sha256"] for f in config["files"] if f["exists"]}
+
+    def fingerprint():
+        payload = {"settings": config["settings_fingerprint"], "files": files}
+        data = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+        return hashlib.sha256(data).hexdigest()[:10]
+
+    if fingerprint() != plan["run"] or files[str(FORMULA)] != plan["inputs"][str(FORMULA)]["sha256"]:
+        raise ValueError("Inconsistent original formula model or release fingerprint")
+    files[str(FORMULA)] = model_sha
+    return fingerprint()
+
+
+def fit_formula(sources, corpus, folder, expected, *, rows=None, require_exact=True):
     if FORMULA in sources:
         raise ValueError("An existing formula model is not a training input")
-    if reproduce.digest(corpus) != CORPUS_SHA:
+    if (corpus is None) == (rows is None):
+        raise ValueError("Choose the prepared corpus or verified derived rows")
+    if corpus is not None and reproduce.digest(corpus) != CORPUS_SHA:
         raise ValueError("The corpus differs from the original all-data snapshot")
     folder.mkdir(mode=0o700)
-    for name in (Path("train.parquet"), CORPUS, *map(Path, FORMULA_INPUTS)):
-        dest = folder / name
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.symlink_to(corpus.resolve() if name == CORPUS else sources[name])
-    train.run_stage(folder, "formula")
+    if rows is not None:
+        checks = json.loads((train.ROOT / "manifests/formula-rows.json").read_bytes())
+        train.attach(rows, folder, ["derived-rows"], manifest=checks)
+        train.run_stage(folder, "formula", start=2)
+    else:
+        for name in (Path("train.parquet"), CORPUS, *map(Path, FORMULA_INPUTS)):
+            dest = folder / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.symlink_to(corpus.resolve() if name == CORPUS else sources[name])
+        train.run_stage(folder, "formula")
     model = folder / FORMULA
     observed = reproduce.digest(model)
     (folder / "comparison.json").write_text(
         json.dumps({"observed": observed, "expected": expected}, indent=2) + "\n"
     )
-    if observed != expected:
+    if require_exact and observed != expected:
         raise ValueError(
             "Formula refit differs from the submitted model. Inspect comparison.json. No original weights were substituted."
         )
@@ -125,7 +150,11 @@ def main():
     parser.add_argument("--test", type=Path, help="Explicit alternate test file for organizers")
     parser.add_argument("--corpus", type=Path, help="Structure corpus for formula training")
     parser.add_argument("--parts", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--rows", type=Path, help="Reuse a training root with the verified formula rows")
+    parser.add_argument("--require-exact", action="store_true", help="Stop if the retrained formula file differs")
     args = parser.parse_args()
+    if args.mode != "formula" and (args.corpus or args.rows or args.require_exact):
+        parser.error("--corpus, --rows and --require-exact are specific to formula training")
     releases = reproduce.RELEASES if args.release == "both" else (args.release,)
     out = args.out.absolute()
     if args.mode == "check":
@@ -139,8 +168,8 @@ def main():
         )
     if args.mode in ("replay", "formula") and not args.assets:
         parser.error("This mode requires --assets")
-    if (args.mode == "formula") != (args.corpus is not None):
-        parser.error("Provide --corpus only for formula training")
+    if args.mode == "formula" and (args.corpus is None) == (args.rows is None):
+        parser.error("Choose either --corpus or --rows for formula training")
     new_folder(out)
     start = time.monotonic()
     report = {"mode": args.mode, "parts": args.parts, "results": {}}
@@ -155,8 +184,23 @@ def main():
         test = sources[Path("test.parquet")]
         if args.mode == "formula":
             expected = plans[releases[0]]["inputs"][str(FORMULA)]["sha256"]
-            sources[FORMULA] = fit_formula(sources, args.corpus, out / "training", expected)
-            report["formula_sha256"] = expected
+            sources[FORMULA] = fit_formula(
+                sources, args.corpus, out / "training", expected, rows=args.rows, require_exact=args.require_exact
+            )
+            observed = reproduce.digest(sources[FORMULA])
+            report["formula"] = {
+                "from": "rows" if args.rows else "corpus",
+                "trained": observed,
+                "submitted": expected,
+                "exact": observed == expected,
+            }
+            report["runs"] = {k: prediction_fingerprint(v, observed) for k, v in plans.items()}
+            if observed != expected:
+                print(
+                    "Newly fitted formula model differs. Predictions will use the fitted model and new run fingerprints.",
+                    flush=True,
+                )
+            save_report(report, out / "report.json")
     expected_ids = test_ids(test)
     report["test_sha256"] = reproduce.digest(test)
     for release in releases:
@@ -165,6 +209,8 @@ def main():
             output.hardlink_to(root / f"{release}-refit.csv")
         else:
             plan = plans[release]
+            if args.mode == "formula":
+                plan = dict(plan, run=report["runs"][release])
             selected = {
                 path: sources[path]
                 for path in (Path("train.parquet"), Path("test.parquet"), *map(Path, plan["inputs"]))

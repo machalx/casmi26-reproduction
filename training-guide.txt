@@ -91,6 +91,12 @@ can be used to detect a settings change.
   build synthetic spectra for the writers.
 - r4-dev, r4, formula-dev, formula and sim-encoder train the R4 writer, formula
   model and simulated-pair encoder. Formula row construction uses CPU workers.
+  The submitted formula ranker used 14 threads and LightGBM query bagging
+  within each boosting iteration. The development counterpart used eight
+  threads and sampled groups once per ensemble member in Python. Preserve
+  these separate settings. In the reconstruction, small changes in encoder
+  features were visible in the tree split thresholds. Early stopping can
+  then choose different iteration counts.
 - fp4-dev and fp4 fit the fingerprint-conditioned writer and its calibration.
 - tower-dev, pools and columns train the retrieval towers, save proposals,
   then add score columns for the selector.

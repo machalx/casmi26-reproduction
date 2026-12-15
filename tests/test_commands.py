@@ -30,7 +30,9 @@ import shlex
 import importlib
 import runpy
 from typer.main import get_command
-from src.pipeline.factory import named_profile
+from src.pipeline.factory import named_profile,profile_names
+expected=json.load(open(sys.argv[2]))
+assert {k:named_profile(k).settings_fingerprint for k in profile_names()} == expected
 for stage in json.load(open(sys.argv[1])).values():
     for step in stage["steps"]:
         name, *args = shlex.split(step.replace("{prior}","0.2,0.2,0.3,0.3"))
@@ -49,5 +51,14 @@ from cli.formula_ranker import vote_profile
 vote_profile("rte",True)
 """
             subprocess.run(
-                [sys.executable, "-IB", "-c", code, str(train.TRAINING / "recipes.json")], cwd=root, check=True
+                [
+                    sys.executable,
+                    "-IB",
+                    "-c",
+                    code,
+                    str(train.TRAINING / "recipes.json"),
+                    str(train.ROOT / "manifests/training-settings.json"),
+                ],
+                cwd=root,
+                check=True,
             )

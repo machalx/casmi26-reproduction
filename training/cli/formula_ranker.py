@@ -643,6 +643,7 @@ def train_formula_boosters(
     learning_rate: float = 0.05,
     feature_fraction: float = 0.8,
     bagging_fraction: float = 0.8,
+    native_query_bagging: bool = False,
     threads: int = 8,
     train_weights: np.ndarray | None = None,
 ) -> list[lightgbm.Booster]:
@@ -671,11 +672,17 @@ def train_formula_boosters(
     boosters: list[lightgbm.Booster] = []
     for member in range(bag):
         seed = int(PARAMETERS["seed"]) + member
-        # Sample whole molecules in Python instead of LightGBM `bagging_by_query=True` (broken in lightgbm==4.7.0).
-        q_idx, r_idx = subsample_query_groups(train_groups, fraction=bagging_fraction, seed=seed + 31)
-        member_groups = train_groups[q_idx]
-        member_weights = active_group_weights[q_idx] if active_group_weights is not None else None
-        train_ds = lightgbm.Dataset(x_train[r_idx], y_train[r_idx], free_raw_data=False)
+        # The submitted all-data model used native, per-iteration sampling.
+        # The later development twin sampled each member's groups once in Python.
+        if native_query_bagging:
+            member_groups = train_groups
+            member_weights = active_group_weights
+            train_ds = lightgbm.Dataset(x_train, y_train, free_raw_data=False)
+        else:
+            q_idx, r_idx = subsample_query_groups(train_groups, fraction=bagging_fraction, seed=seed + 31)
+            member_groups = train_groups[q_idx]
+            member_weights = active_group_weights[q_idx] if active_group_weights is not None else None
+            train_ds = lightgbm.Dataset(x_train[r_idx], y_train[r_idx], free_raw_data=False)
         train_ds.set_group(member_groups)
         valid_ds = lightgbm.Dataset(x_valid, y_valid, reference=train_ds, free_raw_data=False)
         valid_ds.set_group(valid_groups)
@@ -685,8 +692,8 @@ def train_formula_boosters(
             "num_leaves": num_leaves,
             "min_data_in_leaf": min_data_in_leaf,
             "feature_fraction": feature_fraction,
-            "bagging_fraction": 1.0,
-            "bagging_freq": 0,
+            "bagging_fraction": bagging_fraction if native_query_bagging else 1.0,
+            "bagging_freq": 1 if native_query_bagging else 0,
             "lambda_l2": lambda_l2,
             "num_threads": threads,
             "seed": seed,
@@ -701,6 +708,8 @@ def train_formula_boosters(
             params["metric"] = "None"
             params.pop("eval_at", None)
             params.pop("lambdarank_truncation_level", None)
+            if native_query_bagging and bagging_fraction < 1.0:
+                params["bagging_by_query"] = True
             feval = make_formula_listwise_softmax_feval(valid_groups)
         elif member_weights is not None:
             train_ds.set_weight(np.repeat(member_weights, member_groups))
@@ -740,6 +749,9 @@ def fit(
     lambda_l2: Annotated[float, typer.Option(min=0.0)] = 1.0,
     learning_rate: Annotated[float, typer.Option(min=1e-6)] = 0.05,
     threads: Annotated[int, typer.Option(min=1)] = 8,
+    native_query_bagging: Annotated[
+        bool, typer.Option(help="Use the original all-data LightGBM sampling.")
+    ] = False,
 ) -> None:
     """Fit the trees on one window's rows, a tenth of the structures (by connectivity key when the rows hold it) held
     for early stopping and the calibration, and save the ranker. The trees read every feature of `FORMULA_FEATURES`
@@ -778,6 +790,7 @@ def fit(
         lambda_l2=lambda_l2,
         learning_rate=learning_rate,
         threads=threads,
+        native_query_bagging=native_query_bagging,
     )
     held_frame = every_molecule[every_molecule[fold_key].isin(held)]
     held_frame = held_frame.assign(score=predict_boosters(boosters, held_frame[list(features)].to_numpy(), threads))

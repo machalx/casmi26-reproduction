@@ -65,10 +65,23 @@ are still required. S119 retains its original 7.8-hour budget.
 This route starts from the original training spectra, the prepared structure corpus,
 the search and formula-count tables and the trained round-trip encoder. It rebuilds
 the training examples and fits five LightGBM models. The deployed formula ranker is
-excluded from the input list. The refitted file must match its submitted digest
-before inference. If it differs, inspect training/comparison.json in the output.
-The other models remain frozen. The corpus can be obtained from an authorized
-holder or produced in the corpus stage below.
+excluded from the input list. The refitted model is used for prediction under a
+recalculated run fingerprint. The other models remain frozen. Use --require-exact
+to stop if the formula file differs from the submitted model.
+
+The corpus is produced in the corpus stage or may be obtained from an authorized
+holder. To repeat the fit from the exact derived training rows, replace --corpus
+with --rows /path/to/previous/training. This verifies all three files against
+manifests/formula-rows.json. The derived rows stay outside Git.
+
+This refit produced a different model on the verification machine. Its leading
+formula agreed with the original on 4,888 of 4,893 calibration queries. This is
+agreement between models on the same features. It does not measure held-out
+structure identification accuracy. Use replay for the submitted models.
+
+.. code-block:: bash
+
+   uv run --frozen python compare_formula.py --assets "$ASSETS" --training ../refit/training
 
 3. Prepare the data and retrain all components
 ----------------------------------------------

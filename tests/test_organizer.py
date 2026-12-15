@@ -76,6 +76,21 @@ class OrganizerChecks(unittest.TestCase):
             model = run.fit_formula(sources, corpus, self.root / "correct", report["observed"])
             self.assertEqual(model.read_bytes(), b"synthetic model")
 
+    def test_production_and_development_formula_samplers(self):
+        for name, threads, native in [("formula", 14, True), ("formula-dev", 8, False)]:
+            tokens = train.RECIPES[name]["steps"][1].split()
+            self.assertEqual(int(tokens[tokens.index("--threads") + 1]), threads)
+            self.assertEqual("--native-query-bagging" in tokens, native)
+            self.assertEqual(tokens[tokens.index("--bag") + 1], "5")
+
+    def test_prediction_fingerprint_uses_the_fitted_file(self):
+        for name in ("S109", "S119"):
+            plan = reproduce.manifest(name)
+            old = plan["inputs"][str(run.FORMULA)]["sha256"]
+            self.assertEqual(run.prediction_fingerprint(plan, old), plan["run"])
+            self.assertNotEqual(run.prediction_fingerprint(plan, "0" * 64), plan["run"])
+            self.assertEqual(reproduce.manifest(name), plan)
+
     def test_formula_cpu_setting_stays_local(self):
         original = {"CUDA_VISIBLE_DEVICES": "0"}
         for k in ["formula", "formula-dev"]:
