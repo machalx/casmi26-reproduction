@@ -2,6 +2,7 @@
 name = "casmi26-solution"
 version = "1.0.0"
 description = "Training and replay for the CASMI 2026 S109 and S119 entries"
+license = "MIT"
 requires-python = "==3.13.*"
 dependencies = [
   "lightgbm==4.7.0",

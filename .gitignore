@@ -1,6 +1,7 @@
 # Inputs and generated files stay outside this source distribution.
 *
 !/.gitignore
+!/LICENSE
 !/.python-version
 !/pyproject.toml
 !/uv.lock
