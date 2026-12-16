@@ -40,3 +40,4 @@ __pycache__/
 !/docs/rte-neurons.svg
 !/docs/rte-training.md
 !/docs/rte-training.svg
+!/docs/rte-attention.svg

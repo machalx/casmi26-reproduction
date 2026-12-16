@@ -28,7 +28,7 @@ The [rebuild sequence](../train.py) prepares structures, catalogs and reference 
 
 **Development.** The fingerprint training library excludes validation structures. The fingerprint split reserves 2% of structure codes for tuning with seed 0. For the RTE rows, [held-rows](../training/cli/round_trip_encoder.py) gathers validation, tuning and organizer `o-new` structures. [HeldLookup](../training/src/round_trip_encoder/held_rows.py) checks structure keys, connectivity keys including tautomer matches, and the structure keys of products reachable by one edit in the two edit sets. Remove held structures from positives, explicit negatives and the structure-only draw. The catalog can retain tuning rows for diagnostics.
 
-**Historical exposure matters.** The RTE row filters cannot remove examples the starting reader already saw. The historical `pt-fp` audit found 58 tuning tautomer matches. The supplied [fingerprint command](../training/cli/fingerprint.py) defaults to excluding tuning tautomers. Treat the archived initialization and a fresh fit as separate artifacts. Check the actual reader hash and connectivity overlap before claiming a clean held-out result.
+**Historical exposure matters.** The RTE row filters cannot remove examples the starting reader already saw. The historical `pt-fp` audit found 58 training structures that were tautomers of tuning structures. The supplied [fingerprint command](../training/cli/fingerprint.py) defaults to excluding tuning tautomers. Treat the archived initialization and a fresh fit as separate artifacts. Check the actual reader hash and connectivity overlap before claiming a clean held-out result.
 
 **Full-data refit.** The `--everything` recipes admit eligible training spectra of validation and tuning structures. They have no tuning panel. The [training guard](../training/cli/round_trip_encoder.py) checks the scope of both reader and rows. The [model loader](../engine/src/round_trip_encoder/repository/round_trip_encoder_repository.py) rejects these checkpoints for local validation. Neither route needs hidden test answers.
 
@@ -64,10 +64,10 @@ For each pair the [sampler](../training/src/round_trip_encoder/wrong_structures.
 | Source | Requested | Rule |
 | --- | ---: | --- |
 | Near isomers | 16 | Take the nearest real entries in the prepared order. |
-| Same formula | 8 | Sample without replacement from up to 64 eligible structures. The stored list excludes self, matching known connectivity and identical bit hashes. Mask repeats of near isomers. |
+| Same formula | 8 | Sample without replacement from up to 64 eligible structures. The stored list excludes the target, matches by known connectivity and identical bit hashes. Mask repeats of near isomers. |
 | Same mass, different formula | 8 plus shortages | Draw without replacement from up to 64 database or training structures within 10 ppm. Use spare capacity when the first two groups come up short. |
 
-For example, ten valid near isomers and six additional same-formula candidates leave room for **16** mass rivals. If the mass list holds only five, 21 rivals survive. The implementation allocates 16 + 8 + 32 = **56 slots**, then masks unused entries. A shape of 56 in a trace is consistent with the maximum of 32 kept rivals.
+For example, ten valid near isomers and six additional same-formula candidates leave room for **16** mass rivals. If the mass list holds only five, 21 rivals survive. The implementation allocates 16 + 8 + 32 = **56 slots**, then masks unused entries. The 56 columns leave space for the largest possible mass draw even if the near and formula lists are empty.
 
 Finally draw **1,024 structure-only examples** from eligible sampled corpus keys, with replacement. They need no spectrum. Their role in this draw is to reconstruct their own bits and formula. A corpus key can also occur in a measured training row.
 
@@ -79,7 +79,7 @@ The two arrows into a shared head represent **two calls with the same weights**.
 
 ### 1. Identify the true structure
 
-Encode the scans as a 512 × 256 matrix Z. Encode the 512 paired structures as Z′, followed by every valid explicit rival and the structure-only examples. The in-batch score matrix is `Z @ Z′.T / 0.05`. Each row’s diagonal is its target. Append that row’s own rival logits. With all 56 padded rival slots the score matrix has shape **512 × 568**.
+Encode the scans as a 512 × 256 matrix Z. Encode the 512 paired structures as Z′, followed by every valid explicit rival and the structure-only examples. The initial in-batch score matrix is `Z @ Z′.T / 0.05`. Each row’s diagonal is its target. Append that row’s own rival logits. With all 56 padded rival slots the score matrix has shape **512 × 568**.
 
 | Entry in row i | Logit | Mask |
 | --- | --- | --- |
@@ -99,7 +99,7 @@ Apply cross-entropy over each row, then average the rows. A masked slot contribu
 
 From z, use the measured target’s formula list. From z′, reconstruct the formula for **each true structure, the first valid explicit rival per row if available, and every structure-only draw**. Each gets its own comparison list. If all rows have 32 rivals, that is 17,920 structure bit targets but only 2,048 structure formula targets. This limits the number of formula lists evaluated per update.
 
-Recovering bits and formula from z′ is the **structure round trip**. Its weight is 0.5. The optional cycle would take soft predictions from z, encode them again and compare the resulting vector with candidates. Both release recipes explicitly set `--cycle-weight 0`.
+Recovering bits and formula from z′ is the **structure round trip**. Its weight is 0.5. The optional cycle would take soft predictions from z, encode them again and compare the resulting vector with candidates. All six fits explicitly set `--cycle-weight 0`.
 
 ### 4. Train the critic separately within the same step
 
@@ -128,7 +128,7 @@ There is no peak reconstruction loss in these fits. The fragment weights learn t
 
 ## Optimize and save
 
-The [optimizer and schedule](../training/src/round_trip_encoder/trainer.py) use AdamW for 30,000 RTE updates per checkpoint. That is 15,360,000 measured draws with replacement per fit. It is not a count of unique spectra.
+The [optimizer and schedule](../training/src/round_trip_encoder/trainer.py) use AdamW for 30,000 RTE updates per checkpoint. Each fit makes 15,360,000 measured draws with replacement, so a spectrum may appear many times.
 
 | Setting | Selected value |
 | --- | --- |
@@ -146,7 +146,7 @@ Development logs distinguish rivals with and without library spectra, cosine ver
 
 The downstream [`sim-encoder` stage](../training/cli/rte_simulated.py) starts `rtr-s1b-sim` from the **development base** after the forward model exists. It keeps 512 measured examples and adds `round(512 / 3) = 171` simulated examples per update for 10,000 steps. It fixes the structure encoder, both reconstruction heads and the fragment leg. The spectrum encoder adapts, and the detached critic can still train. The structure round trip and cycle are off. Simulated examples receive no fragment term because the generator used their own structures to create the peaks.
 
-The [analog writer](../training/cli/writer_analog.py) can use this frozen reader for simulated training queries. It is absent from both deployed RTE ensembles. The [serving profiles](rte.md#how-the-entries-combine-scans) route measured scans to the base and D2z fits.
+The [analog writer](../training/cli/writer_analog.py) can use this frozen reader for simulated training queries. Neither entry uses `rtr-s1b-sim` to score the PubChem window. The [serving profiles](rte.md#how-the-entries-combine-scans) route measured scans to the base and D2z fits.
 
 ## Run the stages
 
@@ -159,7 +159,7 @@ for stage in fingerprint-dev fingerprint rte-rows-dev rte-dev rte-rows rte; do
 done
 ```
 
-For a fresh reconstruction, use the [stage guide](../training-guide.txt) to prepare the required snapshots. `RUN` must name a **new directory outside the checkout**. The second command below launches all stages through the full RTE fits, including upstream preparation and decoder prior training. It is a substantial GPU workload.
+For a fresh reconstruction, use the [stage guide](../training-guide.txt) to prepare the required snapshots. `RUN` must name a **new directory outside the checkout**. The rebuild command launches all stages through the full RTE fits, including upstream preparation and decoder prior training. It is a substantial GPU workload.
 
 ```bash
 export SOURCE=/path/to/source-snapshots

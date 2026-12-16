@@ -1,5 +1,5 @@
 CASMI 2026 Training and Replay
-=============================
+==============================
 
 The two entries rank up to 25 candidate structures from tandem mass spectra.
 Kaggle scored mean reciprocal rank by connectivity key.
@@ -23,9 +23,10 @@ Inside the round-trip encoder
    :target: docs/rte.md
 
 The `network guide <docs/rte.md>`_ follows two isomers from their peaks and
-fingerprints to a score. The `RTE training guide <docs/rte-training.md>`_
-shows the shared prediction heads, how each batch is drawn and how to rebuild
-the base model and both adduct specialists.
+fingerprints to a score. The `worked example <docs/rte.md#worked-example-with-two-isomers>`_
+shows how six attention heads read the first of two invented scans.
+The `training guide for RTE <docs/rte-training.md>`_ explains how to draw each
+batch, train the shared prediction heads and rebuild all three checkpoints.
 
 Visible-test verification
 -------------------------
