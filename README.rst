@@ -65,7 +65,9 @@ The competition directory contains the original train.parquet and test.parquet f
 the `competition <https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra/data>`_.
 The separate authorized asset pack contains 159 unique files, about 9.15 GB.
 The two entries share many files. Each file in the portable pack is named by its SHA-256 digest.
-Git contains code and manifests only.
+The `MIT License <LICENSE>`_ covers the code and documentation in this repository.
+Competition data, external datasets and the frozen model and reference pack
+are distributed separately under their own terms.
 
 1. Reproduce the submitted pipelines
 -------------------------------------
