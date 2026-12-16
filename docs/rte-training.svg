@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="982" viewBox="0 0 1200 982" role="img" aria-labelledby="title description" fill="none" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">Training the round-trip encoder</title>
+  <desc id="description">The identity loss uses the correct candidate, other structures in this step and explicit rivals. Two shared decoders recover bits and rank formulas from scan and structure vectors. The critic sees detached pairs. Only identity and the two reconstruction tasks send gradients into the encoders.</desc>
+  <defs>
+    <marker id="a1760b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1760b0"/></marker>
+    <marker id="a067665" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#067665"/></marker>
+    <marker id="aa5530c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a5530c"/></marker>
+    <marker id="ac37714" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#c37714"/></marker>
+    <marker id="a495874" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#495874"/></marker>
+    <marker id="a102b48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#102b48"/></marker>
+    <marker id="a7145aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#7145aa"/></marker>
+  </defs>
+  <rect width="100%" height="100%" rx="14" fill="#ffffff"/>
+  <g id="connections" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 65H1166M34 281H1166M34 506H1166M34 728H1166M34 924H1166" stroke="#d7e1eb" stroke-width="1.6" />
+    <path d="M83 155L172 181" stroke="#1760b0" stroke-width="2.3" marker-end="url(#a1760b0)" />
+    <path d="M83 222L172 196" stroke="#067665" stroke-width="2.3" marker-end="url(#a067665)" />
+    <path d="M226 189H337" stroke="#102b48" stroke-width="2.3" marker-end="url(#a102b48)" />
+    <path d="M364 143V162" stroke="#a5530c" stroke-width="1.8" marker-end="url(#aa5530c)" />
+    <path d="M390 189H486" stroke="#102b48" stroke-width="2.3" marker-end="url(#a102b48)" />
+    <path d="M889 189H956" stroke="#102b48" stroke-width="2.3" marker-end="url(#a102b48)" />
+    <path d="M84 378L204 403" stroke="#1760b0" stroke-width="2.3" marker-end="url(#a1760b0)" />
+    <path d="M84 452L204 427" stroke="#067665" stroke-width="2.3" marker-end="url(#a067665)" />
+    <path d="M226 362.5L432 359M226 362.5L432 375M226 362.5L432 391M226 362.5L432 407M226 362.5L432 423M226 362.5L432 439M226 362.5L432 455M226 362.5L432 471M226 383.5L432 359M226 383.5L432 375M226 383.5L432 391M226 383.5L432 407M226 383.5L432 423M226 383.5L432 439M226 383.5L432 455M226 383.5L432 471M226 404.5L432 359M226 404.5L432 375M226 404.5L432 391M226 404.5L432 407M226 404.5L432 423M226 404.5L432 439M226 404.5L432 455M226 404.5L432 471M226 425.5L432 359M226 425.5L432 375M226 425.5L432 391M226 425.5L432 407M226 425.5L432 423M226 425.5L432 439M226 425.5L432 455M226 425.5L432 471M226 446.5L432 359M226 446.5L432 375M226 446.5L432 391M226 446.5L432 407M226 446.5L432 423M226 446.5L432 439M226 446.5L432 455M226 446.5L432 471M226 467.5L432 359M226 467.5L432 375M226 467.5L432 391M226 467.5L432 407M226 467.5L432 423M226 467.5L432 439M226 467.5L432 455M226 467.5L432 471" stroke="#7145aa" stroke-width="1.5" opacity="0.39"/>
+    <path d="M432 359L670 359M432 359L670 375M432 359L670 391M432 359L670 407M432 359L670 423M432 359L670 439M432 359L670 455M432 359L670 471M432 375L670 359M432 375L670 375M432 375L670 391M432 375L670 407M432 375L670 423M432 375L670 439M432 375L670 455M432 375L670 471M432 391L670 359M432 391L670 375M432 391L670 391M432 391L670 407M432 391L670 423M432 391L670 439M432 391L670 455M432 391L670 471M432 407L670 359M432 407L670 375M432 407L670 391M432 407L670 407M432 407L670 423M432 407L670 439M432 407L670 455M432 407L670 471M432 423L670 359M432 423L670 375M432 423L670 391M432 423L670 407M432 423L670 423M432 423L670 439M432 423L670 455M432 423L670 471M432 439L670 359M432 439L670 375M432 439L670 391M432 439L670 407M432 439L670 423M432 439L670 439M432 439L670 455M432 439L670 471M432 455L670 359M432 455L670 375M432 455L670 391M432 455L670 407M432 455L670 423M432 455L670 439M432 455L670 455M432 455L670 471M432 471L670 359M432 471L670 375M432 471L670 391M432 471L670 407M432 471L670 423M432 471L670 439M432 471L670 455M432 471L670 471" stroke="#7145aa" stroke-width="1.5" opacity="0.39"/>
+    <path d="M690 415H946" stroke="#7145aa" stroke-width="2.3" marker-end="url(#a7145aa)" />
+    <path d="M890 363Q921 363 943 406" stroke="#7145aa" stroke-width="2.3" marker-end="url(#a7145aa)" />
+    <path d="M84 590L204 616" stroke="#1760b0" stroke-width="2.3" marker-end="url(#a1760b0)" />
+    <path d="M84 666L204 640" stroke="#067665" stroke-width="2.3" marker-end="url(#a067665)" />
+    <path d="M226 580.5L432 580M226 580.5L432 596M226 580.5L432 612M226 580.5L432 628M226 580.5L432 644M226 580.5L432 660M226 580.5L432 676M226 599.5L432 580M226 599.5L432 596M226 599.5L432 612M226 599.5L432 628M226 599.5L432 644M226 599.5L432 660M226 599.5L432 676M226 618.5L432 580M226 618.5L432 596M226 618.5L432 612M226 618.5L432 628M226 618.5L432 644M226 618.5L432 660M226 618.5L432 676M226 637.5L432 580M226 637.5L432 596M226 637.5L432 612M226 637.5L432 628M226 637.5L432 644M226 637.5L432 660M226 637.5L432 676M226 656.5L432 580M226 656.5L432 596M226 656.5L432 612M226 656.5L432 628M226 656.5L432 644M226 656.5L432 660M226 656.5L432 676M226 675.5L432 580M226 675.5L432 596M226 675.5L432 612M226 675.5L432 628M226 675.5L432 644M226 675.5L432 660M226 675.5L432 676" stroke="#7145aa" stroke-width="1.6" opacity="0.4"/>
+    <path d="M432 580L670 627M432 596L670 627M432 612L670 627M432 628L670 627M432 644L670 627M432 660L670 627M432 676L670 627" stroke="#7145aa" stroke-width="1.6" opacity="0.58"/>
+    <path d="M670 580V598" stroke="#067665" stroke-width="2.3" marker-end="url(#a067665)" />
+    <path d="M696 627H805" stroke="#7145aa" stroke-width="2.3" marker-end="url(#a7145aa)" />
+    <path d="M853 627H948" stroke="#7145aa" stroke-width="2.3" marker-end="url(#a7145aa)" />
+    <path d="M83 814L168 839" stroke="#1760b0" stroke-width="2.3" marker-end="url(#a1760b0)" />
+    <path d="M83 878L168 853" stroke="#067665" stroke-width="2.3" marker-end="url(#a067665)" />
+    <path d="M176 812V880M183 812V880" stroke="#a5530c" stroke-width="3" />
+    <path d="M191 846H317" stroke="#495874" stroke-width="2.1" marker-end="url(#a495874)" stroke-dasharray="6 5"/>
+    <path d="M343 803.5L525 803.5M343 803.5L525 820.5M343 803.5L525 837.5M343 803.5L525 854.5M343 803.5L525 871.5M343 803.5L525 888.5M343 820.5L525 803.5M343 820.5L525 820.5M343 820.5L525 837.5M343 820.5L525 854.5M343 820.5L525 871.5M343 820.5L525 888.5M343 837.5L525 803.5M343 837.5L525 820.5M343 837.5L525 837.5M343 837.5L525 854.5M343 837.5L525 871.5M343 837.5L525 888.5M343 854.5L525 803.5M343 854.5L525 820.5M343 854.5L525 837.5M343 854.5L525 854.5M343 854.5L525 871.5M343 854.5L525 888.5M343 871.5L525 803.5M343 871.5L525 820.5M343 871.5L525 837.5M343 871.5L525 854.5M343 871.5L525 871.5M343 871.5L525 888.5M343 888.5L525 803.5M343 888.5L525 820.5M343 888.5L525 837.5M343 888.5L525 854.5M343 888.5L525 871.5M343 888.5L525 888.5" stroke="#495874" stroke-width="1.5" opacity="0.51"/>
+    <path d="M525 803.5L698 813M525 803.5L698 835M525 803.5L698 857M525 803.5L698 879M525 820.5L698 813M525 820.5L698 835M525 820.5L698 857M525 820.5L698 879M525 837.5L698 813M525 837.5L698 835M525 837.5L698 857M525 837.5L698 879M525 854.5L698 813M525 854.5L698 835M525 854.5L698 857M525 854.5L698 879M525 871.5L698 813M525 871.5L698 835M525 871.5L698 857M525 871.5L698 879M525 888.5L698 813M525 888.5L698 835M525 888.5L698 857M525 888.5L698 879" stroke="#495874" stroke-width="1.5" opacity="0.5"/>
+    <path d="M698 813L843 846M698 835L843 846M698 857L843 846M698 879L843 846" stroke="#495874" stroke-width="1.8" opacity="0.7"/>
+    <path d="M861 846H949" stroke="#495874" stroke-width="2.3" marker-end="url(#a495874)" />
+  </g>
+  <g id="units">
+    <circle cx="61" cy="155" r="21" fill="#1760b0" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="61" cy="222" r="21" fill="#067665" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="200" cy="189" r="25" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="364" cy="189" r="24" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="364" cy="127" r="16" fill="#a5530c" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="519" cy="185" r="10" fill="#dcecff" stroke="#1760b0" stroke-width="2"/>
+    <circle cx="580" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="607" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="634" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="661" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="688" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="715" cy="185" r="10" fill="#edf2f8" stroke="#495874" stroke-width="2"/>
+    <circle cx="776" cy="185" r="10" fill="#d7f4ec" stroke="#067665" stroke-width="2"/>
+    <circle cx="803" cy="185" r="10" fill="#d7f4ec" stroke="#067665" stroke-width="2"/>
+    <circle cx="830" cy="185" r="10" fill="#d7f4ec" stroke="#067665" stroke-width="2"/>
+    <circle cx="857" cy="185" r="10" fill="#d7f4ec" stroke="#067665" stroke-width="2"/>
+    <circle cx="61" cy="378" r="21" fill="#1760b0" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="61" cy="452" r="21" fill="#067665" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="226" cy="362.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="383.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="404.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="425.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="446.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="467.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="359" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="375" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="391" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="407" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="423" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="439" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="455" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="471" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="359" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="375" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="391" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="407" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="423" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="439" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="455" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="471" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="766" cy="363" r="7" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="787" cy="363" r="7" fill="#fff" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="808" cy="363" r="7" fill="#fff" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="829" cy="363" r="7" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="850" cy="363" r="7" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="871" cy="363" r="7" fill="#fff" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="61" cy="590" r="21" fill="#1760b0" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="61" cy="666" r="21" fill="#067665" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="226" cy="580.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="599.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="618.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="637.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="656.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="226" cy="675.5" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="580" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="596" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="612" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="628" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="644" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="660" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="432" cy="676" r="8" fill="#f0e9fb" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="670" cy="627" r="25" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="831" cy="585" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="831" cy="606" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="831" cy="627" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="831" cy="648" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="831" cy="669" r="8" fill="#7145aa" stroke="#7145aa" stroke-width="1.9"/>
+    <circle cx="61" cy="814" r="21" fill="#1760b0" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="61" cy="878" r="21" fill="#067665" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="343" cy="803.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="343" cy="820.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="343" cy="837.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="343" cy="854.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="343" cy="871.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="343" cy="888.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="803.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="820.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="837.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="854.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="871.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="525" cy="888.5" r="7" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="698" cy="813" r="8" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="698" cy="835" r="8" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="698" cy="857" r="8" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="698" cy="879" r="8" fill="#edf2f8" stroke="#495874" stroke-width="1.9"/>
+    <circle cx="843" cy="846" r="11" fill="#495874" stroke="none" stroke-width="1"/>
+  </g>
+  <g id="annotations">
+    <text x="34" y="45" font-size="30" fill="#102b48" font-weight="700" text-anchor="start" >What trains the two encoders?</text>
+    <text x="1166" y="43" font-size="20" fill="#495874" font-weight="400" text-anchor="end" >One optimizer step</text>
+    <text x="34" y="100" font-size="17" fill="#102b48" font-weight="700" text-anchor="start" letter-spacing="1.8">01   IDENTIFY THE STRUCTURE</text>
+    <text x="1166" y="100" font-size="18" fill="#495874" font-weight="400" text-anchor="end" >512 scans with one target each</text>
+    <text x="61" y="161.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z</text>
+    <text x="61" y="228.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z′</text>
+    <text x="200" y="201.95" font-size="37" fill="#102b48" font-weight="700" text-anchor="middle" >·</text>
+    <text x="199" y="249" font-size="17" fill="#102b48" font-weight="600" text-anchor="middle" >Cosine</text>
+    <text x="278" y="173" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >× 20</text>
+    <text x="364" y="198.1" font-size="26" fill="#102b48" font-weight="700" text-anchor="middle" >+</text>
+    <text x="364" y="132.95" font-size="17" fill="#fff" font-weight="700" text-anchor="middle" >F</text>
+    <text x="364" y="248" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >Where available</text>
+    <text x="519" y="191" font-size="17" fill="#1760b0" font-weight="700" text-anchor="middle" >+</text>
+    <text x="776" y="191" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >+</text>
+    <text x="803" y="191" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >+</text>
+    <text x="830" y="191" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >+</text>
+    <text x="857" y="191" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >+</text>
+    <text x="519" y="151" font-size="17" fill="#1760b0" font-weight="700" text-anchor="middle" >True</text>
+    <text x="648" y="151" font-size="17" fill="#495874" font-weight="700" text-anchor="middle" >Other rows</text>
+    <text x="817" y="151" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >Rivals</text>
+    <text x="519" y="224" font-size="17" fill="#1760b0" font-weight="700" text-anchor="middle" >1</text>
+    <text x="648" y="224" font-size="17" fill="#495874" font-weight="700" text-anchor="middle" >≤ 511</text>
+    <text x="817" y="224" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >≤ 32</text>
+    <text x="692" y="258" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >+ marks logits with fragment evidence</text>
+    <text x="1064" y="171" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Identity</text>
+    <text x="1064" y="199" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >Cross-entropy</text>
+    <text x="1064" y="226" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >Weight 1</text>
+    <text x="34" y="311" font-size="17" fill="#7145aa" font-weight="700" text-anchor="start" letter-spacing="1.8">02   RECOVER THE FINGERPRINT</text>
+    <text x="1166" y="311" font-size="18" fill="#495874" font-weight="400" text-anchor="end" >One head shared between z and z′</text>
+    <text x="61" y="384.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z</text>
+    <text x="61" y="458.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z′</text>
+    <text x="226" y="342" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >256</text>
+    <text x="432" y="342" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >1,024 · ReLU</text>
+    <text x="670" y="342" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >4,096 logits</text>
+    <text x="819" y="341" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >Target bits</text>
+    <text x="1064" y="385" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Bitwise BCE</text>
+    <text x="1064" y="416" font-size="18" fill="#1760b0" font-weight="700" text-anchor="middle" >From z   × 1</text>
+    <text x="1064" y="445" font-size="18" fill="#067665" font-weight="700" text-anchor="middle" >From z′  × 0.5</text>
+    <text x="34" y="542" font-size="17" fill="#7145aa" font-weight="700" text-anchor="start" letter-spacing="1.8">03   RANK THE FORMULA</text>
+    <text x="1166" y="542" font-size="18" fill="#495874" font-weight="400" text-anchor="end" >One head shared between z and z′</text>
+    <text x="61" y="596.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z</text>
+    <text x="61" y="672.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z′</text>
+    <text x="226" y="708" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >256</text>
+    <text x="432" y="708" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >512 · linear</text>
+    <text x="669" y="570" font-size="17" fill="#067665" font-weight="700" text-anchor="middle" >Formula vector · 512</text>
+    <text x="670" y="639.6" font-size="36" fill="#102b48" font-weight="700" text-anchor="middle" >·</text>
+    <text x="670" y="690" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >Learned temperature</text>
+    <text x="748" y="610" font-size="18" fill="#7145aa" font-weight="700" text-anchor="middle" >÷ T</text>
+    <text x="832" y="712" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >≤ 64 logits</text>
+    <text x="1064" y="599" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Cross-entropy</text>
+    <text x="1064" y="630" font-size="18" fill="#1760b0" font-weight="700" text-anchor="middle" >From z   × 1</text>
+    <text x="1064" y="659" font-size="18" fill="#067665" font-weight="700" text-anchor="middle" >From z′  × 0.5</text>
+    <text x="34" y="765" font-size="17" fill="#495874" font-weight="700" text-anchor="start" letter-spacing="1.8">04   TRAIN THE CRITIC</text>
+    <text x="1166" y="765" font-size="18" fill="#495874" font-weight="400" text-anchor="end" >Only the critic receives this gradient</text>
+    <text x="61" y="820.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z</text>
+    <text x="61" y="884.65" font-size="19" fill="#fff" font-weight="700" text-anchor="middle" >z′</text>
+    <text x="183" y="905" font-size="16" fill="#a5530c" font-weight="700" text-anchor="middle" >Detach</text>
+    <text x="255" y="825" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >Pair</text>
+    <text x="343" y="782" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >1,024</text>
+    <text x="525" y="782" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >512</text>
+    <text x="698" y="782" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >128</text>
+    <text x="843" y="782" font-size="17" fill="#102b48" font-weight="700" text-anchor="middle" >1 logit / pair</text>
+    <text x="1064" y="824" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Cross-entropy</text>
+    <text x="1064" y="854" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >Weight 1</text>
+    <text x="1064" y="880" font-size="17" fill="#495874" font-weight="400" text-anchor="middle" >≤ 64 pairs per scan</text>
+    <text x="37" y="960" font-size="18" fill="#1760b0" font-weight="700" text-anchor="start" >z = scan vector</text>
+    <text x="258" y="960" font-size="18" fill="#067665" font-weight="700" text-anchor="start" >z′ = structure vector</text>
+    <text x="550" y="960" font-size="18" fill="#a5530c" font-weight="700" text-anchor="start" >F = fragment term</text>
+    <text x="1164" y="960" font-size="17" fill="#495874" font-weight="400" text-anchor="end" >Circles show selected units.</text>
+  </g>
+</svg>

@@ -4,15 +4,23 @@ Given a measured tandem mass spectrum and a candidate structure, **how well does
 
 Consider propan-1-ol (`CCCO`) and propan-2-ol (`CC(C)O`). Both have formula C₃H₈O and the same neutral mass. Their atom neighborhoods differ. Cutting a single bond can also isolate a CH₂OH group in the first structure. Either difference can affect the ranking.
 
-[Network](#one-scan-and-one-candidate) · [Routing](#how-the-entries-combine-scans) · [Release settings](../training/hyperparameters.json) · [Replay](../README.rst)
+[Network](#one-scan-and-one-candidate) · [Training and losses](rte-training.md) · [Routing](#how-the-entries-combine-scans) · [Release settings](../training/hyperparameters.json) · [Replay](../README.rst)
 
 ## One scan and one candidate
 
+[![Neural network showing six heads in each transformer block, two scan layers, the sparse Morgan lookup, formula layers and the fragment network.](rte-neurons.svg)](rte-neurons.svg)
+
+Read left to right. **Blue** follows a scan, **green** follows a structure, and **amber** follows individual ions. Circles show representative units. The numbers give the actual widths. T1 through T4 each contain six parallel attention heads. Lines between blocks summarize the mixing of their outputs. The two solid columns on the right are the normalized vectors.
+
+Follow **A** from the unpooled peak states and **B** from the candidate graph to the lower network. It compares peaks and fragments before adding its contribution to the scaled dot product. The scorer reuses peak states across candidates.
+
+The name **round trip** comes from [training](rte-training.md#what-learns-in-one-update). The model learns to recover a structure’s fingerprint and formula from its own vector as well as from a measured scan. At prediction time the scorer can compare vectors and match ions directly. A separate writer generates new structures.
+
+### Layer dimensions
+
 [![Two encoders produce unit vectors z and z′. Unpooled peak states and one-bond ions feed a separate fragment score. The three outputs meet in the whole score.](rte-network.svg)](rte-network.svg)
 
-Read the outer columns first. Their 256 coordinates place the scan and candidate in the same learned space. The middle column needs both inputs. It reuses the peak states before pooling, so scoring more candidates does not require rerunning the transformer for each candidate.
-
-The name **round trip** comes from training. The model learns to recover a structure’s fingerprint and formula from its own vector as well as from a measured scan. At prediction time the scorer can compare vectors and match ions directly. A separate writer generates new structures.
+Read the outer columns first. Their 256 coordinates place the scan and candidate in the same learned space. The middle column needs both inputs.
 
 ### Spectrum encoder E_s
 

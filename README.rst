@@ -15,8 +15,17 @@ S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-co
 S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
 Both use a round-trip encoder and a formula ranker.
 
-See `Inside the round-trip encoder <docs/rte.md>`_ for the network diagram,
-one-bond fragment matching and how the two entries score a mix of adducts.
+Inside the round-trip encoder
+-----------------------------
+
+.. image:: docs/rte-neurons.svg
+   :alt: Scan and structure encoders produce two unit vectors. A learned match between individual peaks and one-bond ions contributes to their score.
+   :target: docs/rte.md
+
+The `network guide <docs/rte.md>`_ follows two isomers from their peaks and
+fingerprints to a score. The `RTE training guide <docs/rte-training.md>`_
+shows the shared prediction heads, how each batch is drawn and how to rebuild
+the base model and both adduct specialists.
 
 Visible-test verification
 -------------------------
