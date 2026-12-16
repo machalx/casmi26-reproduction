@@ -86,7 +86,9 @@ can be used to detect a settings change.
 - fingerprint and fingerprint-dev fit the peak transformer and separation head.
   The development network generates features for held-out candidates.
 - rte-rows-dev, rte-dev, rte-rows and rte prepare negatives and fit the base
-  round-trip encoder and adduct specialists.
+  round-trip encoder and adduct specialists. See docs/rte.md for the network
+  diagram and docs/rte-training.md for the exact training order, examples,
+  losses, checkpoint checks and restart commands.
 - forward-dev, forward, simulated-dev and simulated fit spectrum predictors and
   build synthetic spectra for the writers.
 - r4-dev, r4, formula-dev, formula and sim-encoder train the R4 writer, formula

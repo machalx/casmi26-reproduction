@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="964" viewBox="0 0 1000 964" role="img" aria-labelledby="title desc">
+  <title id="title">Round-trip encoder for one scan and one candidate</title>
+  <desc id="desc">The spectrum transformer and the linear structure encoder each output a 256-dimensional unit vector. A separate branch uses the unpooled peak states and one-bond fragments. The score is the dot product divided by 0.05 plus the learned fragment term.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#435574"/></marker>
+    <style>
+      text {font-family: "DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:17px; fill:#253755}
+      .label {font-size:15px; font-weight:700; letter-spacing:1.6px}
+      .h {font-size:19px; font-weight:700; fill:#12243e}
+      .eq {font-family:"DejaVu Sans Mono",monospace; font-size:17px}
+      .scan {fill:#eaf3ff; stroke:#82ade1}
+      .mol {fill:#e5f7f2; stroke:#64b2a1}
+      .leg {fill:#fff4df; stroke:#daa44c}
+      .box {stroke-width:1.5}
+      .wire {fill:none; stroke:#435574; stroke-width:2.2; marker-end:url(#arrow)}
+      .white {fill:#fff}
+    </style>
+  </defs>
+  <rect width="1000" height="964" rx="14" fill="#f8fafc"/>
+  <text class="h" x="500" y="36" style="font-size:24px">How one scan scores one candidate</text>
+  <text class="label" x="176" y="78" style="fill:#1759a4">SPECTRUM ENCODER</text>
+  <text class="label" x="500" y="78" style="fill:#8a5009">FRAGMENT MATCH</text>
+  <text class="label" x="824" y="78" style="fill:#076655">STRUCTURE ENCODER</text>
+  <g class="box">
+    <rect class="scan" x="28" y="96" width="296" height="116" rx="10"/>
+    <rect class="scan" x="28" y="244" width="296" height="134" rx="10"/>
+    <rect class="scan" x="28" y="410" width="296" height="126" rx="10"/>
+    <rect class="scan" x="28" y="568" width="296" height="150" rx="10"/>
+    <rect class="mol" x="676" y="96" width="296" height="116" rx="10"/>
+    <rect class="mol" x="676" y="244" width="296" height="292" rx="10"/>
+    <rect class="mol" x="676" y="568" width="296" height="150" rx="10"/>
+    <rect class="leg" x="355" y="96" width="290" height="282" rx="10"/>
+    <rect class="leg" x="355" y="410" width="290" height="126" rx="10"/>
+    <rect class="leg" x="355" y="568" width="290" height="150" rx="10"/>
+  </g>
+  <g>
+    <text class="h" x="176" y="129">MS/MS scan</text>
+    <text x="176" y="158">Peaks, precursor, adduct</text>
+    <text x="176" y="186">128 slots → 100 peaks</text>
+    <text class="h" x="176" y="276">One token per peak</text>
+    <text x="176" y="304">m/z + precursor gap</text>
+    <text x="176" y="329">2 × 128 + relative height</text>
+    <text class="eq" x="176" y="357">257 → 192</text>
+    <text class="h" x="176" y="442">4 transformer blocks</text>
+    <text x="176" y="470">6 heads · feedforward 768</text>
+    <text x="176" y="495">Final LayerNorm</text>
+    <text class="eq" x="176" y="519">100 × 192</text>
+    <text class="h" x="176" y="598">Masked mean → 1,024</text>
+    <text x="176" y="625">Add adduct + precursor</text>
+    <text x="176" y="650">Two hidden layers of 1,024</text>
+    <text x="176" y="676">Project to 256</text>
+    <text x="176" y="701">LayerNorm + L2 normalize</text>
+  </g>
+  <g>
+    <text class="h" x="824" y="129">Candidate structure</text>
+    <text x="824" y="158">SMILES → molecular graph</text>
+    <text x="824" y="186">Bits, formula, fragments</text>
+    <text class="h" x="824" y="278">Morgan fingerprint</text>
+    <text x="824" y="306">Radius 2 · 4,096 positions</text>
+    <text x="824" y="332">Sum active bit vectors</text>
+    <text x="824" y="359">Divide by √count → 512</text>
+    <path d="M704 386H944" stroke="#64b2a1"/>
+    <text class="h" x="824" y="422">Formula in parallel</text>
+    <text x="824" y="452">14 fields → 18 features</text>
+    <text class="eq" x="824" y="479">18 → 512 → 512</text>
+    <text x="824" y="505">ReLU between layers</text>
+    <text class="h" x="824" y="598">Concatenate → 1,024</text>
+    <text x="824" y="629">One linear projection</text>
+    <text class="eq" x="824" y="662">1,024 → 256</text>
+    <text x="824" y="697">LayerNorm + L2 normalize</text>
+  </g>
+  <g>
+    <text class="h" x="500" y="129">One-bond cuts</text>
+    <text x="500" y="158">Distinct fragment masses</text>
+    <text x="500" y="185">+ carrier for scan adduct</text>
+    <text x="500" y="211">+ shifts from −2 H to +2 H</text>
+    <path d="M380 232H620" stroke="#daa44c"/>
+    <text class="h" x="500" y="263">Ion weights</text>
+    <text x="500" y="290">Mass lost, ratio, adduct</text>
+    <text class="eq" x="500" y="319">137 → 64 → 64 → 5</text>
+    <text x="500" y="347">Sigmoid for each shift</text>
+    <text class="h" x="500" y="442">Peak weights</text>
+    <text x="500" y="471">Use unpooled states</text>
+    <text x="500" y="498">Reweight peak heights</text>
+    <text x="500" y="521">Normalize across peaks</text>
+    <text class="h" x="500" y="598">Match ions to peaks</text>
+    <text x="500" y="626">max(10 ppm, 0.005 Da)</text>
+    <text x="500" y="658">e₁ · peak weight explained</text>
+    <text x="500" y="689">e₂ · fragment weight found</text>
+  </g>
+  <g>
+    <rect x="28" y="750" width="296" height="56" rx="10" fill="#1759a4"/>
+    <rect x="355" y="750" width="290" height="56" rx="10" fill="#8a5009"/>
+    <rect x="676" y="750" width="296" height="56" rx="10" fill="#076655"/>
+    <text class="h white" x="176" y="785">z · 256</text>
+    <text class="h white" x="500" y="785">F = b₁ e₁ + b₂ e₂</text>
+    <text class="h white" x="824" y="785">z′ · 256</text>
+    <rect x="28" y="850" width="944" height="90" rx="10" fill="#132a48"/>
+    <text class="h white" x="500" y="887" style="font-size:24px">Whole score = (z · z′) / 0.05 + F</text>
+    <text x="500" y="918" style="fill:#d7e5f6">Higher ranks first. Each checkpoint supplies its own vectors and fragment weights.</text>
+  </g>
+  <g>
+    <path class="wire" d="M176 212V241"/><path class="wire" d="M176 378V407"/>
+    <path class="wire" d="M176 536V565"/><path class="wire" d="M176 718V747"/>
+    <path class="wire" d="M824 212V241"/><path class="wire" d="M824 536V565"/>
+    <path class="wire" d="M824 718V747"/><path class="wire" d="M676 151H648"/><path class="wire" d="M324 151H352"/>
+    <path class="wire" d="M324 475H352"/><path class="wire" d="M500 536V565"/>
+    <path class="wire" d="M615 378V394H661V641H648"/>
+    <path class="wire" d="M500 718V747"/><path class="wire" d="M176 806V847"/>
+    <path class="wire" d="M500 806V847"/><path class="wire" d="M824 806V847"/>
+  </g>
+</svg>

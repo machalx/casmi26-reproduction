@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="746" viewBox="0 0 1200 746" role="img" aria-labelledby="title description" fill="none" font-family="DejaVu Sans, Arial, sans-serif">
+  <title id="title">Inside T1 • six attention heads for a query at m/z 31.0184</title>
+  <desc id="description">Each of six heads combines three value vectors to make its 32-channel response. On this invented scan, the first head gives 89.3 percent of its weight to the second peak, while the fifth gives 71.2 percent to the third. The six responses are concatenated for the 192-dimensional output projection.</desc>
+  <defs>
+    <marker id="a1760b0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#1760b0"/></marker>
+    <marker id="a067665" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#067665"/></marker>
+    <marker id="aa5530c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#a5530c"/></marker>
+    <marker id="ac37714" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#c37714"/></marker>
+    <marker id="a495874" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#495874"/></marker>
+    <marker id="a102b48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#102b48"/></marker>
+    <marker id="a7145aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#7145aa"/></marker>
+  </defs>
+  <rect width="100%" height="100%" rx="14" fill="#ffffff"/>
+  <g id="connections" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 112H1161M39 589H1161" stroke="#d7e1eb" stroke-width="1.8" />
+    <path d="M68 295L127 435" stroke="#067665" stroke-width="2.46" opacity="0.88"/>
+    <path d="M127 295L127 435" stroke="#1760b0" stroke-width="17.27" opacity="0.88"/>
+    <path d="M186 295L127 435" stroke="#a5530c" stroke-width="1.87" opacity="0.88"/>
+    <path d="M127 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M257 295L316 435" stroke="#067665" stroke-width="7.45" opacity="0.88"/>
+    <path d="M316 295L316 435" stroke="#1760b0" stroke-width="6.44" opacity="0.88"/>
+    <path d="M375 295L316 435" stroke="#a5530c" stroke-width="7.72" opacity="0.88"/>
+    <path d="M316 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M446 295L505 435" stroke="#067665" stroke-width="6.94" opacity="0.88"/>
+    <path d="M505 295L505 435" stroke="#1760b0" stroke-width="10.85" opacity="0.88"/>
+    <path d="M564 295L505 435" stroke="#a5530c" stroke-width="3.81" opacity="0.88"/>
+    <path d="M505 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M635 295L694 435" stroke="#067665" stroke-width="4.62" opacity="0.88"/>
+    <path d="M694 295L694 435" stroke="#1760b0" stroke-width="10.74" opacity="0.88"/>
+    <path d="M753 295L694 435" stroke="#a5530c" stroke-width="6.26" opacity="0.88"/>
+    <path d="M694 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M824 295L883 435" stroke="#067665" stroke-width="2.15" opacity="0.88"/>
+    <path d="M883 295L883 435" stroke="#1760b0" stroke-width="5.43" opacity="0.88"/>
+    <path d="M942 295L883 435" stroke="#a5530c" stroke-width="14.02" opacity="0.88"/>
+    <path d="M883 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M1013 295L1072 435" stroke="#067665" stroke-width="4.84" opacity="0.88"/>
+    <path d="M1072 295L1072 435" stroke="#1760b0" stroke-width="12.54" opacity="0.88"/>
+    <path d="M1131 295L1072 435" stroke="#a5530c" stroke-width="4.21" opacity="0.88"/>
+    <path d="M1072 507V523" stroke="#495874" stroke-width="2.2" />
+    <path d="M127 523H1072" stroke="#495874" stroke-width="2.2" />
+    <path d="M600 523V539" stroke="#495874" stroke-width="2.3" marker-end="url(#a495874)" />
+  </g>
+  <g id="units">
+    <circle cx="119" cy="154" r="8" fill="#067665" stroke="none" stroke-width="1"/>
+    <circle cx="505" cy="154" r="8" fill="#1760b0" stroke="none" stroke-width="1"/>
+    <circle cx="891" cy="154" r="8" fill="#a5530c" stroke="none" stroke-width="1"/>
+    <circle cx="68" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="127" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="186" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="127" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="257" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="316" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="375" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="316" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="446" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="505" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="564" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="505" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="635" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="694" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="753" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="694" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="824" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="883" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="942" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="883" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+    <circle cx="1013" cy="283" r="11" fill="#d7f4ec" stroke="#067665" stroke-width="2.4"/>
+    <circle cx="1072" cy="283" r="11" fill="#dcecff" stroke="#1760b0" stroke-width="2.4"/>
+    <circle cx="1131" cy="283" r="11" fill="#fff0cd" stroke="#a5530c" stroke-width="2.4"/>
+    <circle cx="1072" cy="436" r="26" fill="#fff" stroke="#102b48" stroke-width="2.4"/>
+  </g>
+  <g id="annotations">
+    <text x="38" y="47" font-size="30" fill="#102b48" font-weight="700" text-anchor="start" >Inside the first transformer block</text>
+    <text x="1162" y="46" font-size="19" fill="#495874" font-weight="500" text-anchor="end" >Base model   /   [M+H]+</text>
+    <text x="39" y="87" font-size="22" fill="#495874" font-weight="500" text-anchor="start" >How much does the query at m/z 31.0184 attend to each of the three peaks?</text>
+    <text x="139" y="161" font-size="20" fill="#067665" font-weight="700" text-anchor="start" >m/z 29.0386</text>
+    <text x="525" y="161" font-size="20" fill="#1760b0" font-weight="700" text-anchor="start" >m/z 31.0184</text>
+    <text x="911" y="161" font-size="20" fill="#a5530c" font-weight="700" text-anchor="start" >m/z 43.0542</text>
+    <text x="127" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 1</text>
+    <text x="68" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >7.0</text>
+    <text x="127" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >89.3</text>
+    <text x="186" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >3.7</text>
+    <text x="127" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="127" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="316" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 2</text>
+    <text x="257" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >34.7</text>
+    <text x="316" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >29.1</text>
+    <text x="375" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >36.2</text>
+    <text x="316" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="316" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="505" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 3</text>
+    <text x="446" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >31.9</text>
+    <text x="505" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >53.6</text>
+    <text x="564" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >14.5</text>
+    <text x="505" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="505" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="694" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 4</text>
+    <text x="635" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >19.0</text>
+    <text x="694" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >53.0</text>
+    <text x="753" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >28.1</text>
+    <text x="694" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="694" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="883" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 5</text>
+    <text x="824" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >5.3</text>
+    <text x="883" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >23.5</text>
+    <text x="942" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >71.2</text>
+    <text x="883" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="883" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="1072" y="219" font-size="20" fill="#102b48" font-weight="700" text-anchor="middle" >Head 6</text>
+    <text x="1013" y="257" font-size="17" fill="#067665" font-weight="600" text-anchor="middle" >20.2</text>
+    <text x="1072" y="257" font-size="17" fill="#1760b0" font-weight="600" text-anchor="middle" >63.0</text>
+    <text x="1131" y="257" font-size="17" fill="#a5530c" font-weight="600" text-anchor="middle" >16.7</text>
+    <text x="1072" y="444.4" font-size="24" fill="#102b48" font-weight="700" text-anchor="middle" >Σ</text>
+    <text x="1072" y="492" font-size="18" fill="#102b48" font-weight="600" text-anchor="middle" >32</text>
+    <text x="600" y="569" font-size="21" fill="#102b48" font-weight="700" text-anchor="middle" >Concatenate six responses → 192 channels → output projection</text>
+    <text x="39" y="629" font-size="19" fill="#495874" font-weight="500" text-anchor="start" >Percentages are rounded. Thicker lines carry more of that head’s weighted sum.</text>
+    <text x="39" y="666" font-size="19" fill="#102b48" font-weight="600" text-anchor="start" >Head 1 puts 89.3% on the query peak itself. Head 5 puts 71.2% on the peak at m/z 43.0542.</text>
+    <text x="39" y="707" font-size="18" fill="#495874" font-weight="400" text-anchor="start" >These are attention weights for one token in one invented scan. They do not measure feature importance.</text>
+  </g>
+</svg>

@@ -1,5 +1,5 @@
 CASMI 2026 Training and Replay
-=============================
+==============================
 
 The two entries rank up to 25 candidate structures from tandem mass spectra.
 Kaggle scored mean reciprocal rank by connectivity key.
@@ -14,6 +14,19 @@ S109   Submitted, unselected       0.467    0.483
 S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-conditioned judge and a five-component ranker.
 S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
 Both use a round-trip encoder and a formula ranker.
+
+Inside the round-trip encoder
+-----------------------------
+
+.. image:: docs/rte-neurons.svg
+   :alt: Scan and structure encoders produce two unit vectors. A learned match between individual peaks and one-bond ions contributes to their score.
+   :target: docs/rte.md
+
+The `network guide <docs/rte.md>`_ follows two isomers from their peaks and
+fingerprints to a score. The `worked example <docs/rte.md#worked-example-with-two-isomers>`_
+shows how six attention heads read the first of two invented scans.
+The `training guide for RTE <docs/rte-training.md>`_ explains how to draw each
+batch, train the shared prediction heads and rebuild all three checkpoints.
 
 Visible-test verification
 -------------------------

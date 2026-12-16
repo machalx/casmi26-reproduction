@@ -34,3 +34,10 @@ __pycache__/
 !/training/src/pipeline/model_settings.json
 !/compare_formula.py
 !/check_predictions.py
+!/docs/
+!/docs/rte.md
+!/docs/rte-network.svg
+!/docs/rte-neurons.svg
+!/docs/rte-training.md
+!/docs/rte-training.svg
+!/docs/rte-attention.svg
