@@ -34,3 +34,6 @@ __pycache__/
 !/training/src/pipeline/model_settings.json
 !/compare_formula.py
 !/check_predictions.py
+!/docs/
+!/docs/rte.md
+!/docs/rte-network.svg

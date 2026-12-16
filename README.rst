@@ -15,6 +15,9 @@ S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-co
 S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
 Both use a round-trip encoder and a formula ranker.
 
+See `Inside the round-trip encoder <docs/rte.md>`_ for the network diagram,
+one-bond fragment matching and how the two entries score a mix of adducts.
+
 Visible-test verification
 -------------------------
 
