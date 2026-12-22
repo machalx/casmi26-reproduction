@@ -1,8 +1,11 @@
 CASMI 2026 Training and Replay
 ==============================
 
-The two entries rank up to 25 candidate structures from tandem mass spectra.
-Kaggle scored mean reciprocal rank by connectivity key.
+Given all the tandem mass spectra (MS/MS) of one unknown molecule, **which
+structures best explain the scans?** This repository trains and replays two
+entries that return up to 25 ranked structures as SMILES strings. Kaggle scored
+each molecule by the reciprocal rank of the first matching connectivity key,
+with zero for a miss. The leaderboard reports the mean over molecules.
 
 =====  =========================  ======  =======
 Entry  Final selection            Public  Private
@@ -11,22 +14,138 @@ S119   Selected, sixth place       0.475    0.455
 S109   Submitted, unselected       0.467    0.483
 =====  =========================  ======  =======
 
-S109 uses a shared 50-candidate pool, an autoregressive writer, a fingerprint-conditioned judge and a five-component ranker.
-S119 separates retrieval and generation, conditions its writer on retrieved analogs and combines three judges with a learned fusion model.
-Both use a round-trip encoder and a formula ranker.
+**Run the code** · `Setup <#start-here>`_ · `Training stages <training-guide.txt>`_ ·
+`Verification <#visible-test-verification>`_
 
-Inside the round-trip encoder
------------------------------
+**Follow one molecule** · `RTE <docs/rte.md>`_ · `Writer <docs/writer.md>`__ ·
+`Judge <docs/judge.md>`__ · `Fragment generator <docs/fragment-generator.md>`__ ·
+`Worked example <docs/worked-example.md>`_
 
-.. image:: docs/rte-neurons.svg
-   :alt: Scan and structure encoders produce two unit vectors. A learned match between individual peaks and one-bond ions contributes to their score.
-   :target: docs/rte.md
+System architecture
+-------------------
 
-The `network guide <docs/rte.md>`_ follows two isomers from their peaks and
-fingerprints to a score. The `worked example <docs/rte.md#worked-example-with-two-isomers>`_
-shows how six attention heads read the first of two invented scans.
-The `training guide for RTE <docs/rte-training.md>`_ explains how to draw each
-batch, train the shared prediction heads and rebuild all three checkpoints.
+Both entries look for structures in reference data and write new ones from
+the scans. **S109** puts the proposals on one shortlist. **S119** ranks
+retrieved and generated candidates separately before combining the lists.
+The round-trip encoder (RTE) supplies evidence along both paths. The final
+rankers decide which structures reach the CSV and in what order.
+
+.. image:: docs/system.svg
+   :alt: Scans feed retrieval and formula-guided writing. RTE, the Judge and the fragment generator supply evidence for S109's shared shortlist or S119's two lists and learned fusion.
+   :target: docs/system.svg
+
+Where candidates come from
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A query groups scans by ``molecule_id``. Each scan gives a precursor mass-to-charge
+ratio (m/z), the ion form (adduct) and fragment peaks with intensities.
+Different adducts can put the same neutral molecule at different precursor m/z
+values. The pipeline uses them to estimate its mass. Both entries call
+``[M+H]+`` and ``[M-H]-`` direct adducts. The other eight supported forms,
+including ``[M+Na]+``, are non-direct.
+
+* **Retrieval and edits.** Search spectral libraries, the structure database
+  and PubChem. Compare nearby structures, then try local changes such as moving
+  a group to a different position. These candidates can reach the ranking even
+  if the Writer never proposes them.
+* **Formula selection.** The `formula ranker <engine/src/candidates/learned_formula_selector.py>`_
+  combines mass error, formula counts, peak evidence and votes from structures
+  scored by RTE. It gives the Writer up to three possible atom budgets. A formula
+  such as C₃H₈O still leaves several ways to connect the atoms.
+
+Round-trip encoder (RTE)
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+RTE supplies two kinds of evidence at different points in the pipeline.
+
+* **Before there is a candidate**, RTE encodes each scan as a 256-dimensional
+  vector. The S119 writers and both entries' judges read it alongside the
+  peaks. S119 also uses this vector to find similar examples for WR1.
+* **Once there is a candidate**, RTE compares the scan vector with a structure
+  vector and checks individual peaks against ions from one-bond cuts. The
+  resulting score helps search PubChem, choose structures to edit, vote on
+  formulas and rank candidates.
+
+The `RTE network guide <docs/rte.md>`_ traces two isomers through the encoders
+and the fragment matcher. The `RTE training guide <docs/rte-training.md>`_
+covers the losses, shared heads and three checkpoints.
+
+Writer
+~~~~~~
+
+**Scans and a formula in, proposed structures out.** The Writer predicts the
+next SMILES token while tracking the atoms left to use. It keeps several
+partial strings alive at once. For C₃H₈O, the same prefix ``CC`` can lead to
+``CCCO`` or ``CC(C)O``. A completed string must parse and match the atom counts.
+
+S109 uses R4-50, which reads the peaks directly. S119 combines WR1 and FP4.
+Both read an RTE scan vector and predicted fingerprint bits that describe
+likely atom neighborhoods. WR1 also sees retrieved analogs. If every scan has
+a non-direct adduct, S119 adds a third writer. The `Writer guide <docs/writer.md>`_
+shows the decoder, search rules and how the finished lists enter each pipeline.
+
+Judge
+~~~~~
+
+**Scans and a complete structure in, sequence scores out.** The Judge derives
+the formula from the candidate itself. It scores the same SMILES once with
+each scan and once with the spectral inputs hidden. Subtracting the formula-only
+score from the mean scan score shows how much the observations favor that
+structure. The Judge can score a catalog hit as easily as a Writer proposal.
+
+Both entries use FP4 as a Judge. In S119 the same checkpoint also writes
+proposals. S119 runs two additional judges on the combined shortlist.
+The `Judge guide <docs/judge.md>`_ explains both passes and where the three
+judges contribute.
+
+Fragment generator
+~~~~~~~~~~~~~~~~~~
+
+**A structure and measurement conditions in, a predicted spectrum out.**
+The fragment generator (FG) uses the adduct, instrument and collision energy
+when available. It cuts the candidate graph and predicts how the ion intensity
+splits across possible fragments. A separate scorer matches those predictions
+to the observed peaks. The selector and rankers see both the overall match
+and how much intensity each candidate predicts at individual peaks.
+
+FG also supplies simulated training spectra. In S119 it helps choose analogs
+for WR1 and provides graph features for those examples.
+The `fragment generator guide <docs/fragment-generator.md>`_ follows a bond cut
+to a predicted peak and explains how this differs from RTE's fragment matcher.
+
+How the final order is chosen
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **S109** combines retrieved, edited and written structures. The selector
+  orders the pool. Four boosted tree models and a set transformer rerank
+  up to 50 distinct eligible candidates using evidence across the shortlist.
+* **S119** keeps up to 40 candidates on the retrieval side and 30 on the
+  generation side. The two sides can share evidence. For example, a structure
+  found by both searches can earn support from the Writer while retaining its
+  retrieval slot. The pipeline merges by connectivity key, scores the union
+  with the extra judges and applies `learned fusion <engine/src/candidates/neon_fusion.py>`_.
+
+The `worked example on CPU <docs/worked-example.md>`_ uses the same invented
+scans throughout. It shows why the models can value a peak differently and
+why their scores have different scales.
+
+Where to read the code
+~~~~~~~~~~~~~~~~~~~~~~
+
+* `run.py <run.py>`_ selects replay, formula refitting or a full rebuild.
+  `reproduce.py <reproduce.py>`_ verifies the frozen inputs and assembles
+  each entry in isolation.
+* `engine/ <engine/>`_ contains the shared implementation and S119 defaults.
+  For S109, files in `s109/ <s109/>`_ replace the matching paths in that tree.
+  Compare the `S109 profile <s109/src/pipeline/release.json>`_ and
+  `S119 profile <engine/src/pipeline/release.json>`_ to see which models run.
+* The `pipeline builder <engine/src/pipeline/builder.py>`_ wires the models
+  together. Follow one query through `S109 retrieval <s109/src/pipeline/retrieval.py>`_ or
+  `S119 retrieval <engine/src/pipeline/retrieval.py>`_ from proposal to ranking.
+* `train.py <train.py>`_ overlays `training/ <training/>`_ on the shared code
+  and runs the `stage recipes <training/recipes.json>`_. The manifests
+  for `S109 <manifests/S109.json>`__ and `S119 <manifests/S119.json>`__
+  identify the exact files for replay.
 
 Visible-test verification
 -------------------------

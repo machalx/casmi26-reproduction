@@ -4,7 +4,7 @@ Given a measured tandem mass spectrum and a candidate structure, **how well does
 
 Consider propan-1-ol (`CCCO`) and propan-2-ol (`CC(C)O`). Both have formula C₃H₈O and the same neutral mass. Their atom neighborhoods differ. Cutting a single bond can also isolate a CH₂OH group in the first structure. Either difference can affect the ranking.
 
-[Network](#one-scan-and-one-candidate) · [Training and losses](rte-training.md) · [Routing](#how-the-entries-combine-scans) · [Worked example](#worked-example-with-two-isomers) · [Design evidence](#why-these-choices-survived-development)
+[System overview](../README.rst#system-architecture) · [Network](#one-scan-and-one-candidate) · [Training and losses](rte-training.md) · [Routing](#how-the-entries-combine-scans) · [Worked example](#worked-example-with-two-isomers) · [Design evidence](#why-these-choices-survived-development)
 
 ## One scan and one candidate
 
@@ -57,6 +57,8 @@ For the two alcohols the formula features are identical. The Morgan fingerprints
 
 ### Fragment matcher
 
+The [fragment generator](fragment-generator.md) predicts a spectrum from a structure and acquisition conditions. RTE uses a smaller, separate network that reads the measured peaks directly.
+
 The [fragment leg](../engine/src/round_trip_encoder/fragment_leg.py) checks the match in both directions. Let `M` be the candidate’s neutral mass and `m` a fragment’s neutral mass.
 
 1. **Build the ion list.** Enumerate distinct fragment masses from [one-bond cuts](../engine/src/chem/structure_fragments.py), excluding the intact molecule, at 0.00001 Da resolution. The PubChem window can read the same information from the `pubchem-b1` store. Add the scan adduct’s charge carrier to each mass, then allow −2, −1, 0, +1 or +2 neutral hydrogen masses. For example, sodium stays on the fragment for `[M+Na]+`. Ammonium falls back to a proton for `[M+NH4]+`.
@@ -108,11 +110,11 @@ The [place scorer](../engine/src/candidates/round_trip_place_scorer.py) multipli
 
 ### Where the vectors go next
 
-Some [writers and judges](../training/hyperparameters.json) use a different RTE output. They read the 256-dimensional scan vector from a [frozen encoder](../engine/src/decoder/conditioning.py). Four separately learned [projections](../engine/src/decoder/network.py) turn that vector into four memory tokens. This path bypasses scan routing and the fragment score.
+The [Writer](writer.md) and [Judge](judge.md) can use a different RTE output. They read the 256-dimensional scan vector from a [frozen encoder](../engine/src/decoder/conditioning.py). Four separately learned [projections](../engine/src/decoder/network.py) turn that vector into four memory tokens. This path bypasses scan routing and the fragment score.
 
 | Entry | Consumer | RTE input |
 | --- | --- | --- |
-| Both | FP4 judge (`ws-fp4-rte4-cd30-everything`) | Base scan vector alongside four fingerprint tokens |
+| Both | FP4 judge (`ws-fp4-rte4-cd30-everything`) | Base scan vector alongside four fingerprint tokens. S119 also uses FP4 as a Writer. |
 | S109 | R4-50 writer | No RTE memory stream. Its separate FP4 judge uses the base. |
 | S119 | Discriminative FP4 judge (`ws-fp4-judge-disc-everything`) | Base scan vector |
 | S119 | WR1 analog writer and [analog bank](../engine/src/decoder/analog_bank.py) | Base encoder for the measured query and matching bank, with additional retrieved analog information |
@@ -157,6 +159,8 @@ The direct-scan gap is 3.4663. Only 0.2189 comes from the cosine difference. The
 | --- | ---: | ---: | ---: | ---: |
 | S109 | 22.32349 | 1.11617 | 19.07120 | 0.95356 |
 | S119 | 22.27512 | 1.11376 | 19.08071 | 0.95404 |
+
+Follow the same scans through [structure generation, all three judges and forward spectrum prediction](worked-example.md).
 
 The place score can exceed one because it includes fragment evidence. Treating it as a probability or a bare cosine would give the wrong interpretation.
 

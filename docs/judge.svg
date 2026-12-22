@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="680" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc">
+  <title id="title">Judge · Score a fixed candidate twice</title>
+  <desc id="desc">For CCCO, the decoder scores five target tokens. With the two invented scans the average is minus 0.6793. With the formula alone the score is minus 0.9635. The difference is plus 0.2842.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#435574"/></marker>
+    <style>
+      text {font-family:"DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:18px; fill:#253755}
+      .heading {font-weight:700; font-size:22px; fill:#12243e}
+      .step {font-size:15px; font-weight:700; letter-spacing:1.6px; fill:#486080}
+      .caption {font-size:16px}
+      .arrow {fill:none; stroke:#435574; stroke-width:2.2; marker-end:url(#arrow)}
+      .outline {stroke-width:1.5}
+      .blue {fill:#eaf3ff; stroke:#82ade1}
+      .green {fill:#e5f7f2; stroke:#64b2a1}
+      .purple {fill:#f1edff; stroke:#ab98de}
+      .amber {fill:#fff4df; stroke:#daa44c}
+      .paper {fill:white; stroke:#afc0d7}
+      .code {font-family:"DejaVu Sans Mono",monospace; font-weight:700; font-size:20px}
+      .white {fill:white}
+    </style>
+  </defs>
+  <rect width="1000" height="680" rx="14" fill="#f8fafc"/>
+  <text class="heading" x="500" y="42">Judge · Score a fixed candidate twice</text>
+
+  <!-- Known next tokens in canonical order -->
+  <rect class="paper outline" x="24" y="70" width="952" height="153" rx="10"/>
+  <text class="step" x="500" y="101">PROPAN-1-OL  ·  CCCO  ·  C₃H₈O</text>
+  <text x="148" y="146">Prefix ends with</text>
+  <text x="148" y="196">Score this token</text>
+  <rect class="green outline" x="291" y="119" width="104" height="39" rx="10"/>
+  <text class="code" x="343" y="146">start</text>
+  <rect class="purple outline" x="291" y="169" width="104" height="39" rx="10"/>
+  <text class="code" x="343" y="196">C</text>
+  <rect class="green outline" x="426" y="119" width="104" height="39" rx="10"/>
+  <text class="code" x="478" y="146">C</text>
+  <rect class="purple outline" x="426" y="169" width="104" height="39" rx="10"/>
+  <text class="code" x="478" y="196">C</text>
+  <rect class="green outline" x="561" y="119" width="104" height="39" rx="10"/>
+  <text class="code" x="613" y="146">C</text>
+  <rect class="purple outline" x="561" y="169" width="104" height="39" rx="10"/>
+  <text class="code" x="613" y="196">C</text>
+  <rect class="green outline" x="696" y="119" width="104" height="39" rx="10"/>
+  <text class="code" x="748" y="146">C</text>
+  <rect class="purple outline" x="696" y="169" width="104" height="39" rx="10"/>
+  <text class="code" x="748" y="196">O</text>
+  <rect class="green outline" x="831" y="119" width="104" height="39" rx="10"/>
+  <text class="code" x="883" y="146">O</text>
+  <rect class="purple outline" x="831" y="169" width="104" height="39" rx="10"/>
+  <text class="code" x="883" y="196">end</text>
+
+  <!-- One set of decoder weights with two kinds of memory -->
+  <path class="arrow" d="M255 223V261"/>
+  <rect class="blue outline" x="24" y="263" width="462" height="218" rx="10"/>
+  <text class="heading" x="255" y="302">Scans visible</text>
+  <text x="255" y="335">Peaks, fingerprint and RTE</text>
+  <text x="255" y="379">Proton scan     −0.7305</text>
+  <text x="255" y="406">Sodium scan    −0.6281</text>
+  <text class="code" x="255" y="452">Mean      −0.6793</text>
+  <path class="arrow" d="M255 481V518"/>
+  <path class="arrow" d="M745 223V261"/>
+  <rect class="amber outline" x="514" y="263" width="462" height="218" rx="10"/>
+  <text class="heading" x="745" y="302">Formula alone</text>
+  <text x="745" y="335">Hide peaks and both extra streams.</text>
+  <text x="745" y="379">Keep the same prefix</text>
+  <text x="745" y="406">and the same atom budget.</text>
+  <text class="code" x="745" y="452">Baseline      −0.9635</text>
+  <path class="arrow" d="M745 481V518"/>
+  <rect class="purple outline" x="24" y="520" width="952" height="57" rx="10"/>
+  <text class="code" x="500" y="556">Net support  =  −0.6793 − (−0.9635)  ≈  +0.2842</text>
+  <rect x="22" y="602" width="956" height="58" rx="10" fill="#172f50"/>
+  <text class="white" x="500" y="638">The ranker can compare the scan scores, the formula baseline and the gain from the scans.</text>
+</svg>

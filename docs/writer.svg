@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Writer · One step of the search</title>
+  <desc id="desc">The peak reader builds memory for each scan. S119 adds fingerprint and RTE vectors. WR1 also uses analogs. A causal decoder reads that memory and the partial string with its remaining atoms. Beam search keeps legal extensions until each sequence ends.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#435574"/></marker>
+    <style>
+      text {font-family:"DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:18px; fill:#253755}
+      .heading {font-weight:700; font-size:22px; fill:#12243e}
+      .step {font-size:15px; font-weight:700; letter-spacing:1.6px; fill:#486080}
+      .caption {font-size:16px}
+      .arrow {fill:none; stroke:#435574; stroke-width:2.2; marker-end:url(#arrow)}
+      .outline {stroke-width:1.5}
+      .blue {fill:#eaf3ff; stroke:#82ade1}
+      .green {fill:#e5f7f2; stroke:#64b2a1}
+      .purple {fill:#f1edff; stroke:#ab98de}
+      .amber {fill:#fff4df; stroke:#daa44c}
+      .paper {fill:white; stroke:#afc0d7}
+      .code {font-family:"DejaVu Sans Mono",monospace; font-weight:700; font-size:20px}
+      .white {fill:white}
+    </style>
+  </defs>
+  <rect width="1000" height="760" rx="14" fill="#f8fafc"/>
+  <text class="heading" x="500" y="42">Writer · One step of the search</text>
+
+  <!-- Inputs to the memory for a single scan -->
+  <rect class="blue outline" x="30" y="72" width="304" height="139" rx="10"/>
+  <text class="step" x="182" y="100">EVERY WRITER</text>
+  <text class="heading" x="182" y="135">Peaks and precursor</text>
+  <text class="caption" x="182" y="166">4 layers · 6 heads</text>
+  <text class="caption" x="182" y="190">One token per peak + precursor</text>
+  <path class="arrow" d="M182 211V242"/>
+  <rect class="purple outline" x="348" y="72" width="304" height="139" rx="10"/>
+  <text class="step" x="500" y="100">S119 WRITERS</text>
+  <text class="heading" x="500" y="135">Frozen encoders</text>
+  <text class="caption" x="500" y="166">4 fingerprint tokens</text>
+  <text class="caption" x="500" y="190">4 RTE tokens</text>
+  <path class="arrow" d="M500 211V242"/>
+  <rect class="green outline" x="666" y="72" width="304" height="139" rx="10"/>
+  <text class="step" x="818" y="100">WR1 ONLY</text>
+  <text class="heading" x="818" y="135">Retrieved analogs</text>
+  <text class="caption" x="818" y="166">Up to 4 spectral examples</text>
+  <text class="caption" x="818" y="190">and 4 catalog examples</text>
+  <path class="arrow" d="M818 211V242"/>
+  <rect class="paper outline" x="30" y="244" width="940" height="57" rx="10"/>
+  <text class="heading" x="500" y="280">Cross-attention memory · 384 values per token</text>
+
+  <!-- One step in the decoder -->
+  <path class="arrow" d="M306 301V357"/>
+  <rect class="purple outline" x="30" y="359" width="552" height="144" rx="10"/>
+  <text class="step" x="306" y="390">CAUSAL DECODER</text>
+  <text class="heading" x="306" y="423">6 layers · 6 heads per layer</text>
+  <text x="306" y="454">Read the prefix and attend to the scan.</text>
+  <text x="306" y="481">Predict a score for every possible next token.</text>
+  <rect class="green outline" x="670" y="359" width="300" height="144" rx="10"/>
+  <text class="step" x="820" y="390">ONE PARTIAL STRING</text>
+  <text class="code" x="820" y="423">C₃H₈O after CC</text>
+  <text x="820" y="454">1 carbon and 1 oxygen left</text>
+  <text x="820" y="481">8 hydrogens in total</text>
+  <path class="arrow" d="M670 431H584"/>
+  <path class="arrow" d="M306 503V544"/>
+  <rect class="paper outline" x="30" y="546" width="552" height="104" rx="10"/>
+  <text class="heading" x="306" y="580">Beam search · width 40</text>
+  <text x="306" y="612">Average log probabilities across scans.</text>
+  <text x="306" y="637">Mask illegal steps and normalize again.</text>
+  <path class="arrow" d="M582 598H668"/>
+  <rect class="green outline" x="670" y="546" width="300" height="104" rx="10"/>
+  <text class="heading" x="820" y="580">Extend the prefix</text>
+  <text class="code" x="820" y="618">CCC   CC(   CCO</text>
+  <path class="arrow" d="M820 546V505"/>
+  <rect x="22" y="680" width="956" height="58" rx="10" fill="#172f50"/>
+  <text class="white" x="500" y="716">At the end token, validate the formula and keep the best spelling of each canonical SMILES.</text>
+</svg>
