@@ -24,137 +24,174 @@ S109   Submitted, unselected       0.467    0.483
 System architecture
 -------------------
 
-Both entries retrieve structures from reference data and write new ones
-from the scans. **S109** ranks the proposals together. **S119** ranks
-retrieved and generated structures separately before combining the lists.
+Follow one molecule from its scans to the ranked CSV in six steps. **S109**
+combines retrieved and written structures in one pool. **S119** ranks two
+pools separately and combines their shortlists at the end.
 
-The round-trip encoder (RTE) helps with both tasks. Follow the **green arrows**
-from the structure score to retrieval and formula selection. The **blue arrows**
-trace the scan vector to S119's writers, WR1's analog search and both entries'
-judges.
+The steps show how information flows. The pipeline calls the round-trip
+encoder (RTE) during retrieval and again as new candidates appear.
+
+* **Green arrows carry structure scores.** They guide candidate retrieval,
+  edits and formula selection in both entries.
+* **Blue arrows carry scan vectors.** They feed S119's writers, WR1's analog
+  search and both entries' judges. S109's Writer gets RTE evidence only
+  through the selected formulas.
 
 .. image:: docs/system.svg
-   :alt: RTE scores guide retrieval, edits and formula selection for both entries. Scan vectors also feed S119's writers, WR1's analog search and both entries' judges. S109 reranks one pool. S119 ranks two pools and fuses their shortlists.
+   :alt: Six steps from scans to ranked structures. RTE scores guide retrieval and formula selection. RTE vectors feed S119's writers and both entries' judges. S109 reranks one pool. S119 ranks two pools and fuses their shortlists.
    :target: docs/system.svg
 
-The diagram shows the usual inference path. Each writer and judge also
-reads the measured peaks directly. A separate fingerprint model predicts
-which atom neighborhoods the scan supports. S119 can skip writing and use
-retrieval alone when it approaches its time limit.
+1. Read the scans
+~~~~~~~~~~~~~~~~~
 
-Where candidates come from
-~~~~~~~~~~~~~~~~~~~~~~~~~~
+Group all MS/MS scans with the same ``molecule_id``. Each scan gives the
+precursor mass-to-charge ratio (m/z), the ion form (adduct) and fragment
+peaks with intensities. Use precursor m/z and adduct to estimate neutral
+mass and find matching structures in the database and PubChem.
 
-A query groups scans by ``molecule_id``. Each scan gives a precursor mass-to-charge
-ratio (m/z), the ion form (adduct) and fragment peaks with intensities.
-Different adducts can put the same neutral molecule at different precursor m/z
-values. The pipeline uses them to estimate its mass. Both entries call
-``[M+H]+`` and ``[M-H]-`` direct adducts. The other eight supported forms,
-including ``[M+Na]+``, are non-direct.
+Both entries call ``[M+H]+`` and ``[M-H]-`` **direct** adducts. The other
+eight supported forms, including ``[M+Na]+``, are **non-direct**.
 
-* **Database and PubChem.** First find structures that fit the mass.
-  RTE orders the `database matches <engine/src/candidates/structure_score_generator.py>`_
-  and the `PubChem window <engine/src/candidates/pubchem_generator.py>`_.
-  Up to 1,500 PubChem structures reach a chooser that uses fragment generator
-  evidence when available and initially keeps up to 250. RTE also helps
-  `select edit parents and score their products <engine/src/candidates/edit_generator.py>`_.
-* **Spectral library.** A separate `library search <engine/src/candidates/spectral_library_generator.py>`_
-  compares observed peaks against reference spectra by cosine similarity.
-  A candidate can have both a strong library match and a high RTE score.
-* **Formula selection.** For each formula represented among eligible database
-  matches, the `formula vote <engine/src/candidates/tower_formula_selector.py>`_
-  uses the highest RTE score among those structures. The
-  `formula ranker <engine/src/candidates/learned_formula_selector.py>`_ combines
-  these votes with mass error, counts and peak evidence. It can also consider
-  formulas with no database hit. The Writer takes up to three atom budgets.
-
-Round-trip encoder (RTE)
-~~~~~~~~~~~~~~~~~~~~~~~~
-
-* **With a scan and a structure**, RTE compares their vectors and checks
-  peaks against ions from one-bond cuts. Both entries combine the scores
-  across scans. This supplies the retrieval and formula signals above.
-  The rankers can reuse those scores and score newly generated structures.
-* **With a scan alone**, the `frozen RTE encoder <engine/src/decoder/conditioning.py>`_
-  produces a 256-dimensional vector. Each decoder that uses RTE projects
-  it into four memory tokens. Four more tokens carry the predicted fingerprint.
-  WR1 also uses the base RTE vector to `search for analogs <engine/src/decoder/analog_bank.py>`_.
-
-For example, S119 averages two RTE **scores** for a sodium scan. WR1 and
-FP4 still read the base encoder's **vector** for that scan. The extra writer
-and ten-adduct Judge read the D2z vector from seed 0.
-
-The `RTE network guide <docs/rte.md>`_ traces two isomers through the encoders
-and the fragment matcher. The `RTE training guide <docs/rte-training.md>`_
-covers the losses, shared heads and three checkpoints.
-
-Writer
-~~~~~~
-
-**Scans and a formula in, proposed structures out.** The Writer predicts the
-next SMILES token while tracking the atoms left to use. It keeps several
-partial strings alive at once. For C₃H₈O, the same prefix ``CC`` can lead to
-``CCCO`` or ``CC(C)O``. A completed string must parse and match the atom counts.
-
-S109's R4-50 reads the scans and a formula. RTE influences the formula
-choice, but R4-50 receives no RTE vector. S119's WR1 and FP4 also receive
-the scan vector and predicted fingerprint. WR1 alone sees analogs. Its
-`catalog search <engine/src/pipeline/catalog_analog_bridge.py>`_ can fill
-two of four catalog slots with current database or PubChem hits using RTE
-and fragment generator scores. If every scan has a non-direct adduct,
-S119 adds a third writer. The `Writer guide <docs/writer.md>`_ shows the
-decoder, search rules and how the finished lists enter each pipeline.
-
-Judge
-~~~~~
-
-**Scans and a complete structure in, sequence scores out.** The Judge derives
-the formula from the candidate itself. It scores the same SMILES once with
-each scan and once with the spectral inputs hidden. Subtracting the formula-only
-score from the mean scan score shows how much the observations favor that
-structure. The Judge can score a catalog hit as easily as a Writer proposal.
-
-Both entries use FP4 as a Judge. In S119 the same checkpoint also writes
-proposals. S119 runs two additional judges on the combined shortlist.
-The `Judge guide <docs/judge.md>`_ explains both passes and where the three
-judges contribute.
-
-Fragment generator
-~~~~~~~~~~~~~~~~~~
-
-**A structure and measurement conditions in, a predicted spectrum out.**
-The fragment generator (FG) uses the adduct, instrument and collision energy
-when available. It cuts the candidate graph and predicts how the ion intensity
-splits across possible fragments. A separate scorer matches those predictions
-to the observed peaks. The selector and rankers see both the overall match
-and how much intensity each candidate predicts at individual peaks.
-
-FG also supplies simulated training spectra. In S119 it helps choose analogs
-for WR1 and provides graph features for those examples.
-The `fragment generator guide <docs/fragment-generator.md>`_ follows a bond cut
-to a predicted peak and explains how this differs from RTE's fragment matcher.
-
-How the final order is chosen
+2. Follow the two RTE outputs
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-* **S109** combines retrieved, edited and written structures. The selector
-  orders the pool. Four boosted tree models and a set transformer rerank
-  up to 50 distinct eligible candidates using evidence across the shortlist.
-* **S119** keeps written-only proposals out of the retrieval pool. A Writer
-  match can bring back a PubChem hit that missed the initial cut. Up to
-  40 retrieval candidates and 30 generation candidates enter the
+**One score per structure.** Given the scans and a candidate, RTE compares
+their vectors and checks individual peaks against ions from one-bond cuts.
+It combines the scan scores into a single value for that candidate. Step 3
+uses this value to rank hits and formulas. Step 5 reuses the scores for
+ranking and applies the same scorer to new proposals.
+
+**One vector per scan.** Given just a scan, the
+`frozen RTE encoder <engine/src/decoder/conditioning.py>`_ returns 256 values.
+WR1 uses the base vector to find analogs in step 3. Each decoder that reads
+RTE projects its vector into four memory tokens. A separate fingerprint
+model predicts likely atom neighborhoods and supplies four more tokens.
+
+For example, S119 averages two specialists' **scores** for a sodium scan.
+WR1 and FP4 still read the base encoder's **vector** for that scan. The
+discriminative Judge also reads the base vector. The extra writer and
+ten-adduct Judge use the D2z specialist from seed 0.
+
+See the `RTE network guide <docs/rte.md>`_ for the calculation and the
+`RTE training guide <docs/rte-training.md>`_ for losses and checkpoints.
+
+3. Retrieve structures and select formulas
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **Formula ranker.** Each formula gets a `vote <engine/src/candidates/tower_formula_selector.py>`_
+  from its highest-scoring eligible database structure, when one exists.
+  The `formula ranker <engine/src/candidates/learned_formula_selector.py>`_
+  combines these votes with mass error, counts and peak evidence. It can also
+  consider formulas with no database hit. Up to three formulas go to the Writer.
+* **Retrieval and edits.** RTE orders the `database matches <engine/src/candidates/structure_score_generator.py>`_
+  and the `PubChem window <engine/src/candidates/pubchem_generator.py>`_.
+  Up to 1,500 PubChem hits reach a chooser that uses fragment generator
+  evidence when available and initially keeps up to 250. RTE also helps
+  `select edit parents and score their products <engine/src/candidates/edit_generator.py>`_.
+* **WR1 analogs in S119.** The base RTE scan vector queries the
+  `analog bank <engine/src/decoder/analog_bank.py>`_ for up to four spectral
+  and four catalog neighbors. RTE and fragment generator scores can place
+  `current database or PubChem hits <engine/src/pipeline/catalog_analog_bridge.py>`_
+  in up to two of those catalog slots. Only WR1 reads these examples.
+
+4. Propose structures
+~~~~~~~~~~~~~~~~~~~~~
+
+**Retrieved structures** include database hits and edits. A separate
+`library search <engine/src/candidates/spectral_library_generator.py>`_
+adds evidence by comparing measured peaks with reference spectra using
+cosine similarity. A retrieved structure can reach the final list even
+if the Writer never proposes it.
+
+Writer
+^^^^^^
+
+For each selected formula, the Writer searches for structures that fit the scans.
+It extends partial SMILES strings while tracking the atoms left to use.
+For C₃H₈O the prefix ``CC`` can become ``CCCO`` or ``CC(C)O``. Each finished
+string must parse and match the atom counts.
+
+.. list-table::
+   :header-rows: 1
+
+   * - Entry and Writer
+     - Scan coverage
+     - Inputs beyond scans and formula
+   * - S109 · R4-50
+     - All adducts
+     - None. RTE guides the formula choice upstream.
+   * - S119 · WR1
+     - All adducts
+     - Base RTE vector, predicted fingerprint and retrieved analogs
+   * - S119 · FP4
+     - All adducts
+     - Base RTE vector and predicted fingerprint
+   * - S119 · D2z writer
+     - Only when every scan is non-direct
+     - D2z RTE vector and predicted fingerprint
+
+The `Writer guide <docs/writer.md>`_ explains how beam search produces the
+candidate lists. S119 can skip writing and use retrieval alone near its
+time limit.
+
+5. Score candidates
+~~~~~~~~~~~~~~~~~~~
+
+**S109** pools retrieved, edited and written structures. **S119** keeps
+retrieval and generation separate. If the Writer reproduces a PubChem hit
+that missed the initial cut, that hit can rejoin the retrieval pool.
+
+Each pool uses the RTE structure scores from step 2 alongside two other
+comparisons. The fragment generator predicts a spectrum from a structure.
+The Judge measures how strongly the scans support that structure.
+
+Fragment generator
+^^^^^^^^^^^^^^^^^^
+
+The fragment generator (FG) takes a structure, its adduct and available
+instrument and collision energy settings. It predicts how intensity splits
+across possible fragment ions. A separate scorer matches that prediction
+to the observed peaks. The selector and rankers see the overall match and
+how much predicted intensity lands on each peak.
+
+FG also supplies simulated training spectra and graph features for WR1's
+analogs. The `fragment generator guide <docs/fragment-generator.md>`_ shows
+how a bond cut becomes a predicted peak and how this differs from RTE's
+one-bond matcher.
+
+Judge
+^^^^^
+
+The Judge takes the scans and a complete SMILES from either source. It
+derives the formula from the candidate itself and scores the sequence
+with each scan, its RTE vector and its predicted fingerprint. It then
+scores the same sequence with the spectral inputs hidden.
+
+Subtracting the formula-only score from the mean scan score measures how
+much the scans favor that structure. Both entries use FP4 as a Judge.
+In S119 the same checkpoint also writes proposals in step 4. The
+`Judge guide <docs/judge.md>`_ explains both readings and the extra judges
+used in step 6.
+
+6. Rank and return the predictions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* **S109** orders the combined pool with a selector. Four boosted tree
+  models and a set transformer rerank up to 50 distinct eligible candidates.
+* **S119** ranks each pool and keeps up to 40 retrieval candidates and
+  30 generation candidates for the
   `combined shortlist <engine/src/candidates/wide_v6_arbitrator.py>`_.
-  The pipeline merges by connectivity key, scores the union with two
-  additional judges and applies `learned fusion <engine/src/candidates/neon_fusion.py>`_.
+  After deduplication by connectivity key, the discriminative and ten-adduct
+  judges score the union. `Learned fusion <engine/src/candidates/neon_fusion.py>`_
+  combines both rankings with the evidence.
 
-Both entries can use their first shortlist to propose new regioisomers
-or PubChem edits. If new candidates qualify, the pipeline reranks the
-expanded pool. In S119 this second pass runs on the retrieval side before
-the two lists are combined.
+Both entries can use their first shortlist to propose new regioisomers or
+PubChem edits and rerank if any qualify. In S119 this second pass runs on the
+retrieval side before fusion. Each entry returns **up to 25 ranked SMILES
+with distinct connectivity keys** per molecule.
 
-The `worked example on CPU <docs/worked-example.md>`_ uses the same invented
-scans throughout. It shows why the models can value a peak differently and
-why their scores have different scales.
+The `worked example on CPU <docs/worked-example.md>`_ follows the same two
+invented scans through the models and compares their scores for two isomers.
 
 Where to read the code
 ~~~~~~~~~~~~~~~~~~~~~~

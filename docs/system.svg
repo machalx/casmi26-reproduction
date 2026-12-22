@@ -1,15 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2060" viewBox="0 0 1200 2060" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1350" height="2150" viewBox="0 0 1350 2150" role="img" aria-labelledby="title desc">
   <title id="title">How S109 and S119 turn MS/MS scans into ranked structures</title>
-  <desc id="desc">RTE scores mass-matched structures during retrieval, edits and formula selection. The formulas and scans feed both entries’ writers. RTE scan vectors also feed WR1 analog search, S119 writers and both entries’ judges. Retrieved and written structures share a shortlist in S109. S119 ranks two lists separately, scores the union with two extra judges and applies learned fusion.</desc>
+  <desc id="desc">1. Read the scans and find mass matches. 2. Compute RTE structure scores and scan vectors. 3. Use scores for retrieval and formula votes, and vectors for WR1 analog search. 4. Both writers take formulas and scans. Only S119 writers also take RTE vectors. 5. Score candidates using RTE, the fragment generator and FP4 Judge. 6. Rerank one list in S109 or fuse two lists in S119. Return up to 25 distinct connectivities.</desc>
   <defs>
     <style>
-      text {font-family:"DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:21px; fill:#253755}
+      text {font-family:"DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:22px; fill:#253755}
       .title {font-size:28px; font-weight:700; fill:#142b49}
       .head {font-size:24px; font-weight:700; fill:#142b49}
-      .label {font-size:17px; font-weight:700; letter-spacing:1.2px; fill:#4c607a}
+      .label {font-size:18px; font-weight:700; letter-spacing:1.2px; fill:#4c607a}
       .small {font-size:19px}
       .tag {font-size:18px; font-weight:700}
+      .step {font-size:22px; font-weight:700; fill:#263e60}
       .white {fill:#fff}
+      .navy {fill:#162f50}
+      .teal {fill:#086b59}
+      .ocean {fill:#175fac}
       .green {fill:#096452}
       .blue {fill:#13589e}
       .violet {fill:#59429a}
@@ -32,209 +36,242 @@
     <marker id="vector" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#175fac"/></marker>
     <marker id="context" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#7253ac"/></marker>
   </defs>
-  <rect width="1200" height="2060" rx="16" fill="#f7f9fd"/>
+  <rect width="1350" height="2150" rx="16" fill="#f7f9fd"/>
 
-  <g id="query">
-    <rect class="query" x="24" y="22" width="1152" height="96" rx="13"/>
-    <text class="title white" x="600" y="60">One molecule · all of its MS/MS scans</text>
-    <text class="white" x="600" y="95">Precursor m/z and adduct   ·   peak m/z and intensity   ·   available acquisition settings</text>
-    <path class="wire data" d="M186 118V167"/>
-    <path class="wire data" d="M586 118V167"/>
-    <path class="wire data" d="M972 118V167"/>
+  <g id="steps">
+    <circle class="navy" cx="80" cy="51" r="29"/>
+    <text class="title white" x="80" y="61">1</text>
+    <text class="step" x="80" y="117">Read</text>
+    <text class="step" x="80" y="145">scans</text>
+    <circle class="navy" cx="80" cy="271" r="29"/>
+    <text class="title white" x="80" y="281">2</text>
+    <text class="step" x="80" y="337">RTE</text>
+    <text class="step" x="80" y="365">outputs</text>
+    <circle class="navy" cx="80" cy="570" r="29"/>
+    <text class="title white" x="80" y="580">3</text>
+    <text class="step" x="80" y="636">Retrieve</text>
+    <text class="step" x="80" y="664">and select</text>
+    <circle class="navy" cx="80" cy="917" r="29"/>
+    <text class="title white" x="80" y="927">4</text>
+    <text class="step" x="80" y="983">Propose</text>
+    <text class="step" x="80" y="1011">structures</text>
+    <circle class="navy" cx="80" cy="1250" r="29"/>
+    <text class="title white" x="80" y="1260">5</text>
+    <text class="step" x="80" y="1316">Score</text>
+    <text class="step" x="80" y="1344">candidates</text>
+    <circle class="navy" cx="80" cy="1739" r="29"/>
+    <text class="title white" x="80" y="1749">6</text>
+    <text class="step" x="80" y="1805">Rank</text>
+    <text class="step" x="80" y="1833">and return</text>
+    <path class="rule" d="M80 177V209"/>
+    <path class="rule" d="M80 395V504"/>
+    <path class="rule" d="M80 700V845"/>
+    <path class="rule" d="M80 1051V1185"/>
+    <path class="rule" d="M80 1388V1663"/>
   </g>
 
-  <g id="mass-window">
-    <rect class="card" x="24" y="169" width="324" height="168" rx="13"/>
-    <text class="label" x="186" y="203">MASS FILTER</text>
-    <text class="head" x="186" y="242">Find structures</text>
-    <text x="186" y="279">Estimate neutral mass.</text>
-    <text x="186" y="308">Look up matching records.</text>
-    <path class="wire data" d="M348 253H400"/>
+  <g id="read-scans">
+    <rect class="query" x="164" y="19" width="1158" height="139" rx="13"/>
+    <text class="title white" x="743" y="59">One query · all MS/MS scans for one molecule</text>
+    <text class="white" x="743" y="98">Precursor m/z and adduct   ·   peak m/z and intensity   ·   available acquisition settings</text>
+    <text class="white" x="743" y="132">Estimate the neutral mass and look up structures in the matching mass windows.</text>
+    <path class="wire data" d="M518 158V227"/>
+    <text class="tag" x="342" y="201">scans + matching structures</text>
+    <path class="wire data" d="M1096 158V227"/>
+    <text class="tag" x="1192" y="201">scans alone</text>
   </g>
 
   <g id="rte-structure-score">
-    <rect class="scores" x="402" y="169" width="368" height="168" rx="13"/>
-    <text class="label green" x="586" y="203">RTE  ·  SCANS + STRUCTURE</text>
-    <text class="head" x="586" y="242">One score per structure</text>
-    <text x="586" y="279">Compare vectors and match</text>
-    <text x="586" y="308">peaks to one-bond ions.</text>
-    <path class="wire score" d="M490 337V372H206V425"/>
-    <path class="wire score" d="M586 337V425"/>
-    <text class="tag green" x="324" y="404">formula votes</text>
-    <text class="tag green" x="667" y="386">RTE scores</text>
+    <rect class="scores" x="164" y="229" width="732" height="197" rx="13"/>
+    <rect class="teal" x="164" y="229" width="732" height="50" rx="10"/>
+    <text class="label white" x="530" y="262">RTE SCORE  ·  ONE VALUE PER STRUCTURE</text>
+    <text class="head" x="530" y="318">How well does the structure fit the scans?</text>
+    <text x="530" y="358">Compare scan and structure vectors. Check observed peaks</text>
+    <text x="530" y="387">against one-bond ions. Combine scores across scans.</text>
+    <path class="wire score" d="M337 426V499"/>
+    <path class="wire score" d="M715 426V499"/>
+    <text class="tag green" x="455" y="470">best per formula</text>
+    <text class="tag green" x="811" y="470">RTE scores</text>
   </g>
 
   <g id="rte-scan-vector">
-    <rect class="vectors" x="810" y="169" width="324" height="168" rx="13"/>
-    <text class="label blue" x="972" y="203">RTE  ·  SCAN ALONE</text>
-    <text class="head" x="972" y="242">256 values per scan</text>
-    <text x="972" y="279">The decoder specifies the</text>
-    <text x="972" y="308">base or D2z checkpoint.</text>
-    <path class="wire vector" d="M972 337V425"/>
-    <text class="tag blue" x="873" y="387">base vector</text>
+    <rect class="vectors" x="922" y="229" width="368" height="197" rx="13"/>
+    <rect class="ocean" x="922" y="229" width="368" height="50" rx="10"/>
+    <text class="label white" x="1106" y="262">RTE VECTOR  ·  PER SCAN</text>
+    <text class="head" x="1106" y="318">256 values per scan</text>
+    <text x="1106" y="358">Feeds S119 writers, WR1’s</text>
+    <text x="1106" y="387">analog search and all judges.</text>
+    <path class="wire vector" d="M1106 426V499"/>
+    <text class="tag blue" x="1012" y="470">base vector</text>
   </g>
 
   <g id="formula-ranker">
-    <rect class="card" x="24" y="427" width="364" height="230" rx="13"/>
-    <text class="label" x="206" y="463">FORMULA RANKER</text>
-    <text class="head" x="206" y="500">Rank atom budgets</text>
-    <text x="206" y="538">Use the best database RTE</text>
-    <text x="206" y="567">score per formula if present.</text>
-    <text x="206" y="596">Add mass error, counts</text>
-    <text x="206" y="625">and peak evidence.</text>
+    <rect class="card" x="164" y="501" width="348" height="230" rx="13"/>
+    <text class="label" x="338" y="540">FORMULA RANKER</text>
+    <text class="head" x="338" y="579">Select formulas</text>
+    <text x="338" y="619">Combine the best eligible</text>
+    <text x="338" y="648">database score per formula</text>
+    <text x="338" y="677">with mass error, counts</text>
+    <text x="338" y="706">and peak evidence.</text>
   </g>
 
   <g id="retrieval">
-    <rect class="scores" x="412" y="427" width="348" height="230" rx="13"/>
-    <text class="label green" x="586" y="463">RETRIEVAL AND EDITS</text>
-    <text class="head" x="586" y="500">Rank database hits</text>
-    <text x="586" y="538">Score parents and edits.</text>
-    <text x="586" y="567">Rank the PubChem window.</text>
-    <text x="586" y="596">Send ≤1,500 to the chooser.</text>
-    <text x="586" y="625">Keep ≤250 initially.</text>
-    <path class="wire score" d="M660 657V692H834V659"/>
-    <text class="tag green" x="746" y="718">catalog hits</text>
+    <rect class="scores" x="535" y="501" width="360" height="230" rx="13"/>
+    <text class="label green" x="715" y="540">RETRIEVAL AND EDITS</text>
+    <text class="head" x="715" y="579">Rank database hits</text>
+    <text x="715" y="619">Score parents and edits.</text>
+    <text x="715" y="648">Rank the PubChem window.</text>
+    <text x="715" y="677">Send ≤1,500 to the chooser.</text>
+    <text x="715" y="706">Keep ≤250 initially.</text>
   </g>
 
   <g id="wr1-analogs">
-    <rect class="vectors" x="784" y="427" width="350" height="230" rx="13"/>
-    <text class="label blue" x="959" y="463">S119  ·  WR1 ONLY</text>
-    <text class="head" x="959" y="500">Find analogs</text>
-    <text x="959" y="538">Search spectra and catalog.</text>
-    <text x="959" y="567">RTE and the fragment</text>
-    <text x="959" y="596">generator can also select</text>
-    <text x="959" y="625">up to two current hits.</text>
-    <path class="wire context" d="M1040 657V776"/>
-    <text class="tag violet" x="974" y="699">analogs</text>
-    <text class="tag violet" x="974" y="722">for WR1</text>
+    <rect class="vectors" x="964" y="501" width="326" height="230" rx="13"/>
+    <text class="label blue" x="1127" y="540">S119  ·  WR1 ONLY</text>
+    <text class="head" x="1127" y="579">Select analogs</text>
+    <text x="1127" y="619">Search the analog bank.</text>
+    <text x="1127" y="648">RTE and the fragment</text>
+    <text x="1127" y="677">generator can also select</text>
+    <text x="1127" y="706">up to two current hits.</text>
+    <path class="wire data" d="M895 624H962"/>
+    <text class="tag" x="930" y="607">hits</text>
+    <path class="wire context" d="M1198 731V840"/>
+    <text class="tag violet" x="1136" y="772">analogs</text>
+    <text class="tag violet" x="1136" y="795">for WR1</text>
   </g>
 
-  <g id="formula-inputs">
-    <path class="wire data" d="M206 657V776"/>
-    <path class="wire data" d="M206 733H868V776"/>
-    <path d="M545 718V748" stroke="#f7f9fd" stroke-width="15"/>
-    <circle cx="206" cy="733" r="5" fill="#516683"/>
-    <text class="tag" x="371" y="717">up to 3 formulas</text>
-    <path class="wire data" d="M545 657V776"/>
+  <g id="writer-inputs">
+    <path class="wire data" d="M337 731V840"/>
+    <path class="wire data" d="M337 793H1002V840"/>
+    <path d="M715 779V807" stroke="#f7f9fd" stroke-width="15"/>
+    <circle cx="337" cy="793" r="5" fill="#516683"/>
+    <text class="tag" x="475" y="781">up to 3 formulas</text>
+    <path class="wire data" d="M715 731V840"/>
+    <text class="tag" x="808" y="759">hits and edits</text>
   </g>
 
   <g id="s109-writer">
-    <rect class="decoder" x="24" y="778" width="364" height="233" rx="13"/>
-    <text class="label violet" x="206" y="815">S109  ·  WRITER</text>
-    <text class="head" x="206" y="854">R4-50</text>
-    <text x="206" y="894">Read scans and a formula.</text>
-    <text x="206" y="923">RTE guides formula choice</text>
-    <text x="206" y="952">but supplies no vector to</text>
-    <text x="206" y="981">the R4-50 decoder.</text>
+    <rect class="decoder" x="164" y="842" width="348" height="234" rx="13"/>
+    <text class="label violet" x="338" y="880">S109  ·  WRITER</text>
+    <text class="head" x="338" y="920">R4-50</text>
+    <text x="338" y="962">Read scans and a formula.</text>
+    <text x="338" y="991">RTE guides the formula</text>
+    <text x="338" y="1020">choice. R4-50 receives</text>
+    <text x="338" y="1049">no RTE vector.</text>
   </g>
 
   <g id="retrieved-structures">
-    <rect class="card" x="412" y="778" width="348" height="233" rx="13"/>
-    <text class="label" x="586" y="815">BOTH ENTRIES</text>
-    <text class="head" x="586" y="854">Retrieved candidates</text>
-    <text x="586" y="894">Keep hits and edits. Add</text>
-    <text x="586" y="923">library evidence from a</text>
-    <text x="586" y="952">separate cosine comparison</text>
-    <text x="586" y="981">with reference spectra.</text>
+    <rect class="card" x="535" y="842" width="360" height="234" rx="13"/>
+    <text class="label" x="715" y="880">BOTH ENTRIES</text>
+    <text class="head" x="715" y="920">Retrieved structures</text>
+    <text x="715" y="962">Keep database hits and edits.</text>
+    <text x="715" y="991">Add library evidence from</text>
+    <text x="715" y="1020">a separate cosine comparison</text>
+    <text x="715" y="1049">with reference spectra.</text>
   </g>
 
   <g id="s119-writer">
-    <rect class="decoder" x="784" y="778" width="350" height="233" rx="13"/>
-    <text class="label violet" x="959" y="815">S119  ·  WRITERS</text>
-    <text class="head" x="959" y="854">WR1 and FP4</text>
-    <text x="959" y="894">Scans, formula, RTE vector</text>
-    <text x="959" y="923">and predicted fingerprint.</text>
-    <text x="959" y="952">Add a D2z writer if all scans</text>
-    <text x="959" y="981">have non-direct adducts.</text>
+    <rect class="decoder" x="918" y="842" width="372" height="234" rx="13"/>
+    <text class="label violet" x="1104" y="880">S119  ·  WRITERS</text>
+    <text class="head" x="1104" y="920">WR1 and FP4</text>
+    <text x="1104" y="960">Scans + formula + fingerprint</text>
+    <text class="tag blue" x="1104" y="990">+ base RTE vector</text>
+    <text x="1104" y="1024">Add a D2z writer if every scan</text>
+    <text x="1104" y="1053">has a non-direct adduct.</text>
   </g>
 
   <g id="source-routing">
-    <path class="wire context" d="M206 1011V1090"/>
-    <path class="wire context" d="M959 1011V1090"/>
-    <path class="wire data" d="M586 1011V1051H454V1090"/>
-    <path class="wire data" d="M586 1051H718V1090"/>
-    <circle cx="586" cy="1051" r="5" fill="#516683"/>
-    <text class="tag violet" x="290" y="1058">SMILES</text>
-    <text class="tag violet" x="876" y="1058">SMILES</text>
-    <rect class="card" x="24" y="1092" width="550" height="145" rx="13"/>
-    <text class="label violet" x="299" y="1129">S109  ·  ONE POOL</text>
-    <text class="head" x="299" y="1166">Combine retrieved and written hits</text>
-    <text x="299" y="1203">Retain evidence from overlapping sources.</text>
-    <rect class="card" x="598" y="1092" width="536" height="145" rx="13"/>
-    <text class="label violet" x="866" y="1129">S119  ·  TWO POOLS</text>
-    <text class="head" x="866" y="1166">Separate retrieval and generation</text>
-    <text x="866" y="1203">Writer hits can rescue PubChem candidates.</text>
+    <path class="wire context" d="M338 1076V1153"/>
+    <path class="wire context" d="M1104 1076V1153"/>
+    <path class="wire data" d="M715 1076V1123H587V1153"/>
+    <path class="wire data" d="M715 1123H846V1153"/>
+    <circle cx="715" cy="1123" r="5" fill="#516683"/>
+    <text class="tag violet" x="425" y="1124">SMILES</text>
+    <text class="tag violet" x="1019" y="1124">SMILES</text>
+    <text class="tag" x="816" y="1109">retrieved hits</text>
+    <rect class="card" x="164" y="1155" width="550" height="150" rx="13"/>
+    <text class="label violet" x="439" y="1193">S109  ·  ONE POOL</text>
+    <text class="head" x="439" y="1233">Combine retrieved and written hits</text>
+    <text x="439" y="1274">Keep evidence from overlapping sources.</text>
+    <rect class="card" x="738" y="1155" width="552" height="150" rx="13"/>
+    <text class="label violet" x="1014" y="1193">S119  ·  TWO POOLS</text>
+    <text class="head" x="1014" y="1233">Separate retrieval and generation</text>
+    <text x="1014" y="1274">Writer hits can rescue PubChem candidates.</text>
   </g>
 
   <g id="candidate-evidence">
-    <path class="wire data" d="M299 1237V1273"/>
-    <path class="wire data" d="M866 1237V1273"/>
-    <rect class="card" x="24" y="1275" width="1110" height="245" rx="13"/>
-    <text class="label" x="579" y="1312">RANKING EVIDENCE  ·  COMPUTED WITHIN EACH POOL</text>
-    <rect class="scores" x="42" y="1334" width="334" height="165" rx="13"/>
-    <text class="head" x="209" y="1373">RTE score</text>
-    <text x="209" y="1412">Reuse retrieval scores.</text>
-    <text x="209" y="1441">Score new structures</text>
-    <text x="209" y="1470">against the same scans.</text>
-    <rect class="spectrum" x="393" y="1334" width="366" height="165" rx="13"/>
-    <text class="head" x="576" y="1373">Fragment generator</text>
-    <text x="576" y="1412">Structure + conditions</text>
-    <text x="576" y="1441">→ predicted spectrum</text>
-    <text x="576" y="1470">→ match to observed peaks</text>
-    <rect class="decoder" x="776" y="1334" width="340" height="165" rx="13"/>
-    <text class="head" x="946" y="1373">FP4 Judge</text>
-    <text x="946" y="1412">Score each SMILES with</text>
-    <text x="946" y="1441">scan, RTE and fingerprint,</text>
-    <text x="946" y="1470">then with its formula alone.</text>
+    <path class="wire data" d="M439 1305V1360"/>
+    <text class="tag" x="545" y="1340">candidates</text>
+    <path class="wire data" d="M1014 1305V1360"/>
+    <text class="tag" x="1120" y="1340">candidates</text>
+    <rect class="card" x="164" y="1362" width="1126" height="235" rx="13"/>
+    <text class="label" x="727" y="1399">EVIDENCE FOR EACH CANDIDATE IN ITS POOL</text>
+    <rect class="scores" x="180" y="1420" width="335" height="158" rx="13"/>
+    <text class="head" x="348" y="1457">RTE score</text>
+    <text x="348" y="1495">Reuse retrieval scores.</text>
+    <text x="348" y="1524">Score new structures</text>
+    <text x="348" y="1553">against the same scans.</text>
+    <rect class="spectrum" x="532" y="1420" width="366" height="158" rx="13"/>
+    <text class="head" x="715" y="1457">Fragment generator</text>
+    <text x="715" y="1495">Structure + conditions</text>
+    <text x="715" y="1524">→ predicted spectrum</text>
+    <text x="715" y="1553">→ match to observed peaks</text>
+    <rect class="decoder" x="915" y="1420" width="359" height="158" rx="13"/>
+    <text class="head" x="1094" y="1457">FP4 Judge</text>
+    <text x="1094" y="1495">Score each SMILES twice</text>
+    <text class="tag blue" x="1094" y="1524">Scan + base RTE + fingerprint</text>
+    <text x="1094" y="1553">Formula alone</text>
   </g>
 
   <g id="s109-ranking">
-    <path class="wire data" d="M299 1520V1560"/>
-    <rect class="card" x="24" y="1562" width="550" height="383" rx="13"/>
-    <text class="label violet" x="299" y="1602">S109  ·  RERANK ONE LIST</text>
-    <text class="head" x="299" y="1643">Up to 50 distinct candidates</text>
-    <path class="rule" d="M52 1663H546"/>
-    <text x="299" y="1705">The selector orders the combined pool.</text>
-    <text x="299" y="1737">Four boosted tree models and a set</text>
-    <text x="299" y="1769">transformer rerank the shortlist.</text>
-    <text x="299" y="1845">The first shortlist can seed new edits.</text>
-    <text x="299" y="1876">If candidates qualify, rank the</text>
-    <text x="299" y="1907">expanded pool again.</text>
-    <path class="wire data" d="M299 1945V1978"/>
+    <path class="wire data" d="M439 1597V1655"/>
+    <text class="tag" x="540" y="1633">features</text>
+    <rect class="card" x="164" y="1657" width="550" height="382" rx="13"/>
+    <text class="label violet" x="439" y="1699">S109  ·  RERANK ONE LIST</text>
+    <text class="head" x="439" y="1739">Up to 50 distinct candidates</text>
+    <path class="rule" d="M192 1758H686"/>
+    <text x="439" y="1803">The selector orders the combined pool.</text>
+    <text x="439" y="1835">Four boosted tree models and a set</text>
+    <text x="439" y="1867">transformer rerank the shortlist.</text>
+    <text x="439" y="1942">The first shortlist can seed new edits.</text>
+    <text x="439" y="1973">If candidates qualify, rank the</text>
+    <text x="439" y="2004">expanded pool again.</text>
+    <path class="wire data" d="M439 2039V2080"/>
   </g>
 
   <g id="s119-ranking">
-    <path class="wire data" d="M866 1520V1560"/>
-    <rect class="card" x="598" y="1562" width="536" height="383" rx="13"/>
-    <text class="label violet" x="866" y="1602">S119  ·  RANK TWO LISTS</text>
-    <rect class="scores" x="618" y="1631" width="238" height="76" rx="13"/>
-    <rect class="decoder" x="876" y="1631" width="238" height="76" rx="13"/>
-    <text class="tag green" x="737" y="1661">Retrieval</text>
-    <text class="tag violet" x="995" y="1661">Generation</text>
-    <text x="737" y="1691">up to 40</text>
-    <text x="995" y="1691">up to 30</text>
-    <text class="small" x="737" y="1738">Can rerank edits</text>
-    <text class="small" x="995" y="1738">Can add crossovers</text>
-    <path class="wire data" d="M737 1755V1780H812"/>
-    <path class="wire data" d="M995 1755V1780H920"/>
-    <text class="tag" x="866" y="1787">Union</text>
-    <text x="866" y="1826">Deduplicate by connectivity key.</text>
-    <rect class="decoder" x="630" y="1843" width="472" height="56" rx="13"/>
-    <text class="tag violet" x="866" y="1878">Discriminative and ten-adduct judges</text>
-    <text x="866" y="1928">Learned fusion combines both rankings.</text>
-    <path class="wire data" d="M866 1945V1978"/>
+    <path class="wire data" d="M1014 1597V1655"/>
+    <text class="tag" x="1115" y="1633">features</text>
+    <rect class="card" x="738" y="1657" width="552" height="382" rx="13"/>
+    <text class="label violet" x="1014" y="1699">S119  ·  RANK TWO LISTS</text>
+    <rect class="scores" x="758" y="1723" width="246" height="76" rx="13"/>
+    <rect class="decoder" x="1024" y="1723" width="246" height="76" rx="13"/>
+    <text class="tag green" x="881" y="1753">Retrieval</text>
+    <text class="tag violet" x="1147" y="1753">Generation</text>
+    <text x="881" y="1783">up to 40</text>
+    <text x="1147" y="1783">up to 30</text>
+    <text class="small" x="881" y="1830">Can rerank edits</text>
+    <text class="small" x="1147" y="1830">Can add crossovers</text>
+    <path class="wire data" d="M881 1846V1870H960"/>
+    <path class="wire data" d="M1147 1846V1870H1068"/>
+    <text class="tag" x="1014" y="1877">Union</text>
+    <text x="1014" y="1917">Deduplicate by connectivity key.</text>
+    <rect class="decoder" x="772" y="1935" width="484" height="56" rx="13"/>
+    <text class="tag violet" x="1014" y="1970">Discriminative and ten-adduct judges</text>
+    <text x="1014" y="2021">Learned fusion combines both rankings.</text>
+    <path class="wire data" d="M1014 2039V2080"/>
   </g>
 
   <g id="rte-vector-to-decoders">
-    <path class="wire vector" d="M1134 253H1165V1871H1104"/>
-    <path class="wire vector" d="M1165 868H1136"/>
-    <circle cx="1165" cy="868" r="5" fill="#175fac"/>
-    <path class="wire vector" d="M1165 1418H1118"/>
-    <circle cx="1165" cy="1418" r="5" fill="#175fac"/>
+    <path class="wire vector" d="M1290 328H1322V1963H1258"/>
+    <path class="wire vector" d="M1322 983H1292"/>
+    <circle cx="1322" cy="983" r="5" fill="#175fac"/>
+    <path class="wire vector" d="M1322 1519H1276"/>
+    <circle cx="1322" cy="1519" r="5" fill="#175fac"/>
   </g>
 
   <g id="output">
-    <rect class="query" x="24" y="1980" width="1152" height="58" rx="13"/>
-    <text class="head white" x="600" y="2018">Each entry returns up to 25 ranked SMILES with distinct connectivity keys.</text>
+    <rect class="query" x="164" y="2082" width="1126" height="54" rx="13"/>
+    <text class="head white" x="727" y="2118">Each entry returns up to 25 ranked SMILES with distinct connectivity keys.</text>
   </g>
 </svg>
