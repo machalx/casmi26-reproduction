@@ -42,3 +42,11 @@ __pycache__/
 !/docs/rte-training.md
 !/docs/rte-training.svg
 !/docs/rte-attention.svg
+!/docs/system.svg
+!/docs/writer.md
+!/docs/writer.svg
+!/docs/judge.md
+!/docs/judge.svg
+!/docs/fragment-generator.md
+!/docs/fragment-generator.svg
+!/docs/worked-example.md

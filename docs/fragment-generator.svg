@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="797" viewBox="0 0 1000 797" role="img" aria-labelledby="title desc">
+  <title id="title">Fragment generator · From a candidate graph to a spectrum</title>
+  <desc id="desc">The graph encoder and experiment settings predict a distribution over possible ions. The measured peaks enter at matching time. The bars compare predicted and observed shares for the invented proton scan of CCCO.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#435574"/></marker>
+    <style>
+      text {font-family:"DejaVu Sans",Arial,sans-serif; text-anchor:middle; font-size:18px; fill:#253755}
+      .heading {font-weight:700; font-size:22px; fill:#12243e}
+      .step {font-size:15px; font-weight:700; letter-spacing:1.6px; fill:#486080}
+      .caption {font-size:16px}
+      .arrow {fill:none; stroke:#435574; stroke-width:2.2; marker-end:url(#arrow)}
+      .outline {stroke-width:1.5}
+      .blue {fill:#eaf3ff; stroke:#82ade1}
+      .green {fill:#e5f7f2; stroke:#64b2a1}
+      .purple {fill:#f1edff; stroke:#ab98de}
+      .amber {fill:#fff4df; stroke:#daa44c}
+      .paper {fill:white; stroke:#afc0d7}
+      .code {font-family:"DejaVu Sans Mono",monospace; font-weight:700; font-size:20px}
+      .white {fill:white}
+    </style>
+  </defs>
+  <rect width="1000" height="797" rx="14" fill="#f8fafc"/>
+  <text class="heading" x="500" y="42">Fragment generator · From a candidate graph to a spectrum</text>
+
+  <!-- Inputs to the forward model -->
+  <rect class="green outline" x="25" y="70" width="565" height="146" rx="10"/>
+  <text class="step" x="308" y="100">CANDIDATE  ·  PROPAN-1-OL</text>
+  <text class="heading" x="146" y="150">CH₃</text>
+  <text class="heading" x="255" y="150">CH₂</text>
+  <text class="heading" x="364" y="150">CH₂</text>
+  <text class="heading" x="473" y="150">OH</text>
+  <path d="M174 143h53" stroke="#146252" stroke-width="2.7"/>
+  <path d="M283 143h53" stroke="#146252" stroke-width="2.7"/>
+  <path d="M392 143h53" stroke="#146252" stroke-width="2.7"/>
+  <path d="M315 117l-12 48" stroke="#a95700" stroke-width="3" stroke-dasharray="6 3"/>
+  <text x="308" y="193">One cut isolates CH₂OH on the right.</text>
+  <rect class="blue outline" x="618" y="70" width="357" height="146" rx="10"/>
+  <text class="step" x="797" y="100">CONDITIONS</text>
+  <text class="code" x="797" y="145">[M+H]+</text>
+  <text x="797" y="174">Instrument and energy</text>
+  <text class="caption" x="797" y="197">unknown in this example</text>
+  <path class="arrow" d="M308 216V251"/>
+  <path class="arrow" d="M797 216V251"/>
+  <rect class="green outline" x="25" y="253" width="565" height="96" rx="10"/>
+  <text class="heading" x="308" y="290">Encode atoms and possible fragments</text>
+  <text x="308" y="325">6 graph layers · 12 heads · 384 channels</text>
+  <rect class="blue outline" x="618" y="253" width="357" height="96" rx="10"/>
+  <text class="heading" x="797" y="290">Encode the condition</text>
+  <text x="797" y="325">25 inputs → 384 values</text>
+  <path class="arrow" d="M308 349V384"/>
+  <path class="arrow" d="M797 349V384"/>
+  <rect class="amber outline" x="25" y="386" width="950" height="94" rx="10"/>
+  <text class="heading" x="500" y="422">Assign intensity across all valid ion channels</text>
+  <text x="500" y="457">9 fragments × 30 slots → 61 valid channels → merge equal m/z values</text>
+
+  <!-- Measured peaks enter here -->
+  <path class="arrow" d="M308 480V515"/>
+  <rect class="paper outline" x="25" y="517" width="950" height="184" rx="10"/>
+  <text class="step" x="500" y="549">MATCH THE INVENTED PROTON SCAN  ·  SHARE OF TOTAL INTENSITY</text>
+  <rect x="307" y="568" width="17" height="14" rx="3" fill="#2865ab"/>
+  <text class="caption" x="410" y="582">Observed</text>
+  <rect x="552" y="568" width="17" height="14" rx="3" fill="#ae640f"/>
+  <text class="caption" x="675" y="582">Predicted at peak</text>
+  <text class="code" x="190" y="615">m/z  29.0386</text>
+  <rect x="75" y="631" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="75" y="631" width="10.410" height="15" rx="3" fill="#2865ab"/>
+  <text class="caption" x="277" y="645">6.7%</text>
+  <rect x="75" y="662" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="75" y="662" width="32.816" height="15" rx="3" fill="#ae640f"/>
+  <text class="caption" x="277" y="676">21.2%</text>
+  <text class="code" x="500" y="615">m/z  31.0184</text>
+  <rect x="385" y="631" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="385" y="631" width="115.672" height="15" rx="3" fill="#2865ab"/>
+  <text class="caption" x="587" y="645">74.6%</text>
+  <rect x="385" y="662" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="385" y="662" width="0.000" height="15" rx="3" fill="#ae640f"/>
+  <text class="caption" x="587" y="676">&lt;0.1%</text>
+  <text class="code" x="810" y="615">m/z  43.0542</text>
+  <rect x="695" y="631" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="695" y="631" width="28.918" height="15" rx="3" fill="#2865ab"/>
+  <text class="caption" x="897" y="645">18.7%</text>
+  <rect x="695" y="662" width="155" height="15" rx="3" fill="#e9eef5"/>
+  <rect x="695" y="662" width="77.915" height="15" rx="3" fill="#ae640f"/>
+  <text class="caption" x="897" y="676">50.3%</text>
+  <rect x="22" y="720" width="956" height="58" rx="10" fill="#172f50"/>
+  <text class="white" x="500" y="756">The strongest observed peak gets almost no predicted intensity. The match across all three is 0.4256.</text>
+</svg>
