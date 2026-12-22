@@ -24,15 +24,23 @@ S109   Submitted, unselected       0.467    0.483
 System architecture
 -------------------
 
-Both entries look for structures in reference data and write new ones from
-the scans. **S109** puts the proposals on one shortlist. **S119** ranks
-retrieved and generated candidates separately before combining the lists.
-The round-trip encoder (RTE) supplies evidence along both paths. The final
-rankers decide which structures reach the CSV and in what order.
+Both entries retrieve structures from reference data and write new ones
+from the scans. **S109** ranks the proposals together. **S119** ranks
+retrieved and generated structures separately before combining the lists.
+
+The round-trip encoder (RTE) helps with both tasks. Follow the **green arrows**
+from the structure score to retrieval and formula selection. The **blue arrows**
+trace the scan vector to S119's writers, WR1's analog search and both entries'
+judges.
 
 .. image:: docs/system.svg
-   :alt: Scans feed retrieval and formula-guided writing. RTE, the Judge and the fragment generator supply evidence for S109's shared shortlist or S119's two lists and learned fusion.
+   :alt: RTE scores guide retrieval, edits and formula selection for both entries. Scan vectors also feed S119's writers, WR1's analog search and both entries' judges. S109 reranks one pool. S119 ranks two pools and fuses their shortlists.
    :target: docs/system.svg
+
+The diagram shows the usual inference path. Each writer and judge also
+reads the measured peaks directly. A separate fingerprint model predicts
+which atom neighborhoods the scan supports. S119 can skip writing and use
+retrieval alone when it approaches its time limit.
 
 Where candidates come from
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -44,27 +52,37 @@ values. The pipeline uses them to estimate its mass. Both entries call
 ``[M+H]+`` and ``[M-H]-`` direct adducts. The other eight supported forms,
 including ``[M+Na]+``, are non-direct.
 
-* **Retrieval and edits.** Search spectral libraries, the structure database
-  and PubChem. Compare nearby structures, then try local changes such as moving
-  a group to a different position. These candidates can reach the ranking even
-  if the Writer never proposes them.
-* **Formula selection.** The `formula ranker <engine/src/candidates/learned_formula_selector.py>`_
-  combines mass error, formula counts, peak evidence and votes from structures
-  scored by RTE. It gives the Writer up to three possible atom budgets. A formula
-  such as C₃H₈O still leaves several ways to connect the atoms.
+* **Database and PubChem.** First find structures that fit the mass.
+  RTE orders the `database matches <engine/src/candidates/structure_score_generator.py>`_
+  and the `PubChem window <engine/src/candidates/pubchem_generator.py>`_.
+  Up to 1,500 PubChem structures reach a chooser that uses fragment generator
+  evidence when available and initially keeps up to 250. RTE also helps
+  `select edit parents and score their products <engine/src/candidates/edit_generator.py>`_.
+* **Spectral library.** A separate `library search <engine/src/candidates/spectral_library_generator.py>`_
+  compares observed peaks against reference spectra by cosine similarity.
+  A candidate can have both a strong library match and a high RTE score.
+* **Formula selection.** For each formula represented among eligible database
+  matches, the `formula vote <engine/src/candidates/tower_formula_selector.py>`_
+  uses the highest RTE score among those structures. The
+  `formula ranker <engine/src/candidates/learned_formula_selector.py>`_ combines
+  these votes with mass error, counts and peak evidence. It can also consider
+  formulas with no database hit. The Writer takes up to three atom budgets.
 
 Round-trip encoder (RTE)
 ~~~~~~~~~~~~~~~~~~~~~~~~
 
-RTE supplies two kinds of evidence at different points in the pipeline.
+* **With a scan and a structure**, RTE compares their vectors and checks
+  peaks against ions from one-bond cuts. Both entries combine the scores
+  across scans. This supplies the retrieval and formula signals above.
+  The rankers can reuse those scores and score newly generated structures.
+* **With a scan alone**, the `frozen RTE encoder <engine/src/decoder/conditioning.py>`_
+  produces a 256-dimensional vector. Each decoder that uses RTE projects
+  it into four memory tokens. Four more tokens carry the predicted fingerprint.
+  WR1 also uses the base RTE vector to `search for analogs <engine/src/decoder/analog_bank.py>`_.
 
-* **Before there is a candidate**, RTE encodes each scan as a 256-dimensional
-  vector. The S119 writers and both entries' judges read it alongside the
-  peaks. S119 also uses this vector to find similar examples for WR1.
-* **Once there is a candidate**, RTE compares the scan vector with a structure
-  vector and checks individual peaks against ions from one-bond cuts. The
-  resulting score helps search PubChem, choose structures to edit, vote on
-  formulas and rank candidates.
+For example, S119 averages two RTE **scores** for a sodium scan. WR1 and
+FP4 still read the base encoder's **vector** for that scan. The extra writer
+and ten-adduct Judge read the D2z vector from seed 0.
 
 The `RTE network guide <docs/rte.md>`_ traces two isomers through the encoders
 and the fragment matcher. The `RTE training guide <docs/rte-training.md>`_
@@ -78,11 +96,14 @@ next SMILES token while tracking the atoms left to use. It keeps several
 partial strings alive at once. For C₃H₈O, the same prefix ``CC`` can lead to
 ``CCCO`` or ``CC(C)O``. A completed string must parse and match the atom counts.
 
-S109 uses R4-50, which reads the peaks directly. S119 combines WR1 and FP4.
-Both read an RTE scan vector and predicted fingerprint bits that describe
-likely atom neighborhoods. WR1 also sees retrieved analogs. If every scan has
-a non-direct adduct, S119 adds a third writer. The `Writer guide <docs/writer.md>`_
-shows the decoder, search rules and how the finished lists enter each pipeline.
+S109's R4-50 reads the scans and a formula. RTE influences the formula
+choice, but R4-50 receives no RTE vector. S119's WR1 and FP4 also receive
+the scan vector and predicted fingerprint. WR1 alone sees analogs. Its
+`catalog search <engine/src/pipeline/catalog_analog_bridge.py>`_ can fill
+two of four catalog slots with current database or PubChem hits using RTE
+and fragment generator scores. If every scan has a non-direct adduct,
+S119 adds a third writer. The `Writer guide <docs/writer.md>`_ shows the
+decoder, search rules and how the finished lists enter each pipeline.
 
 Judge
 ~~~~~
@@ -119,11 +140,17 @@ How the final order is chosen
 * **S109** combines retrieved, edited and written structures. The selector
   orders the pool. Four boosted tree models and a set transformer rerank
   up to 50 distinct eligible candidates using evidence across the shortlist.
-* **S119** keeps up to 40 candidates on the retrieval side and 30 on the
-  generation side. The two sides can share evidence. For example, a structure
-  found by both searches can earn support from the Writer while retaining its
-  retrieval slot. The pipeline merges by connectivity key, scores the union
-  with the extra judges and applies `learned fusion <engine/src/candidates/neon_fusion.py>`_.
+* **S119** keeps written-only proposals out of the retrieval pool. A Writer
+  match can bring back a PubChem hit that missed the initial cut. Up to
+  40 retrieval candidates and 30 generation candidates enter the
+  `combined shortlist <engine/src/candidates/wide_v6_arbitrator.py>`_.
+  The pipeline merges by connectivity key, scores the union with two
+  additional judges and applies `learned fusion <engine/src/candidates/neon_fusion.py>`_.
+
+Both entries can use their first shortlist to propose new regioisomers
+or PubChem edits. If new candidates qualify, the pipeline reranks the
+expanded pool. In S119 this second pass runs on the retrieval side before
+the two lists are combined.
 
 The `worked example on CPU <docs/worked-example.md>`_ uses the same invented
 scans throughout. It shows why the models can value a peak differently and
