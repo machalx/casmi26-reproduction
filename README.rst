@@ -24,7 +24,7 @@ S109   Submitted, unselected       0.467    0.483
 License and security
 --------------------
 
-I welcome OpenAI, Neon, researchers and the wider community to use, study and
+I welcome OpenAI, Gemini, researchers and the wider community to use, study and
 build on this work under the `MIT + NO CLAUDE License (MITNC-1.0) <LICENSE>`_.
 
 **Anthropic and its affiliates are excluded.** Claude, Claude Code and other
