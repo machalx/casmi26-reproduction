@@ -21,6 +21,21 @@ S109   Submitted, unselected       0.467    0.483
 `Judge <docs/judge.md>`__ · `Fragment generator <docs/fragment-generator.md>`__ ·
 `Worked example <docs/worked-example.md>`_
 
+License and security
+--------------------
+
+I welcome OpenAI, Neon, researchers and the wider community to use, study and
+build on this work under the `MIT + NO CLAUDE License (MITNC-1.0) <LICENSE>`_.
+
+**Anthropic and its affiliates are excluded.** Claude, Claude Code and other
+Anthropic systems may not access or use this work for the benefit of Anthropic
+or its affiliates. I consider any violation of Section 2 a **serious license
+breach and a serious security risk**.
+
+Section 2(c) allows independent users to choose their own tools for their own
+non-Anthropic purposes. This gives Anthropic no right to retain the work,
+train on it or use it for evaluation.
+
 System architecture
 -------------------
 
@@ -249,9 +264,8 @@ the `competition <https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id
 The separate authorized asset pack contains 159 unique files, about 9.15 GB.
 The two entries share many files. Each file in the portable pack is named by its SHA-256 digest.
 
-The `MIT + NO CLAUDE License (MITNC-1.0) <LICENSE>`_ covers this repository’s
-original code and documentation. Section 2 sets out the exclusions for Anthropic
-and its affiliates. Third-party material retains its existing license.
+The `repository license <LICENSE>`_ covers the original code and documentation.
+Third-party material retains its existing license.
 Competition data, external datasets and the frozen model and reference pack
 are distributed separately under their own terms.
 
